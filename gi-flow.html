@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>小儿消化病图解</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;800&display=swap">
+<style>
+/* VOICE  everyday study aid, sibling of the heart-flow page: clinical, calm, exact
+   IDEA   an anatomy plate of the child's gut wired to the bedside: contents moving, signs and imaging, then the fluid chart
+   PICTURE the whole GI tract with peristaltic waves and coloured contents (milk, chyme, bile, stool, blood, air)
+   COLOUR white ground, plum-black ink, rose gut wall, contents in their own colours; amber marks the lesion
+   TYPE   Noto Serif SC for titles, Noto Sans SC for text and figures
+   LAYOUT laptop: gut stage + findings side by side, key-imaging strip under the stage, fluid calculator band, comparison table;
+          phone: title, tabs, stage, controls, imaging, findings, calculator, table */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#141017);
+  --panel:light-dark(#f7f3f5,#1d1720);
+  --panel2:light-dark(#efe7eb,#271f2a);
+  --line:light-dark(#e3d7dd,#3a2f3d);
+  --ink:light-dark(#1f1622,#f1e9ee);
+  --ink2:light-dark(#5e4f61,#bcaebe);
+  --ink3:light-dark(#8a7a8c,#8f8292);
+  --violet:light-dark(#8a3fc4,#b98af0);
+  --muscle:light-dark(#efc4ba,#6b3f3d);
+  --muscle-edge:light-dark(#b9675c,#c98a80);
+  --lumen:light-dark(#fbe3dd,#3b2329);
+  --liver:light-dark(#d8907e,#7f4a40);
+  --milk:light-dark(#f6eedb,#f3e8cf);
+  --chyme:light-dark(#e0ad2e,#f0c860);
+  --stool:light-dark(#8a5526,#c48a52);
+  --bile:light-dark(#4f9a2a,#8fd05a);
+  --blood:light-dark(#8e1b2b,#ff6f80);
+  --water:light-dark(#3f86d4,#80b8f2);
+  --defect:light-dark(#e08a00,#ffb547);
+  --ok:light-dark(#11845b,#4fd39b);
+  --warn:light-dark(#b45a00,#ffb547);
+  --red:light-dark(#d4213c,#ff5a6e);
+  --serif:"Noto Serif SC","Songti SC","STSong",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+.wrap{max-width:1280px;margin:0 auto;padding-block:clamp(18px,3vw,36px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.12;font-weight:800}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.2;font-weight:800}
+h3{font-size:17px;line-height:1.3;font-weight:600}
+p{margin:0}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 28px;align-items:end}
+.lede{color:var(--ink2);max-width:64ch;margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--ink2);max-width:420px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 30%,transparent)}
+.tabs{display:flex;gap:18px;margin-top:20px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.tgroup{display:flex;flex-direction:column;gap:6px;flex:none}
+.tgroup>span{font-size:13px;color:var(--ink3)}
+.tgroup>div{display:flex;gap:6px}
+.tab{appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px/1.2 var(--sans);padding:10px 14px;border-radius:10px;cursor:pointer;min-height:44px;white-space:nowrap;text-align:left}
+.tab small{display:block;font-size:12px;color:var(--ink3);font-weight:400;margin-top:2px}
+.tab:hover{border-color:var(--ink3)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab[aria-selected=true] small{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.studio{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}
+.stagecol{display:flex;flex-direction:column;gap:12px}
+.stage{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto}
+.stage .hint{position:absolute;right:14px;bottom:10px;margin:0;font-size:12px;color:var(--ink3);pointer-events:none;text-align:right;max-width:40%}
+.vitals{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;pointer-events:none;max-width:44%}
+.vital{background:color-mix(in srgb,var(--bg) 88%,transparent);border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:13px;line-height:1.3;backdrop-filter:blur(4px)}
+.vital b{display:block;font-size:16px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px/1.2 var(--sans);padding:10px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{background:color-mix(in srgb,var(--violet) 14%,var(--bg));border-color:var(--violet)}
+.scen{display:flex;flex-wrap:wrap;gap:8px}
+.scen .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.statenote{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+.statenote b{color:var(--violet)}
+.signbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:8px}
+.signbox h3 span{font:400 13px/1.3 var(--sans);color:var(--ink3);margin-left:8px}
+.signbox svg{width:100%;height:auto;display:block}
+.signbox p{font-size:14px;color:var(--ink2)}
+.info{display:flex;flex-direction:column;gap:14px}
+.ihead{display:flex;flex-direction:column;gap:6px}
+.pill{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid currentColor;width:max-content}
+.en{color:var(--ink3);font-size:14px}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.chain span{background:var(--panel2);border-radius:8px;padding:4px 9px}
+.chain em{font-style:normal;color:var(--ink3)}
+.facts{display:grid;margin:0;border-top:1px solid var(--line)}
+.fact{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fact dt{color:var(--ink3);font-size:14px;padding-top:1px}
+.fact dd{margin:0}
+.exam{background:color-mix(in srgb,var(--defect) 12%,var(--bg));border:1px solid color-mix(in srgb,var(--defect) 45%,var(--line));border-radius:12px;padding:12px 14px;font-size:15px}
+.exam h3{font-size:15px;margin-bottom:4px}
+.exam ul{margin:0;padding-left:1.2em}
+.band2{margin-top:44px}
+.band2>.lede{margin-bottom:16px}
+.fluid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid var(--line)}
+thead th{background:var(--panel);font-family:var(--serif);font-size:15px}
+tbody th{background:var(--panel);color:var(--ink2);font-weight:500;white-space:nowrap}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+td.cur,th.cur{background:color-mix(in srgb,var(--violet) 9%,var(--bg))}
+.wide{min-width:860px}
+.tables{display:grid;gap:14px}
+.calc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:14px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.field{display:grid;gap:6px;font-size:14px;color:var(--ink2)}
+.field input[type=number]{font:16px var(--sans);padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;appearance:none;border:0;background:var(--bg);color:var(--ink);font:500 14px var(--sans);min-height:44px;cursor:pointer;padding:0 6px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.check{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink2);min-height:44px}
+.check input{width:20px;height:20px}
+.result{display:grid;gap:4px}
+.result .big{font-family:var(--serif);font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.result .sub{font-size:14px;color:var(--ink2)}
+.timeline{display:flex;align-items:flex-end;gap:3px;height:150px;border-bottom:2px solid var(--ink3);padding-top:8px}
+.tl{position:relative;border-radius:6px 6px 0 0;display:flex;flex-direction:column;justify-content:flex-start;padding:6px 7px;color:#fff;font-size:12.5px;line-height:1.3;overflow:hidden}
+.tl b{font-size:13px}
+.tlaxis{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3);margin-top:4px;font-variant-numeric:tabular-nums}
+.steps{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;font-size:14.5px;align-items:start}
+.steps li i{font-style:normal;font-weight:700;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#fff}
+.note{font-size:13px;color:var(--ink3)}
+.foot{margin-top:28px;font-size:13px;color:var(--ink3);max-width:82ch}
+#gut text{font-family:var(--sans)}
+.pt{stroke:color-mix(in srgb,var(--ink) 38%,transparent);stroke-width:.8}
+.lbl{font-size:12.5px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.lbl2{font-size:11.5px;fill:var(--ink2);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.callout{font-size:12.5px;font-weight:700;fill:var(--defect);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.hide-labels .lbl,.hide-labels .lbl2,.hide-labels .callout,.hide-labels .lead{display:none}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{stroke-opacity:.2}}
+@media (max-width:980px){.studio,.fluid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+  .top{grid-template-columns:minmax(0,1fr)}
+  .vital{padding:4px 8px;font-size:12px}
+  .vital b{font-size:14px}
+  .stage .hint{position:static;max-width:none;text-align:left;padding:0 12px 10px}
+  .fact{grid-template-columns:minmax(0,1fr);gap:2px}
+  .timeline{height:130px}
+  .tl{font-size:11.5px;padding:4px 5px}
+}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>看懂儿童常见消化系统疾病</h1>
+      <p class="lede">从口到肛门画出整条消化道。选一个病种，看奶液、胆汁和粪便在哪里被堵住、往哪里倒流，再对照体征和关键检查。腹泻部分附脱水评估表和补液计算器。</p>
+    </div>
+    <div class="legend" aria-label="颜色图例">
+      <span><i style="background:var(--milk)"></i>奶液</span>
+      <span><i style="background:var(--chyme)"></i>食糜</span>
+      <span><i style="background:var(--bile)"></i>胆汁</span>
+      <span><i style="background:var(--stool)"></i>粪便</span>
+      <span><i style="background:var(--blood)"></i>血便</span>
+      <span><i style="background:var(--water)"></i>水、气体</span>
+      <span><i style="background:var(--defect)"></i>病变部位</span>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="选择病种"></nav>
+
+  <main class="studio">
+    <section class="stagecol" aria-label="消化道动画">
+      <div class="stage" id="stage">
+        <svg id="gut" viewBox="0 0 600 700" role="img" aria-label="儿童消化道额面示意图，显示从口腔到肛门的内容物流动"></svg>
+        <div class="vitals" id="vitals"></div>
+        <p class="hint">示意图，非真实比例</p>
+      </div>
+      <div class="controls">
+        <button class="chip" id="play" type="button" aria-pressed="true">暂停</button>
+        <button class="chip" id="speed" type="button" aria-pressed="false">慢放 0.5×</button>
+        <button class="chip" id="labels" type="button" aria-pressed="true">结构标注</button>
+      </div>
+      <div class="scen" id="scen" aria-label="病理状态"></div>
+      <p class="statenote" id="statenote" aria-live="polite"></p>
+      <section class="signbox" aria-labelledby="signtitle">
+        <h3 id="signtitle">关键检查<span id="signsub"></span></h3>
+        <div id="sign"></div>
+        <p id="signtext"></p>
+      </section>
+    </section>
+    <aside class="info" id="info"></aside>
+  </main>
+
+  <section class="band2" aria-labelledby="fl">
+    <h2 id="fl">脱水评估与补液</h2>
+    <p class="lede">腹泻最要命的是脱水。左边两张表判断程度和性质，右边按《儿科学》的补液原则算出第一天的量、张力和速度。数字只供练习，临床以医嘱为准。</p>
+    <div class="fluid">
+      <div class="tables" id="dehy"></div>
+      <div class="calc" id="calc"></div>
+    </div>
+  </section>
+
+  <section class="band2" aria-labelledby="cmp">
+    <h2 id="cmp">五种消化系统疾病对照</h2>
+    <p class="lede">按呕吐、血便、便秘、腹泻几条主线鉴别。当前选中的病种会高亮，手机上可左右滑动表格。</p>
+    <div class="scroll"><table class="wide" id="cmptable"></table></div>
+  </section>
+
+  <p class="foot">教学示意：解剖比例、粒子数量均为示意；内容依据《儿科学》（人民卫生出版社）消化系统疾病与液体疗法章节整理，个别数值不同版本可能略有出入，请以所用教材为准。</p>
+</div>
+<script>
+'use strict';
+/* Content: conditions, their states (anatomy flags, content routes and rates, speeds), key findings and study notes. */
+const FEED = [['feed', 2.2], ['bile', 0.9]];
+const GROUPS = [
+  { name: '对照', ids: ['normal'] },
+  { name: '以呕吐为主', ids: ['ger', 'ihps'] },
+  { name: '以腹痛、血便为主', ids: ['intus'] },
+  { name: '以便秘、腹胀为主', ids: ['hd'] },
+  { name: '以腹泻为主', ids: ['diarrhea'] }
+];
+const CONDS = {
+  normal: {
+    name: '小儿消化道特点', short: '对照', en: 'Infant GI anatomy and physiology', cat: '对照', color: 'var(--ok)',
+    summary: '先看正常：婴儿胃呈水平位，<b>贲门括约肌松、幽门括约肌紧</b>，所以容易溢乳；肠管相对长，肠系膜长而固定差，容易发生肠套叠和肠扭转。',
+    chain: ['口腔', '食管', '胃（水平位）', '幽门', '十二指肠（胆汁汇入）', '空肠、回肠', '结肠', '直肠、肛门'],
+    facts: [
+      ['胃', '婴儿胃呈水平位，开始行走后渐变为垂直位；<b>贲门括约肌发育不成熟、幽门括约肌发育良好</b>，加上吃奶时常吞入空气，容易溢乳和呕吐'],
+      ['胃容量', '新生儿约 30～60 ml，1～3 个月 90～150 ml，1 岁 250～300 ml'],
+      ['胃排空', '水 1.5～2 h，<b>母乳 2～3 h，牛乳 3～4 h</b>；早产儿胃排空更慢'],
+      ['肠', '肠管相对较长，黏膜血管丰富、通透性高，屏障功能差；<b>肠系膜柔软而长、固定差</b>，易发生肠套叠和肠扭转'],
+      ['胰腺', '6 个月以内胰淀粉酶活性较低，1 岁后接近成人，不宜过早添加淀粉类辅食'],
+      ['肠道菌群', '母乳喂养儿以双歧杆菌为主，人工喂养儿以大肠埃希菌为主'],
+      ['粪便', '胎便墨绿色、黏稠、无臭，生后 2～3 天内排完；母乳喂养儿粪便金黄色糊状、不臭，每日 2～4 次；人工喂养儿淡黄色、较干稠、有臭味，每日 1～2 次']
+    ],
+    exam: ['溢乳多见：胃呈水平位 + 贲门松、幽门紧 + 吞气', '胃排空：水 1.5～2 h、母乳 2～3 h、牛乳 3～4 h', '母乳喂养儿肠道以双歧杆菌为主'],
+    sign: 'stool', signTitle: '婴儿粪便', signText: '粪便颜色和性状是判断喂养和疾病的第一手线索。白陶土样便提示胆道梗阻，果酱样便见于肠套叠，蛋花汤样便多见于轮状病毒肠炎。',
+    states: [
+      { id: 'feed', label: '正常喂养', anat: {}, routes: FEED,
+        note: '奶液经食管入胃，胃蠕动把它推向幽门，进入十二指肠后与<b>胆汁</b>混合变成黄色食糜，在小肠消化吸收，到结肠逐渐变成粪便。',
+        vit: [['胃排空', '母乳 2～3 h'], ['新生儿胃容量', '30～60 ml']] }
+    ]
+  },
+  ger: {
+    name: '胃食管反流', short: 'GER', en: 'Gastro-oesophageal reflux', cat: '呕吐', color: 'var(--warn)',
+    summary: '胃内容物反流入食管甚至口咽部。小婴儿食管下括约肌（LES）发育不成熟，餐后溢乳多为<b>生理性反流</b>；反流频繁并引起食管炎、营养不良或呼吸道症状，就是<b>胃食管反流病（GERD）</b>。',
+    chain: ['LES 压力低 / 一过性松弛', '胃内容物反流入食管', '食管廓清能力差', '酸损伤黏膜 → 反流性食管炎', '误吸 → 咳嗽、喘息、肺炎'],
+    facts: [
+      ['机制', '抗反流屏障功能低下（LES 压力降低、<b>一过性 LES 松弛</b>、His 角等结构异常），食管廓清能力降低，食管黏膜屏障受损，胃排空延迟'],
+      ['生理性', '多见于小婴儿，常在日间餐时或餐后出现，表现为“溢乳”，不影响生长，多在 1 岁左右缓解'],
+      ['病理性', 'LES 功能障碍引起的反流，常发生在<b>睡眠、仰卧位和空腹时</b>，引起症状和并发症，即 GERD'],
+      ['临床', '<b>呕吐</b>是新生儿和婴幼儿的主要表现；反流性食管炎（烧心、吞咽痛、呕血便血）、Barrett 食管；食管外表现：咳嗽、喘息、吸入性肺炎、早产儿呼吸暂停，营养不良；<b>Sandifer 综合征</b>（反流引起类似斜颈的特殊姿势）'],
+      ['检查', '<b>24 h 食管 pH 动态监测</b>是诊断胃食管反流最可靠的方法；还有食管钡餐造影、食管阻抗监测；胃镜加黏膜活检诊断反流性食管炎'],
+      ['治疗', '<b>体位</b>：床头抬高 30°，小婴儿清醒时可前倾俯卧位，睡眠时取仰卧或左侧卧位（防婴儿猝死）；<b>饮食</b>：稠厚喂养、少量多餐，年长儿睡前 2 h 不进食；<b>药物</b>：促胃肠动力药、抑酸药（H₂ 受体拮抗剂、质子泵抑制剂）、黏膜保护剂；内科无效或有严重并发症时考虑手术']
+    ],
+    exam: ['生理性：餐时、餐后溢乳；病理性：睡眠、仰卧、空腹时反流', '诊断最可靠：24 h 食管 pH 监测', 'Sandifer 综合征 = 反流 + 斜颈样姿势'],
+    sign: 'ph', signTitle: '24 h 食管 pH 监测', signText: '食管下段 pH 低于 4 记为一次酸反流。病理性反流时 pH < 4 的次数多、持续时间长，反流指数升高。',
+    states: [
+      { id: 'phys', label: '生理性溢乳', anat: { ger: 'phys' }, routes: [...FEED, ['ref', 1.6]], tgate: { per: 5, on: 1.2 },
+        note: '餐后胃内压升高，发育不成熟的 LES <b>一过性松弛</b>，少量奶液返到食管下段，很快被食管蠕动送回胃内。宝宝吃得好、长得好，不需要用药。',
+        vit: [['发生时间', '餐时、餐后'], ['转归', '多在 1 岁左右缓解']] },
+      { id: 'gerd', label: '胃食管反流病', anat: { ger: 'gerd' }, routes: [...FEED, ['refH', 2.6], ['asp', 0.5]], tgate: { per: 2.6, on: 1.4 },
+        note: '反流次数多、量大，酸性胃内容物反复刺激食管，引起<b>反流性食管炎</b>；反流到咽部时可被误吸入气道，出现呛咳、喘息甚至吸入性肺炎。',
+        vit: [['发生时间', '睡眠、仰卧、空腹时'], ['确诊', '24 h 食管 pH 监测']] },
+      { id: 'tx', label: '体位 + 稠厚喂养', anat: { ger: 'tx' }, routes: [...FEED, ['ref', 0.7]], tgate: { per: 8, on: 0.9 },
+        note: '抬高床头、稠厚喂养、少量多餐，可以明显减少反流次数；症状重的再加抑酸药或促胃肠动力药。',
+        vit: [['体位', '床头抬高 30°'], ['喂养', '稠厚、少量多餐']] }
+    ]
+  },
+  ihps: {
+    name: '肥厚性幽门狭窄', short: 'IHPS', en: 'Infantile hypertrophic pyloric stenosis', cat: '呕吐', color: 'var(--warn)',
+    summary: '幽门环肌肥厚、增生，幽门管狭窄延长，胃内容物排不出去。典型表现是<b>生后 2～4 周开始、进行性加重的喷射性呕吐，呕吐物不含胆汁</b>，右上腹可触及橄榄样肿块。',
+    chain: ['幽门环肌肥厚', '幽门管狭窄', '胃排空受阻、胃蠕动增强', '喷射性呕吐（无胆汁）', '丢失胃酸 → 低氯低钾性碱中毒'],
+    facts: [
+      ['概况', '新生儿期常见的消化道畸形，<b>男孩多见</b>（约 4～5 : 1），多为足月儿'],
+      ['呕吐', '多在生后 2～4 周开始，起初为溢乳，逐渐加重呈<b>喷射性呕吐</b>；呕吐物为乳汁或乳凝块，<b>不含胆汁</b>；吐后即有饥饿感、想吃奶'],
+      ['体征', '上腹部可见<b>胃型及由左向右的胃蠕动波</b>；右上腹肋缘下、腹直肌外缘处触及<b>橄榄样、质硬、可移动的肿块</b>（特有体征）'],
+      ['全身', '消瘦、脱水；丢失大量胃酸和钾，出现<b>低氯低钾性代谢性碱中毒</b>，可有反常性酸性尿；少数伴黄疸（间接胆红素升高）'],
+      ['检查', '<b>腹部 B 超首选</b>：幽门肌层厚度 ≥ 4 mm、幽门前后径 ≥ 13 mm、幽门管长 ≥ 17 mm 即可诊断；钡餐见胃扩张、幽门管细长（线样征）、胃排空延迟'],
+      ['鉴别', '幽门痉挛（间歇性不规则呕吐、无肿块、解痉药有效）、喂养不当、胃食管反流、颅内压增高等'],
+      ['治疗', '先纠正脱水和电解质紊乱，确诊后行<b>幽门环肌切开术</b>（可经腹腔镜），疗效好']
+    ],
+    exam: ['呕吐物不含胆汁：梗阻在十二指肠乳头以上', '典型三点：喷射性呕吐 + 胃蠕动波 + 右上腹橄榄样肿块', '电解质：低氯低钾性碱中毒，和腹泻的代谢性酸中毒相反'],
+    sign: 'uspyl', signTitle: 'B 超（首选）', signText: '横切面幽门呈“靶环征”：外圈是增厚的低回声肌层，中央是高回声黏膜；纵切面可量幽门管长度。',
+    states: [
+      { id: 'thick', label: '幽门肥厚狭窄', anat: { pyl: 'thick' }, routes: [['vomit', 1.8], ['feed', 0.25], ['bile', 0.8]], vgate: { per: 6.5, on: 1.3 },
+        note: '奶液进胃后排不出去，胃强烈收缩想把它推过狭窄的幽门（可见<b>由左向右的胃蠕动波</b>），积到一定量就从口中<b>喷射性吐出</b>。胆汁照常流入十二指肠，却回不到胃里，所以呕吐物不含胆汁。',
+        vit: [['呕吐物', '乳汁、乳凝块，无胆汁'], ['血气', '低氯低钾性碱中毒']] },
+      { id: 'split', label: '幽门环肌切开术后', anat: { pyl: 'split' }, routes: FEED,
+        note: '纵行切开肥厚的幽门环肌、保留黏膜完整，黏膜向外膨出，幽门管恢复通畅，奶液顺利进入十二指肠。',
+        vit: [['手术', '幽门环肌切开术'], ['预后', '疗效良好']] }
+    ]
+  },
+  intus: {
+    name: '肠套叠', short: '急腹症', en: 'Intussusception', cat: '腹痛、血便', color: 'var(--red)',
+    summary: '一段肠管连同肠系膜套入相邻肠腔，是<b>婴幼儿最常见的急腹症</b>之一，60% 发生在 1 岁以内。最常见回盲型：回肠末端连同回盲瓣套入结肠。被套入肠管的静脉回流受阻、黏膜渗血，形成<b>果酱样血便</b>。',
+    chain: ['肠蠕动紊乱', '近端肠管套入远端', '肠系膜血管受压', '黏膜淤血渗出 → 果酱样血便', '肠坏死、腹膜炎（晚期）'],
+    facts: [
+      ['概况', '多见于 2 岁以内（60% 在 1 岁以内），男孩多见（约 4 : 1），健康肥胖儿多见，春季多发；95% 为原发性，与回盲部活动度大、饮食改变、病毒感染致肠蠕动紊乱有关；年长儿警惕继发性（Meckel 憩室、息肉、肿瘤等）'],
+      ['类型', '<b>回盲型最常见</b>（50%～60%），其次回结型、回回结型，小肠型、结肠型少见'],
+      ['腹痛', '突发<b>阵发性、规律性哭闹</b>，面色苍白、屈膝缩腹，持续 10～20 分钟后缓解，间歇 5～10 分钟或更长又反复发作'],
+      ['呕吐', '早期为反射性呕吐，吐出乳汁或食物残渣；晚期梗阻加重可吐胆汁甚至粪样物'],
+      ['血便', '<b>果酱样黏液血便</b>，多在起病 6～12 小时后出现，直肠指检指套可染血'],
+      ['腹部', '右上腹可触及<b>腊肠样肿块</b>，表面光滑、稍可活动；右下腹扪之有<b>空虚感</b>'],
+      ['检查', '<b>B 超</b>：横断面“同心圆征”（靶环征），纵切面“套筒征”；空气灌肠可见杯口状阴影，既能诊断又能复位'],
+      ['治疗', '<b>灌肠复位</b>（空气灌肠、B 超监视下水压灌肠）用于病程 48 h 以内、全身情况好、无明显腹胀和腹膜炎者；病程长、疑肠坏死或穿孔、灌肠失败者手术']
+    ],
+    exam: ['阵发性哭闹 + 呕吐 + 果酱样血便 + 腊肠样肿块', 'B 超同心圆征；空气灌肠既诊断又治疗（48 h 内）', '复位成功：排出臭味黏液血便和黄色粪水、安静入睡、肿块消失，口服活性炭 6～8 h 后便中见炭末'],
+    sign: 'usint', signTitle: 'B 超', signText: '套入的肠管层层重叠：横断面像一组同心圆（同心圆征、靶环征），纵切面像套在一起的筒（套筒征）。',
+    states: [
+      { id: 'early', label: '套叠早期', anat: { intus: 'early' }, routes: [['feedT', 2], ['bileT', 0.8], ['blood', 0.25]], spd: { si: 0.7 },
+        note: '回肠末端连同盲肠套入升结肠，在右上腹形成腊肠样肿块，右下腹变得空虚。小肠内容物通不过去，肠管阵阵强烈收缩，患儿<b>阵发性哭闹</b>。',
+        vit: [['哭闹', '阵发性、规律性'], ['肿块', '右上腹腊肠样']] },
+      { id: 'late', label: '果酱样血便', anat: { intus: 'late' }, routes: [['feedT', 2], ['bileT', 0.8], ['blood', 2.2], ['vomitB', 1.2]], spd: { si: 0.6 }, vgate: { per: 5, on: 1.2 },
+        note: '套入的肠管和系膜受压，静脉回流受阻，黏膜淤血、渗出，与黏液混合排出就是<b>果酱样血便</b>（多在起病 6～12 小时后）。梗阻在十二指肠乳头以下，所以呕吐物可含胆汁。',
+        vit: [['大便', '果酱样黏液血便'], ['呕吐物', '可含胆汁']] },
+      { id: 'air', label: '空气灌肠复位', anat: { intus: 'air' }, routes: [['air', 4], ['feedT', 1.5], ['bileT', 0.6]],
+        note: '经肛门注入空气，气体沿结肠逆行，把套入的肠管推回原位。复位成功后排出臭味黏液血便和黄色粪水，患儿安静入睡，腹部肿块消失。',
+        vit: [['适应证', '病程 48 h 以内'], ['确认复位', '活性炭 6～8 h 排出']] }
+    ]
+  },
+  hd: {
+    name: '先天性巨结肠', short: 'HD', en: 'Hirschsprung disease', cat: '便秘、腹胀', color: 'var(--violet)',
+    summary: '远端结肠（多为直肠和乙状结肠）肠壁内<b>缺乏神经节细胞</b>，这段肠管持续痉挛、没有蠕动，粪便过不去，近端结肠只能代偿性扩张、肥厚，形成“巨结肠”。',
+    chain: ['远端肠壁无神经节细胞', '病变段持续痉挛、无蠕动', '功能性低位肠梗阻', '近端结肠扩张、肥厚', '粪便积存、腹胀'],
+    facts: [
+      ['病理', '病变肠段肌间和黏膜下神经丛缺乏神经节细胞，分为<b>痉挛段、移行段、扩张段</b>；按范围分超短段型、短段型、<b>常见型（约 75%，自肛门向上达乙状结肠远端）</b>、长段型、全结肠型等'],
+      ['新生儿期', '<b>胎便排出延迟</b>（生后 48 h 内不排或只排少量），随后出现腹胀、呕吐等低位肠梗阻表现'],
+      ['婴幼儿期', '<b>顽固性便秘</b>，需要灌肠或塞肛才能排便；腹胀明显，可见肠型；营养不良、发育迟缓'],
+      ['直肠指检', '直肠壶腹空虚，拔出手指后大量粪便和气体<b>爆发性排出</b>，腹胀随之缓解'],
+      ['并发症', '<b>小肠结肠炎</b>最常见、最严重，是主要死亡原因；还可有肠穿孔、继发感染'],
+      ['检查', '钡剂灌肠见痉挛段、移行段、扩张段，<b>24 h 后仍有钡剂残留</b>；直肠肛管测压：<b>直肠肛管抑制反射（RAIR）消失</b>；直肠黏膜活检乙酰胆碱酯酶染色阳性纤维增多；肠壁全层活检无神经节细胞可确诊'],
+      ['治疗', '根治手术切除无神经节细胞肠段和部分扩张结肠（如经肛门 Soave 手术、Duhamel 手术）；术前清洁灌肠维持排便，病情重者先做肠造瘘']
+    ],
+    exam: ['胎便排出延迟 + 顽固性便秘 + 腹胀', '直肠指检爆发性排气排便；测压 RAIR 消失', '最常见、最严重的并发症：小肠结肠炎'],
+    sign: 'barium', signTitle: '钡剂灌肠', signText: '远端狭窄的痉挛段、漏斗状的移行段和近端扩张段一目了然；24 h 后复查仍有钡剂残留。',
+    states: [
+      { id: 'typ', label: '常见型', anat: { hd: 'typ' }, routes: [['retain', 2], ['retainB', 0.8], ['gas', 0.6], ['feed', 0.25]], spd: { col: 0.25 },
+        note: '直肠和乙状结肠没有神经节细胞（紫点代表神经节细胞），持续收缩、不会蠕动，粪便和气体堵在上方，降结肠、横结肠越撑越大，腹部膨隆。只有少量粪便能挤过狭窄段。',
+        vit: [['胎便', '48 h 内未排或很少'], ['直肠测压', 'RAIR 消失']] },
+      { id: 'dre', label: '直肠指检', anat: { hd: 'dre' }, routes: [['retain', 2], ['retainB', 0.8], ['gas', 0.6], ['burst', 8], ['burstGas', 3]], spd: { col: 0.25 },
+        note: '手指撑开痉挛段再拔出，积存的粪便和气体<b>爆发性排出</b>，腹胀马上缓解。这是巨结肠的特征性体征。',
+        vit: [['排出', '大量臭气和粪便'], ['腹胀', '随即缓解']] },
+      { id: 'op', label: '根治术后', anat: { hd: 'op' }, routes: FEED,
+        note: '切除无神经节细胞的肠段和明显扩张的结肠，把有神经节细胞的正常肠管拖到肛门吻合，排便恢复。',
+        vit: [['手术', 'Soave、Duhamel 等'], ['术后', '排便恢复']] }
+    ]
+  },
+  diarrhea: {
+    name: '小儿腹泻', short: '必考', en: 'Infantile diarrhoea', cat: '腹泻', color: 'var(--violet)',
+    summary: '婴幼儿最常见的消化系统疾病，6 个月～2 岁多见。肠道分泌增加或吸收减少，大便次数多、水分多，很快造成<b>脱水、代谢性酸中毒和低钾血症</b>。页面下方的补液计算器可以用来练液体疗法。',
+    chain: ['病原 / 喂养不当', '肠道分泌↑ 或 吸收↓', '大便次数多、水分多', '脱水 + 代谢性酸中毒 + 低钾', '液体疗法'],
+    facts: [
+      ['分类', '病程 < 2 周为急性腹泻，2 周～2 个月为迁延性腹泻，> 2 个月为慢性腹泻；按病因分感染性和非感染性'],
+      ['轮状病毒', '<b>秋冬季</b>（“秋季腹泻”），6～24 个月多见；起病急，常伴发热和上呼吸道感染症状，<b>先吐后泻</b>；大便次数多、量多、水分多，<b>黄色水样或蛋花汤样</b>、无腥臭；常并发脱水、酸中毒，自然病程 3～8 天'],
+      ['产毒性大肠杆菌', '肠毒素使肠道分泌增加（分泌性腹泻），大便呈水样或蛋花汤样，镜检无白细胞'],
+      ['侵袭性细菌', '志贺菌、空肠弯曲菌、侵袭性大肠杆菌等侵入肠黏膜，<b>黏液脓血便</b>、有腥臭，镜检有大量白细胞和数量不等的红细胞，全身中毒症状重，可有高热甚至惊厥'],
+      ['电解质', '<b>脱水</b>（等渗性最常见）；<b>代谢性酸中毒</b>：呼吸深快、口唇樱桃红、精神萎靡；<b>低钾血症</b>（血钾 < 3.5 mmol/L）：精神萎靡、腱反射减弱、腹胀、肠鸣音减弱、心音低钝，心电图 T 波低平、出现 U 波；补液后可出现低钙、低镁抽搐'],
+      ['治疗', '调整饮食、继续喂养；预防和纠正脱水（轻、中度口服补液盐 ORS，重度静脉补液）；<b>补锌</b>：6 个月以上每日 20 mg，6 个月以下每日 10 mg，疗程 10～14 天；肠黏膜保护剂、微生态制剂；病毒性腹泻一般不用抗生素，侵袭性细菌感染选用敏感抗生素']
+    ],
+    exam: ['轮状病毒：秋冬季、6～24 月、先吐后泻、蛋花汤样便', '程度看体征（精神、前囟眼窝、眼泪、尿量、循环），性质看血钠', '重度脱水伴循环障碍：先用 2:1 等张含钠液 20 ml/kg 扩容'],
+    sign: 'villi', signTitle: '肠黏膜放大', signText: '',
+    states: [
+      { id: 'rota', label: '轮状病毒（渗透性）', anat: { diar: 'rota' }, routes: [['feed', 3.2], ['bile', 1.2], ['vomit', 0.35]], spd: { si: 2.4, col: 2.6 }, colors: { col1: 'wat', col2: 'wat' }, vgate: { per: 9, on: 1 },
+        note: '轮状病毒侵入小肠绒毛顶端上皮，绒毛变短，双糖酶（如乳糖酶）减少；未消化的乳糖留在肠腔，渗透压升高，把水“拉”进肠腔，引起<b>渗透性腹泻</b>（病毒的 NSP4 蛋白也会促进分泌）。',
+        vit: [['大便', '黄色水样、蛋花汤样'], ['镜检', '偶见少量白细胞']],
+        signText: '绒毛顶端上皮被破坏，乳糖不能水解吸收，肠腔渗透压升高，水分进入肠腔。' },
+      { id: 'etec', label: '产毒性大肠杆菌（分泌性）', anat: { diar: 'etec' }, routes: [['feed', 3.2], ['bile', 1.2]], spd: { si: 2.4, col: 2.8 }, colors: { col1: 'wat2', col2: 'wat2' },
+        note: '细菌不侵入黏膜，靠<b>肠毒素</b>致病：毒素使上皮细胞内 cAMP（或 cGMP）升高，抑制 Na⁺、Cl⁻ 和水的吸收，促进 Cl⁻ 分泌，肠腔液体大增，排出大量水样便。',
+        vit: [['大便', '水样'], ['镜检', '无白细胞']],
+        signText: '绒毛结构完整；肠毒素使 cAMP 升高，隐窝细胞分泌 Cl⁻ 和水，吸收减少。' },
+      { id: 'inv', label: '侵袭性细菌（渗出性）', anat: { diar: 'inv' }, routes: [['feed', 2.6], ['bile', 1], ['blood', 1.6]], spd: { si: 1.8, col: 2.2 }, colors: { col1: 'pus', col2: 'pus' },
+        note: '细菌直接侵入肠黏膜（以结肠为主），引起充血、水肿、溃疡和渗出，排出含<b>黏液、脓和血</b>的粪便，常伴高热等全身中毒症状。',
+        vit: [['大便', '黏液脓血便'], ['镜检', '大量白细胞、红细胞']],
+        signText: '细菌侵入并破坏黏膜，形成溃疡；白细胞、红细胞和黏液渗入肠腔。' }
+    ]
+  }
+};
+const CMP_IDS = ['ger', 'ihps', 'intus', 'hd', 'diarrhea'];
+const CMP = [
+  ['好发年龄', ['小婴儿（生理性多见）', '生后 2～4 周，男孩多', '2 岁内，60% 在 1 岁内', '新生儿期起病', '6～24 个月，秋冬季']],
+  ['主要表现', ['餐后溢乳、呕吐', '进行性喷射性呕吐', '阵发性哭闹 + 呕吐 + 血便', '胎便延迟、便秘、腹胀', '先吐后泻、水样便']],
+  ['呕吐物', ['奶液', '乳汁或乳凝块，不含胆汁', '早期奶液，晚期可含胆汁', '可含胆汁（低位梗阻）', '病初呕吐']],
+  ['大便', ['正常', '量少', '果酱样黏液血便', '顽固性便秘', '蛋花汤样或水样']],
+  ['腹部体征', ['无特殊', '胃蠕动波 + 右上腹橄榄样肿块', '右上腹腊肠样肿块，右下腹空虚', '腹胀、肠型；指检爆发性排便', '肠鸣音活跃']],
+  ['关键检查', ['24 h 食管 pH 监测', 'B 超：肌层 ≥ 4 mm', 'B 超同心圆征；空气灌肠', '钡灌肠三段；RAIR 消失；活检', '大便常规、病毒抗原']],
+  ['并发症', ['食管炎、吸入性肺炎', '低氯低钾性碱中毒', '肠坏死、腹膜炎', '小肠结肠炎', '脱水、酸中毒、低钾']],
+  ['治疗要点', ['体位、稠厚喂养、抑酸', '幽门环肌切开术', '48 h 内灌肠复位', '切除无神经节细胞肠段', '补液、补锌、继续喂养']]
+];
+
+</script>
+<script>
+'use strict';
+/* Gut: schematic child GI tract (viewBox 600x700) + content-particle engine with peristaltic waves. */
+const Gut = (() => {
+  const NS = 'http://www.w3.org/2000/svg', STEP = 3;
+  const P = {
+    torso: 'M262 82C262 98 250 106 226 112C180 122 150 132 142 170C134 220 136 300 142 380C146 460 140 540 150 610C156 652 190 690 232 700L368 700C410 690 444 652 450 610C460 540 454 460 458 380C464 300 466 220 458 170C450 132 420 122 374 112C350 106 338 98 338 82Z',
+    torsoBig: 'M262 82C262 98 250 106 226 112C180 122 150 132 142 170C134 220 132 300 128 380C116 470 114 560 138 620C158 664 196 692 232 700L368 700C404 692 442 664 462 620C486 560 484 470 472 380C468 300 466 220 458 170C450 132 420 122 374 112C350 106 338 98 338 82Z',
+    lungL: 'M282 124C240 116 186 128 170 170C160 200 162 222 178 228C210 220 250 214 280 212Z',
+    lungR: 'M318 124C360 116 414 128 430 170C440 200 438 222 422 228C390 220 350 214 320 212Z',
+    diaph: 'M146 238C200 202 266 202 300 222C334 202 400 202 454 238',
+    liver: 'M150 240C196 212 262 210 302 226L320 240C312 262 292 284 260 296C228 306 190 306 168 294C152 284 146 262 150 240Z',
+    panc: 'M232 364C262 354 300 352 340 346C380 340 418 334 446 326L450 340C420 350 382 358 342 364C302 370 264 372 236 380Z',
+    eso: 'M300 62L300 122C300 170 302 202 308 224C312 238 320 248 330 256',
+    stom: 'M338 250C352 222 384 212 408 216C442 222 468 246 470 280C472 316 446 342 406 348C366 354 324 348 296 334L282 328L282 310C298 308 310 300 316 288C320 278 322 268 324 258Z',
+    pyl: 'M287 319L250 322',
+    duo: 'M250 322C236 322 224 326 220 340L216 382C214 396 222 402 236 402L300 400C314 398 322 392 324 380',
+    bile: 'M246 314C242 334 234 352 226 368',
+    jej: 'M324 380C326 410 330 440 344 458L396 458C412 458 412 486 396 486L232 486C216 486 216 514 232 514L396 514C412 514 412 542 396 542L240 542C226 542 214 548 206 554L194 561',
+    colA: 'M180 580L178 430C178 418 186 412 198 412C240 414 270 426 300 426C340 426 380 414 420 410C432 409 440 414 442 424L444 560',
+    colA2: 'M178 520L178 430C178 418 186 412 198 412C240 414 270 426 300 426C340 426 380 414 420 410C432 409 440 414 442 424L444 560',
+    sig: 'M444 560C444 590 420 606 390 604C360 602 344 586 324 590C306 594 300 606 300 620',
+    rect: 'M300 620L300 684',
+    app: 'M178 594C170 606 172 620 180 628'
+  };
+  /* particle segments: sp speed px/s, c colour (stage number 0 milk..2 stool, [from,to], or key), L layer, w spread, t speed type */
+  const S = {
+    eso: { d: P.eso, sp: 150, c: 0, L: 1, w: 7 },
+    sto: { d: 'M330 258C348 238 392 228 428 246C460 264 458 312 424 328C392 342 340 340 300 326', sp: 34, c: 0, L: 1, w: 36 },
+    pyl: { d: 'M300 326L286 320L250 322', sp: 40, c: 0, L: 1, w: 5 },
+    duo: { d: P.duo, sp: 70, c: [0, 0.9], L: 1, w: 8 },
+    bile: { d: 'M248 300C246 320 236 350 222 368', sp: 40, c: 'bile', L: 1, w: 2, en: 1 },
+    duob: { d: 'M220 368L216 382C214 396 222 402 236 402L300 400C314 398 322 392 324 380', sp: 70, c: 'bile', L: 1, w: 7 },
+    jej: { d: P.jej, sp: 75, c: [1, 1.5], L: 1, w: 7, t: 'si' },
+    jejT: { d: 'M324 380C326 410 330 440 344 458L396 458C412 458 412 486 396 486L232 486C216 486 216 514 232 514L396 514C412 514 412 542 396 542L250 542', sp: 75, c: [1, 1.4], L: 1, w: 9, t: 'si', ex: 1 },
+    col1: { d: 'M196 560C186 560 180 556 180 548L178 430C178 418 186 412 198 412C240 414 270 426 300 426C340 426 380 414 420 410C432 409 440 414 442 424L444 560', sp: 48, c: [1.6, 1.95], L: 2, w: 18, t: 'col' },
+    colR: { d: 'M196 560C186 560 180 556 180 548L178 430C178 418 186 412 198 412C240 414 270 426 300 426C340 426 380 414 420 410C432 409 440 414 442 424L444 552', sp: 48, c: [1.6, 1.95], L: 2, w: 36, t: 'col', ex: 1 },
+    col2: { d: 'M444 560C444 590 420 606 390 604C360 602 344 586 324 590C306 594 300 606 300 620L300 696', sp: 48, c: [1.95, 2], L: 2, w: 14, t: 'col', ex: 1 },
+    colB: { d: 'M444 556C444 590 420 606 390 604C360 602 344 586 324 590C306 594 300 606 300 620L300 700', sp: 250, c: 2, L: 2, w: 8, ex: 1 },
+    colf: { d: 'M190 412C240 414 270 426 300 426C340 426 380 414 420 410C432 409 440 414 442 424L444 560', sp: 55, c: 2, L: 2, w: 16, t: 'col' },
+    air: { d: 'M300 696L300 620C300 606 306 594 324 590C344 586 360 602 390 604C420 606 444 590 444 560L442 424C440 414 432 409 420 410C380 414 340 426 300 426C270 426 240 414 198 412C186 412 180 418 179 430L179 492', sp: 150, c: 'water', L: 2, w: 14, en: 1, ex: 1 },
+    vom: { d: 'M300 326C340 340 400 336 430 316C456 296 450 258 420 244C392 232 356 238 336 252C326 246 316 236 310 224C302 202 300 170 300 122L300 64', sp: 320, c: 0, L: 1, w: 7, t: 'vg' },
+    vomb: { d: 'M324 380C322 392 314 398 300 400L236 402C222 402 214 396 216 382L220 340C224 326 236 322 250 322L286 320C300 326 320 330 340 322C380 306 380 270 352 254C342 250 336 252 330 256C320 248 312 238 308 224C302 202 300 170 300 122L300 64', sp: 280, c: 'bilevom', L: 1, w: 6, t: 'vg', en: 1 },
+    spr1: { d: 'M300 60C286 54 262 60 246 88', sp: 240, c: 0, L: 3, w: 10, ex: 1 },
+    spr2: { d: 'M300 60C314 54 338 60 354 88', sp: 240, c: 0, L: 3, w: 10, ex: 1 },
+    rf: { d: 'M396 232C372 236 346 246 330 256C320 248 312 238 308 224C302 202 300 172 300 146', sp: 130, c: 0, L: 1, w: 6, t: 'tl' },
+    rfb: { d: 'M300 146C300 172 302 202 308 224C312 238 320 248 330 256', sp: 90, c: 0, L: 1, w: 5 },
+    rfh: { d: 'M396 232C372 236 346 246 330 256C320 248 312 238 308 224C302 202 300 170 300 122L300 72', sp: 170, c: 0, L: 1, w: 6, t: 'tl' },
+    rfhb: { d: 'M300 72L300 122C300 170 302 202 308 224C312 238 320 248 330 256', sp: 90, c: 0, L: 1, w: 5 },
+    asp: { d: 'M300 72C294 66 286 70 284 84L284 152', sp: 80, c: 0, L: 1, w: 3, ex: 1 },
+    gc: { d: 'M392 218C430 222 464 246 468 280C470 314 446 340 406 346C366 352 324 346 298 334', nop: 1 }
+  };
+  const SPR = ['spr1', 'spr2'];
+  const R = {
+    feed: { r: ['eso', 'sto', 'pyl', 'duo', 'jej', 'col1', 'col2'] },
+    bile: { r: ['bile', 'duob', 'jej', 'col1', 'col2'] },
+    feedT: { r: ['eso', 'sto', 'pyl', 'duo', 'jejT'] },
+    bileT: { r: ['bile', 'duob', 'jejT'] },
+    vomit: { r: ['eso', 'sto', 'vom', SPR] },
+    vomitB: { r: ['vomb', SPR], c: 'bilevom' },
+    blood: { r: ['colf', 'col2'], c: 'blood' },
+    air: { r: ['air'] },
+    ref: { r: ['rf', 'rfb'] },
+    refH: { r: ['rfh', 'rfhb'] },
+    asp: { r: ['rfh', 'asp'] },
+    retain: { r: ['eso', 'sto', 'pyl', 'duo', 'jej', 'colR'] },
+    retainB: { r: ['bile', 'duob', 'jej', 'colR'] },
+    gas: { r: ['colR'], gas: 1 },
+    burst: { r: ['colB'] },
+    burstGas: { r: ['colB'], gas: 1 }
+  };
+
+  let svg, pal, st, cid = '', parts = [], accs = [], routes = [], layers = [], rings = [], ringEls = [], les = null, segW = {}, colorOver = {};
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const rgbs = c => `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`;
+  function stageRGB(v) { return v <= 1 ? mix(pal.milk, pal.chyme, Math.max(0, v)) : mix(pal.chyme, pal.stool, Math.min(1, v - 1)); }
+  function keyRGB(k) {
+    switch (k) {
+      case 'bile': return pal.bile;
+      case 'blood': return pal.blood;
+      case 'water': return pal.water;
+      case 'wat': return mix(pal.chyme, pal.water, 0.4);
+      case 'wat2': return mix(pal.chyme, pal.water, 0.72);
+      case 'bilevom': return mix(pal.chyme, pal.bile, 0.55);
+      case 'pus': return mix(pal.chyme, pal.bile, 0.35);
+      default: return pal.milk;
+    }
+  }
+  function targetRGB(p, key, g) {
+    const c = p.over || colorOver[key] || g.c;
+    if (typeof c === 'string') return keyRGB(c);
+    if (Array.isArray(c)) return stageRGB(c[0] + (c[1] - c[0]) * Math.min(1, p.s / g.len));
+    return stageRGB(c);
+  }
+
+  function sample() {
+    const tmp = document.createElementNS(NS, 'svg');
+    tmp.setAttribute('width', '0'); tmp.setAttribute('height', '0');
+    tmp.style.cssText = 'position:absolute;visibility:hidden;left:0;top:0';
+    document.body.appendChild(tmp);
+    const p = document.createElementNS(NS, 'path');
+    tmp.appendChild(p);
+    for (const key in S) {
+      const g = S[key];
+      p.setAttribute('d', g.d);
+      const len = p.getTotalLength(), n = Math.max(2, Math.ceil(len / STEP) + 1);
+      const x = new Float32Array(n), y = new Float32Array(n), nx = new Float32Array(n), ny = new Float32Array(n);
+      for (let i = 0; i < n; i++) { const q = p.getPointAtLength(len * i / (n - 1)); x[i] = q.x; y[i] = q.y; }
+      for (let i = 0; i < n; i++) {
+        const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1), dx = x[b] - x[a], dy = y[b] - y[a], m = Math.hypot(dx, dy) || 1;
+        nx[i] = -dy / m; ny[i] = dx / m;
+      }
+      Object.assign(g, { len, n, x, y, nx, ny, st: len / (n - 1) });
+    }
+    tmp.remove();
+  }
+  function at(g, s) {
+    const f = Math.max(0, Math.min(g.len, s)) / g.st;
+    let i = f | 0;
+    if (i >= g.n - 1) i = g.n - 2;
+    const t = f - i;
+    return [g.x[i] + (g.x[i + 1] - g.x[i]) * t, g.y[i] + (g.y[i + 1] - g.y[i]) * t, g.nx[i], g.ny[i]];
+  }
+  const gateOn = (t, gt) => (gt && (t % gt.per) < gt.on ? 1 : 0);
+
+  function pick(route) {
+    const out = [];
+    for (const e of route) {
+      const v = Array.isArray(e) ? e[(Math.random() * e.length) | 0] : e;
+      for (const s of v.split('+')) out.push(s);
+    }
+    return out;
+  }
+  function enter(p, prev) {
+    const g = S[p.seq[p.i]];
+    if (g.L !== p.layer) { layers[g.L].appendChild(p.el); p.layer = g.L; }
+    p.prev = prev || targetRGB(p, p.seq[p.i], g);
+  }
+  function spawn(ri) {
+    const rt = routes[ri];
+    const p = { seq: pick(rt.r), i: 0, s: 0, off: Math.random() * 2 - 1, layer: -1, c: '', o: -1, over: rt.c || null, gas: !!rt.gas };
+    p.el = document.createElementNS(NS, 'circle');
+    if (p.gas) { p.el.setAttribute('r', '5.5'); p.el.setAttribute('fill', 'none'); p.el.setAttribute('stroke-width', '1.6'); }
+    else { p.el.setAttribute('r', '3.4'); p.el.setAttribute('class', 'pt'); }
+    parts.push(p);
+    enter(p, null);
+  }
+  function speed(g, p, t) {
+    let f = (st.spd && g.t && st.spd[g.t]) || 1;
+    if (g.t === 'vg' && p.s < 20) f *= gateOn(t, st.vgate);
+    if (g.t === 'tl' && p.s < 20) f *= gateOn(t, st.tgate);
+    return g.sp * f;
+  }
+  function place(p, g, key) {
+    const [x0, y0, nx, ny] = at(g, p.s), w = (segW[key] ?? g.w) / 2;
+    p.el.setAttribute('cx', (x0 + nx * p.off * w).toFixed(1));
+    p.el.setAttribute('cy', (y0 + ny * p.off * w).toFixed(1));
+    const c = rgbs(mix(p.prev, targetRGB(p, key, g), Math.min(1, p.s / 40)));
+    if (c !== p.c) { p.el.setAttribute(p.gas ? 'stroke' : 'fill', p.gas ? rgbs(pal.water) : c); p.c = c; }
+    let o = 1;
+    if (g.en && p.i === 0 && p.s < 30) o = p.s / 30;
+    if (g.ex && p.i === p.seq.length - 1 && g.len - p.s < 40) o = Math.max(0, (g.len - p.s) / 40);
+    o = Math.round(o * 20) / 20;
+    if (o !== p.o) { p.el.setAttribute('opacity', String(o)); p.o = o; }
+  }
+  function step(dt, t, render) {
+    for (let i = 0; i < routes.length; i++) {
+      accs[i] += routes[i].n * dt;
+      while (accs[i] >= 1) { accs[i] -= 1; if (parts.length < 520) spawn(i); }
+    }
+    for (let j = parts.length - 1; j >= 0; j--) {
+      const p = parts[j];
+      let key = p.seq[p.i], g = S[key], dead = false;
+      p.s += speed(g, p, t) * dt;
+      while (p.s >= g.len) {
+        const over = p.s - g.len;
+        p.s = g.len;
+        const cur = targetRGB(p, key, g);
+        p.s = over;
+        p.i++;
+        if (p.i >= p.seq.length) { dead = true; break; }
+        key = p.seq[p.i]; g = S[key];
+        enter(p, cur);
+      }
+      if (dead) { p.el.remove(); parts.splice(j, 1); continue; }
+      if (render) place(p, g, key);
+    }
+  }
+
+  /* peristaltic waves: ticks pinching the tube wall, or indenting the greater curvature */
+  function ringsFor() {
+    const a = st.anat || {}, hdNarrow = a.hd && a.hd !== 'op';
+    const fast = a.diar ? 2.2 : 1;
+    const list = [
+      { seg: 'eso', n: 1, v: 150, hw: 7 },
+      { seg: 'gc', n: 2, v: a.pyl === 'thick' ? 30 : 22, len: a.pyl === 'thick' ? 22 : 10, big: a.pyl === 'thick' },
+      { seg: 'jej', n: a.intus && a.intus !== 'air' ? 8 : 7, v: (a.intus && a.intus !== 'air' ? 90 : 58) * fast, hw: a.intus && a.intus !== 'air' ? 10 : 6 },
+      { seg: 'col1', n: hdNarrow ? 2 : 3, v: (hdNarrow ? 12 : 22) * fast, hw: hdNarrow ? 26 : 15 }
+    ];
+    if (!hdNarrow) list.push({ seg: 'col2', n: 1, v: 22 * fast, hw: 12 });
+    return list;
+  }
+  function drawRings(t) {
+    let k = 0;
+    for (const r of rings) {
+      const g = S[r.seg];
+      for (let i = 0; i < r.n; i++) {
+        const el = ringEls[k++];
+        const s = ((t * r.v) + (g.len / r.n) * i) % g.len;
+        const [x, y, nx, ny] = at(g, s);
+        if (r.len) {
+          const sx = (390 - x) * nx + (290 - y) * ny > 0 ? 1 : -1;
+          el.setAttribute('d', `M${x.toFixed(1)} ${y.toFixed(1)}L${(x + sx * nx * r.len).toFixed(1)} ${(y + sx * ny * r.len).toFixed(1)}`);
+        } else {
+          const o = r.hw + 6, ii = r.hw - 1;
+          el.setAttribute('d', `M${(x + nx * o).toFixed(1)} ${(y + ny * o).toFixed(1)}L${(x + nx * ii).toFixed(1)} ${(y + ny * ii).toFixed(1)}M${(x - nx * o).toFixed(1)} ${(y - ny * o).toFixed(1)}L${(x - nx * ii).toFixed(1)} ${(y - ny * ii).toFixed(1)}`);
+        }
+      }
+    }
+    if (les) { // lower oesophageal sphincter: two bars across the junction, pushed apart while it relaxes
+      const open = gateOn(t, st.tgate), d = open ? 11 : 5, u = 0.707;
+      const bar = s => { const px = 323 - u * s, py = 249 + u * s; return `M${(px - u * 6).toFixed(1)} ${(py - u * 6).toFixed(1)}L${(px + u * 6).toFixed(1)} ${(py + u * 6).toFixed(1)}`; };
+      les.setAttribute('d', bar(d) + bar(-d));
+      les.setAttribute('stroke', open ? 'var(--defect)' : 'var(--muscle-edge)');
+    }
+  }
+
+  const CALL = {
+    normal: () => [{ x: 330, y: 252, tx: 468, ty: 196, t: '贲门松\n幽门紧' }, { x: 440, y: 300, tx: 478, ty: 332, t: '胃呈水平位' }],
+    ger: s => [{ x: 330, y: 252, tx: 468, ty: 196, t: '食管下括约肌\n一过性松弛' }]
+      .concat(s.anat.ger === 'gerd' ? [{ x: 302, y: 176, tx: 468, ty: 142, t: '反流性食管炎' }, { x: 284, y: 112, tx: 236, ty: 96, t: '误吸', a: 'end' }] : []),
+    ihps: s => s.anat.pyl === 'split'
+      ? [{ x: 266, y: 308, tx: 140, ty: 300, t: '幽门环肌\n已切开', a: 'end' }]
+      : [{ x: 254, y: 320, tx: 140, ty: 300, t: '幽门环肌肥厚\n橄榄样肿块', a: 'end' }, { x: 466, y: 290, tx: 478, ty: 332, t: '胃蠕动波\n由左向右' }, { x: 230, y: 356, tx: 140, ty: 378, t: '胆汁照常\n进入肠道', a: 'end' }],
+    intus: s => s.anat.intus === 'air'
+      ? [{ x: 450, y: 500, tx: 474, ty: 512, t: '空气逆行\n推回套叠' }, { x: 168, y: 512, tx: 140, ty: 520, t: '套叠复位中', a: 'end' }]
+      : [{ x: 160, y: 455, tx: 140, ty: 444, t: '腊肠样肿块\n（右上腹）', a: 'end' }, { x: 172, y: 566, tx: 140, ty: 586, t: '右下腹空虚', a: 'end' }]
+        .concat(s.anat.intus === 'late' ? [{ x: 306, y: 664, tx: 330, ty: 668, t: '果酱样血便' }] : []),
+    hd: s => s.anat.hd === 'op'
+      ? [{ x: 322, y: 592, tx: 474, ty: 636, t: '切除病变肠段\n后吻合' }]
+      : [{ x: 330, y: 596, tx: 474, ty: 636, t: '痉挛段\n无神经节细胞' }, { x: 452, y: 566, tx: 474, ty: 590, t: '移行段' }, { x: 466, y: 470, tx: 480, ty: 474, t: '扩张段' }],
+    diarrhea: s => [{ x: 404, y: 500, tx: 474, ty: 524, t: '肠蠕动加快' }, { x: 306, y: 664, tx: 330, ty: 668, t: s.anat.diar === 'inv' ? '黏液脓血便' : (s.anat.diar === 'rota' ? '蛋花汤样便' : '水样便') }]
+  };
+
+  function build() {
+    const a = st.anat || {}, hd = a.hd, hdN = hd && hd !== 'op', intus = a.intus;
+    const T = (x, y, t, cls = 'lbl', an = 'middle') => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${an}">${t}</text>`;
+    const tube = (d, w, lumen = 'var(--lumen)', cap = 'round') =>
+      `<path d="${d}" fill="none" stroke="var(--muscle-edge)" stroke-width="${w + 9}" stroke-linecap="${cap}"/><path d="${d}" fill="none" stroke="var(--muscle)" stroke-width="${w + 6}" stroke-linecap="${cap}"/><path d="${d}" fill="none" style="stroke:${lumen}" stroke-width="${w}" stroke-linecap="${cap}"/>`;
+    const ring = (x, y, rx, ry) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="var(--defect)" stroke-width="2" stroke-dasharray="4 4" class="pulse"/>`;
+    let h = `<path d="${hdN ? P.torsoBig : P.torso}" fill="var(--panel2)" stroke="var(--line)" stroke-width="2"/>`;
+    h += `<g style="fill:color-mix(in srgb, var(--red) 7%, transparent)"><path d="${P.lungL}"/><path d="${P.lungR}"/></g>`;
+    h += `<circle cx="300" cy="38" r="40" fill="var(--panel2)" stroke="var(--line)" stroke-width="2"/><path d="M288 58Q300 66 312 58" fill="none" stroke="var(--ink3)" stroke-width="2.5" stroke-linecap="round"/>`;
+    h += `<path d="M284 66L284 152" stroke="var(--line)" stroke-width="12" stroke-linecap="round"/>` + [80, 94, 108, 122, 136].map(y => `<path d="M279 ${y}h10" stroke="var(--ink3)" stroke-width="1.5"/>`).join('');
+    h += `<path d="${P.diaph}" fill="none" stroke="var(--muscle-edge)" stroke-width="3" stroke-dasharray="7 5"/>`;
+    h += `<path d="${P.liver}" fill="var(--liver)" opacity=".55"/>`;
+    h += `<path d="${P.panc}" fill="var(--chyme)" opacity=".18"/>`;
+    h += `<ellipse cx="248" cy="302" rx="11" ry="15" transform="rotate(-25 248 302)" style="fill:color-mix(in srgb, var(--bile) 55%, var(--panel2))" stroke="var(--muscle-edge)" stroke-width="1.2"/>`;
+    h += `<path d="${P.bile}" fill="none" style="stroke:color-mix(in srgb, var(--bile) 60%, var(--panel2))" stroke-width="6" stroke-linecap="round"/>`;
+    const esoLumen = a.ger === 'gerd' ? 'color-mix(in srgb, var(--red) 40%, var(--lumen))' : 'var(--lumen)';
+    h += tube(P.eso, 13, esoLumen);
+    h += `<path d="${P.stom}" fill="none" stroke="var(--muscle-edge)" stroke-width="11" stroke-linejoin="round"/><path d="${P.stom}" fill="var(--lumen)" stroke="var(--muscle)" stroke-width="8" stroke-linejoin="round"/>`;
+    if (a.pyl === 'thick') h += `<path d="${P.pyl}" stroke="var(--muscle-edge)" stroke-width="40" stroke-linecap="round"/><path d="${P.pyl}" stroke="var(--muscle)" stroke-width="36" stroke-linecap="round"/><path d="${P.pyl}" stroke="var(--lumen)" stroke-width="4"/>` + ring(268, 320, 32, 28);
+    else if (a.pyl === 'split') h += `<path d="${P.pyl}" stroke="var(--muscle-edge)" stroke-width="34" stroke-linecap="round"/><path d="${P.pyl}" stroke="var(--muscle)" stroke-width="30" stroke-linecap="round"/><path d="${P.pyl}" stroke="var(--lumen)" stroke-width="13"/><path d="M282 305L254 308" stroke="var(--lumen)" stroke-width="4" stroke-linecap="round"/>`;
+    else h += tube(P.pyl, 11, 'var(--lumen)', 'butt');
+    h += tube(P.duo, 14);
+    h += tube(P.jej, intus && intus !== 'air' ? 17 : 12);
+    h += '<g id="g1"></g>';
+    // colon
+    const ghost = intus && intus !== 'air';
+    if (ghost) h += `<path d="M180 586L178 520" stroke="var(--muscle-edge)" stroke-width="3" stroke-dasharray="5 5" fill="none"/><path d="${P.app}" stroke="var(--muscle-edge)" stroke-width="2" stroke-dasharray="4 4" fill="none"/>`;
+    else h += tube(P.app, 6);
+    const cw = hdN ? 50 : 30, cLumen = hdN ? 'color-mix(in srgb, var(--stool) 35%, var(--lumen))' : 'var(--lumen)';
+    h += tube(ghost ? P.colA2 : P.colA, cw, cLumen);
+    if (hdN) h += `<polygon points="418,546 470,546 452,580 436,580" fill="var(--muscle)" stroke="var(--muscle-edge)" stroke-width="1.5"/><polygon points="424,548 464,548 448,578 440,578" style="fill:${cLumen}"/>`;
+    h += tube(P.sig, hdN ? 10 : 24) + tube(P.rect, hdN ? 10 : 20, 'var(--lumen)', 'butt');
+    h += `<ellipse cx="300" cy="688" rx="9" ry="4" fill="var(--muscle-edge)"/>`;
+    if (hd) { // ganglion cells along the bowel wall
+      const g = S.col1, dots = [];
+      for (let s = 30; s < g.len - 10; s += 24) {
+        const [x, y, nx, ny] = at(g, s), o = (cw / 2) + 3;
+        dots.push(`<circle cx="${(x + nx * o).toFixed(1)}" cy="${(y + ny * o).toFixed(1)}" r="2.3"/><circle cx="${(x - nx * o).toFixed(1)}" cy="${(y - ny * o).toFixed(1)}" r="2.3"/>`);
+      }
+      if (hd === 'op') { const g2 = S.col2; for (let s = 20; s < g2.len - 90; s += 24) { const [x, y, nx, ny] = at(g2, s); dots.push(`<circle cx="${(x + nx * 15).toFixed(1)}" cy="${(y + ny * 15).toFixed(1)}" r="2.3"/><circle cx="${(x - nx * 15).toFixed(1)}" cy="${(y - ny * 15).toFixed(1)}" r="2.3"/>`); } }
+      h += `<g fill="var(--violet)">${dots.join('')}</g>`;
+      if (hdN) h += ring(372, 600, 84, 22);
+    }
+    if (intus) { // telescoped ileum inside the ascending colon
+      const [cx, cy, rx, ry] = intus === 'air' ? [180, 512, 16, 26] : [179, 456, 21, 44];
+      if (intus !== 'air') h += `<path d="M194 561C186 552 182 530 181 ${cy + ry - 4}" fill="none" stroke="var(--muscle-edge)" stroke-width="2.5" stroke-dasharray="4 3"/>`;
+      h += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="var(--muscle)" stroke="var(--muscle-edge)" stroke-width="2"/>`;
+      h += `<ellipse cx="${cx}" cy="${cy}" rx="${rx - 6}" ry="${ry - 7}" style="fill:color-mix(in srgb, var(--blood) 22%, var(--lumen))" stroke="var(--muscle-edge)" stroke-width="1.2"/>`;
+      h += `<ellipse cx="${cx}" cy="${cy}" rx="${rx - 12}" ry="${ry - 15}" fill="var(--muscle)" stroke="var(--muscle-edge)" stroke-width="1.2"/>`;
+      h += ring(cx, cy, rx + 8, ry + 8);
+    }
+    h += '<g id="g2"></g>';
+    h += `<g id="rings" fill="none" stroke="var(--muscle-edge)" stroke-linecap="round"></g>`;
+    if (a.ger) h += `<path id="les" fill="none" stroke-width="5" stroke-linecap="round"/>`;
+    // labels
+    h += T(318, 64, '口', 'lbl2', 'start') + T(270, 112, '气管', 'lbl2', 'end') + T(316, 160, '食管', 'lbl', 'start') + T(142, 238, '膈肌', 'lbl2', 'end');
+    h += T(214, 266, '肝') + T(204, 318, '胆囊', 'lbl2', 'end') + T(430, 304, '胃') + T(272, 348, '幽门', 'lbl2') + T(198, 380, '十二指肠', 'lbl2', 'end');
+    h += T(290, 468, '小肠') + T(384, 398, '横结肠', 'lbl2') + T(hdN ? 146 : 154, 480, '升结肠', 'lbl2', 'end') + T(hdN ? 476 : 466, 504, '降结肠', 'lbl2', 'start');
+    if (!ghost) h += T(154, 574, '盲肠', 'lbl2', 'end') + T(166, 630, '阑尾', 'lbl2', 'end');
+    h += T(452, 620, '乙状结肠', 'lbl2', 'start') + T(316, 648, '直肠', 'lbl2', 'start') + T(316, 692, '肛门', 'lbl2', 'start');
+    for (const c of (CALL[cid] || (() => []))(st)) {
+      const an = c.a || 'start', dx = an === 'end' ? 4 : -4, lines = c.t.split('\n');
+      h += `<line class="lead" x1="${c.x}" y1="${c.y}" x2="${c.tx + dx}" y2="${c.ty - 4}" stroke="var(--defect)" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+      h += `<text x="${c.tx}" y="${c.ty}" class="callout" text-anchor="${an}">${lines.map((l, i) => `<tspan x="${c.tx}" dy="${i ? 15 : 0}">${l}</tspan>`).join('')}</text>`;
+    }
+    h += '<g id="g3"></g>';
+    return h;
+  }
+
+  function setState(condId, state) {
+    cid = condId; st = state;
+    for (const p of parts) p.el.remove();
+    parts = [];
+    const a = st.anat || {};
+    segW = {};
+    if (a.pyl === 'thick') segW.pyl = 2;
+    if (a.hd && a.hd !== 'op') { segW.col2 = 5; segW.col1 = 34; }
+    colorOver = st.colors || {};
+    svg.innerHTML = build();
+    layers = [null, svg.querySelector('#g1'), svg.querySelector('#g2'), svg.querySelector('#g3')];
+    rings = ringsFor();
+    const rg = svg.querySelector('#rings');
+    ringEls = [];
+    for (const r of rings) for (let i = 0; i < r.n; i++) {
+      const el = document.createElementNS(NS, 'path');
+      el.setAttribute('stroke-width', r.big ? '5' : '3');
+      rg.appendChild(el); ringEls.push(el);
+    }
+    les = svg.querySelector('#les');
+    routes = (st.routes || []).map(([name, n]) => ({ ...R[name], n }));
+    accs = routes.map(() => Math.random());
+    for (let i = 0; i < 400; i++) step(0.1, i * 0.1, false);
+  }
+
+  return {
+    init(el) { svg = el; sample(); },
+    setPalette(p) { pal = p; },
+    setState,
+    tick(dt, t) { if (!st) return; step(dt, t, true); drawRings(t); }
+  };
+})();
+
+</script>
+<script>
+'use strict';
+/* Key-finding figures (viewBox 440x170): stool chart, pH trace, ultrasound and barium schematics, villi mechanisms. */
+const Sign = (() => {
+  const T = (x, y, t, o = '') => `<text x="${x}" y="${y}" font-size="14" text-anchor="middle" ${o}>${t}</text>`;
+  const W = (x, y, t, o = '') => T(x, y, t, `fill="#f2f2f2" ${o}`);
+  const seeded = seed => { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; };
+  const speckle = (n, seed, x0, y0, w, h, col) => {
+    const r = seeded(seed); let d = '';
+    for (let i = 0; i < n; i++) d += `M${(x0 + r() * w).toFixed(1)} ${(y0 + r() * h).toFixed(1)}h1.6`;
+    return `<path d="${d}" stroke="${col}" stroke-width="1.6" opacity=".55"/>`;
+  };
+  const wrap = (body, label) => `<svg viewBox="0 0 440 170" role="img" aria-label="${label}" style="max-width:520px;margin:0 auto">${body}</svg>`;
+
+  const F = {
+    stool: () => wrap([['#2d3a1f', '胎便', '墨绿、黏稠'], ['#e3a91c', '母乳喂养', '金黄色糊状'], ['#cdb46a', '人工喂养', '淡黄、较干']].map(([c, a, b], i) => {
+      const x = 75 + i * 145;
+      return `<path d="M${x - 40} 64C${x - 44} 36 ${x - 8} 28 ${x + 10} 34C${x + 40} 30 ${x + 48} 60 ${x + 36} 80C${x + 22} 98 ${x - 30} 98 ${x - 40} 64Z" fill="${c}" stroke="var(--ink3)" stroke-width="1"/>` +
+        T(x, 124, a, 'font-weight="700" fill="var(--ink)"') + T(x, 146, b, 'fill="var(--ink2)"');
+    }).join(''), '三种婴儿粪便颜色'),
+
+    ph: st => {
+      const eps = { phys: [[.13, .012], [.31, .01], [.47, .014]], gerd: [[.07, .03], [.17, .025], [.29, .04], [.4, .03], [.52, .05], [.63, .05], [.72, .07], [.83, .06], [.93, .03]], tx: [[.16, .012], [.5, .01]] }[st.anat.ger] || [];
+      const X = f => 44 + f * 384, Y = ph => 130 - ph * 14.5, r = seeded(11);
+      const pts = [];
+      for (let f = 0; f <= 1.0001; f += 0.004) {
+        let ph = 5.8 + (r() - 0.5) * 0.9;
+        for (const [c, w] of eps) if (Math.abs(f - c) < w) ph = 2.4 + r() * 1.1;
+        pts.push(`${X(f).toFixed(1)},${Y(ph).toFixed(1)}`);
+      }
+      return wrap(`<rect x="${X(.6)}" y="10" width="${X(.95) - X(.6)}" height="122" fill="var(--panel2)"/>` + T((X(.6) + X(.95)) / 2, 26, '睡眠', 'fill="var(--ink3)"') +
+        `<path d="M44 ${Y(4)}H428" stroke="var(--defect)" stroke-width="1.5" stroke-dasharray="5 4"/>` +
+        `<polyline points="${pts.join(' ')}" fill="none" stroke="var(--ink)" stroke-width="1.4"/>` +
+        `<path d="M44 10V130H428" fill="none" stroke="var(--ink3)" stroke-width="1"/>` +
+        T(30, Y(7) + 5, '7', 'fill="var(--ink3)"') + T(30, Y(4) + 5, '4', 'fill="var(--defect)" font-weight="700"') + T(30, Y(1) + 5, '1', 'fill="var(--ink3)"') +
+        T(44, 152, '0 h', 'fill="var(--ink3)"') + T(236, 152, '12 h', 'fill="var(--ink3)"') + T(424, 152, '24 h', 'fill="var(--ink3)"') +
+        `<text x="54" y="26" font-size="14" fill="var(--ink2)">pH</text>`, '24 小时食管 pH 曲线');
+    },
+
+    uspyl: () => wrap(`<rect width="440" height="170" rx="10" fill="#4b4b4b"/>` + speckle(420, 3, 0, 0, 440, 170, '#9a9a9a') +
+      `<circle cx="110" cy="84" r="46" fill="#191919"/><circle cx="110" cy="84" r="20" fill="#dadada"/><circle cx="110" cy="84" r="8" fill="#2a2a2a"/>` +
+      `<path d="M131 84H156M131 78v12M156 78v12" stroke="#ffd34d" stroke-width="2"/>` + W(110, 24, '横切面：靶环征') + W(110, 156, '肌层厚 ≥ 4 mm', 'fill="#ffd34d"') +
+      `<rect x="240" y="54" width="172" height="60" rx="26" fill="#191919"/><path d="M250 84C290 80 330 88 404 83" stroke="#dadada" stroke-width="7" fill="none" stroke-linecap="round"/>` +
+      `<path d="M250 42H404M250 36v12M404 36v12" stroke="#ffd34d" stroke-width="2"/>` + W(326, 24, '纵切面') + W(326, 156, '幽门管长 ≥ 17 mm', 'fill="#ffd34d"'), '幽门超声示意'),
+
+    usint: () => wrap(`<rect width="440" height="170" rx="10" fill="#474747"/>` + speckle(420, 5, 0, 0, 440, 170, '#999') +
+      [[50, '#d4d4d4'], [41, '#262626'], [33, '#c4c4c4'], [24, '#2e2e2e'], [15, '#d0d0d0'], [7, '#262626']].map(([r, c]) => `<circle cx="110" cy="88" r="${r}" fill="${c}"/>`).join('') +
+      W(110, 24, '横断面：同心圆征') +
+      `<rect x="232" y="48" width="184" height="80" rx="12" fill="#262626"/><path d="M232 56H416M232 120H416" stroke="#d4d4d4" stroke-width="6"/>` +
+      `<path d="M416 72H290C276 72 268 80 268 88C268 96 276 104 290 104H416" fill="none" stroke="#c8c8c8" stroke-width="6"/><path d="M290 88H416" stroke="#e0e0e0" stroke-width="4"/>` +
+      W(326, 24, '纵切面：套筒征') + W(326, 156, '套入的肠管层层叠在一起'), '肠套叠超声示意'),
+
+    barium: () => {
+      let scal = '';
+      for (let x = 214; x < 414; x += 25) scal += `<path d="M${x} 58Q${x + 12.5} 48 ${x + 25} 58M${x} 132Q${x + 12.5} 142 ${x + 25} 132" stroke="#e9e9e9" stroke-width="4" fill="none"/>`;
+      return wrap(`<rect width="440" height="170" rx="10" fill="#151517"/>` +
+        `<path d="M28 88H152L212 58H414V132H212L152 102H28Z" fill="#e9e9e9"/>` + scal +
+        W(90, 76, '痉挛段') + W(182, 46, '移行段') + W(312, 30, '扩张段') +
+        `<path d="M90 82V86M182 52V66M312 36V54" stroke="#ffd34d" stroke-width="2"/>` +
+        W(28, 128, '肛侧', 'text-anchor="start"') + W(312, 160, '24 h 后钡剂仍残留', 'fill="#ffd34d"'), '钡剂灌肠示意');
+    },
+
+    villi: st => {
+      const k = st.anat.diar, xs = [52, 120, 188, 256, 324, 392];
+      const villus = (x, top, jag) => jag
+        ? `<path d="M${x - 20} 142V${top + 6}L${x - 12} ${top}L${x - 4} ${top + 7}L${x + 4} ${top - 1}L${x + 12} ${top + 6}L${x + 20} ${top}V142Z" fill="var(--muscle)" stroke="var(--muscle-edge)" stroke-width="1.5"/>`
+        : `<path d="M${x - 20} 142V${top + 20}Q${x - 20} ${top} ${x} ${top}Q${x + 20} ${top} ${x + 20} ${top + 20}V142Z" fill="var(--muscle)" stroke="var(--muscle-edge)" stroke-width="1.5"/>`;
+      const arrow = (x, y1, y2) => `<path d="M${x} ${y1}V${y2}M${x - 5} ${y2 + 7}L${x} ${y2}L${x + 5} ${y2 + 7}" stroke="var(--water)" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+      const rod = (x, y, rot = 0) => `<rect x="${x - 7}" y="${y - 3.5}" width="14" height="7" rx="3.5" fill="var(--ok)" transform="rotate(${rot} ${x} ${y})"/>`;
+      let b = `<rect width="440" height="170" rx="10" fill="var(--lumen)"/><rect y="138" width="440" height="32" fill="var(--muscle)"/>`;
+      if (k === 'rota') {
+        b += xs.map((x, i) => villus(x, i % 2 ? 84 : 92, true)).join('');
+        b += xs.map(x => `<circle cx="${x - 6}" cy="86" r="4" fill="var(--red)"/><circle cx="${x + 8}" cy="90" r="3.5" fill="var(--red)"/>`).join('');
+        const r = seeded(9);
+        for (let i = 0; i < 14; i++) b += `<rect x="${(20 + r() * 400).toFixed(0)}" y="${(40 + r() * 26).toFixed(0)}" width="7" height="7" rx="2" fill="var(--chyme)"/>`;
+        b += arrow(86, 96, 72) + arrow(222, 96, 72) + arrow(358, 96, 72);
+        b += T(110, 24, '病毒破坏绒毛顶端', 'fill="var(--ink)" font-weight="700"') + T(330, 24, '乳糖留在肠腔，水被拉进来', 'fill="var(--ink)"');
+      } else if (k === 'etec') {
+        b += xs.map(x => villus(x, 56, false)).join('');
+        b += [[86, 40, 20], [158, 34, -15], [292, 42, 10], [370, 36, -25]].map(([x, y, a]) => rod(x, y, a)).join('');
+        b += [86, 154, 222, 290, 358].map(x => arrow(x, 150, 108)).join('');
+        b += T(120, 24, '肠毒素：cAMP↑', 'fill="var(--ink)" font-weight="700"') + T(330, 24, '隐窝分泌 Cl⁻ 和水', 'fill="var(--ink)"');
+      } else {
+        b += xs.map((x, i) => (i === 3 ? '' : villus(x, 60, false))).join('');
+        b += `<path d="M236 142Q256 118 276 142Z" fill="var(--red)" opacity=".75"/>`;
+        b += [[52, 110, 80], [188, 104, 70], [324, 112, 90]].map(([x, y, a]) => rod(x, y, a)).join('');
+        b += [[230, 70], [270, 90], [250, 46], [150, 34], [360, 30]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6.5" fill="#ffffff" stroke="var(--ink3)" stroke-width="1"/><circle cx="${x}" cy="${y}" r="2.6" fill="var(--violet)"/>`).join('');
+        b += [[290, 60], [212, 96], [300, 34], [110, 46]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="6" ry="4.5" fill="var(--red)"/>`).join('');
+        b += T(110, 24, '侵入黏膜、形成溃疡', 'fill="var(--ink)" font-weight="700"') + T(330, 24, '白细胞、红细胞渗出', 'fill="var(--ink)"');
+      }
+      return wrap(b, '肠黏膜示意');
+    }
+  };
+  return { render: (key, st) => (F[key] ? F[key](st) : '') };
+})();
+
+</script>
+<script>
+'use strict';
+/* Dehydration tables and first-day fluid plan (numbers per 《儿科学》液体疗法 teaching rules). */
+const Fluid = (() => {
+  const DEG = [
+    { id: 'mild', name: '轻度', total: [90, 120], loss: '30～50 ml/kg', pct: '3%～5%', ors: [50, 80] },
+    { id: 'mod', name: '中度', total: [120, 150], loss: '50～100 ml/kg', pct: '5%～10%', ors: [80, 100] },
+    { id: 'sev', name: '重度', total: [150, 180], loss: '100～120 ml/kg', pct: '> 10%' }
+  ];
+  const SIGNS = [
+    ['失水占体重', d => d.pct], ['累积损失量', d => d.loss],
+    ['精神', ['稍差', '萎靡或烦躁不安', '极度萎靡、淡漠，昏睡甚至昏迷']],
+    ['皮肤弹性', ['稍差', '较差', '极差']],
+    ['前囟、眼窝', ['稍凹陷', '明显凹陷', '极明显凹陷']],
+    ['眼泪', ['有', '少', '无']],
+    ['尿量', ['稍少', '明显减少', '极少或无尿']],
+    ['周围循环', ['正常', '四肢稍凉', '四肢厥冷、脉细弱、血压下降（休克）']]
+  ];
+  const NAT = [
+    { id: 'iso', name: '等渗性', na: '130～150', feat: '最常见，水钠成比例丢失', ton: '1/2 张', sol: '2:3:1 液' },
+    { id: 'hypo', name: '低渗性', na: '< 130', feat: '失钠多于失水，脱水征重，易休克', ton: '2/3 张', sol: '4:3:2 液' },
+    { id: 'hyper', name: '高渗性', na: '> 150', feat: '失水多于失钠，口渴、高热、烦躁、肌张力高甚至惊厥', ton: '1/3 张', sol: '1:2 液' }
+  ];
+  const MIX = [['2:1 液', '2 : 0 : 1', '等张'], ['4:3:2 液', '4 : 3 : 2', '2/3 张'], ['2:3:1 液', '2 : 3 : 1', '1/2 张'], ['1:1 液', '1 : 1 : 0', '1/2 张'], ['1:2 液', '1 : 2 : 0', '1/3 张'], ['1:4 液', '1 : 4 : 0', '1/5 张']];
+  const S = { wt: 8, deg: 1, nat: 0, shock: false, shockTouched: false };
+  let tablesEl, calcEl;
+
+  const r0 = v => Math.round(v);
+  const r5 = v => Math.round(v / 5) * 5;
+
+  function tables() {
+    const d = S.deg, n = S.nat;
+    tablesEl.innerHTML = `
+      <div class="scroll"><table aria-label="脱水程度判断">
+        <thead><tr><th scope="col">脱水程度</th>${DEG.map((x, i) => `<th scope="col" class="${i === d ? 'cur' : ''}">${x.name}</th>`).join('')}</tr></thead>
+        <tbody>${SIGNS.map(([k, v]) => `<tr><th scope="row">${k}</th>${DEG.map((x, i) => `<td class="${i === d ? 'cur' : ''}">${typeof v === 'function' ? v(x) : v[i]}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table></div>
+      <div class="scroll"><table aria-label="脱水性质判断">
+        <thead><tr><th scope="col">脱水性质</th><th scope="col">血钠 mmol/L</th><th scope="col">特点</th><th scope="col">补液张力</th></tr></thead>
+        <tbody>${NAT.map((x, i) => `<tr><th scope="row" class="${i === n ? 'cur' : ''}">${x.name}</th><td class="${i === n ? 'cur' : ''}" style="white-space:nowrap">${x.na}</td><td class="${i === n ? 'cur' : ''}">${x.feat}</td><td class="${i === n ? 'cur' : ''}" style="white-space:nowrap">${x.ton}</td></tr>`).join('')}</tbody>
+      </table></div>
+      <div class="scroll"><table aria-label="常用混合液">
+        <thead><tr><th scope="col">常用混合液</th><th scope="col">0.9% NaCl : 5%～10% 葡萄糖 : 1.4% NaHCO₃</th><th scope="col">张力</th></tr></thead>
+        <tbody>${MIX.map(([a, b, c]) => `<tr><th scope="row">${a}</th><td>${b}</td><td style="white-space:nowrap">${c}</td></tr>`).join('')}</tbody>
+      </table></div>
+      <p class="note">1.4% NaHCO₃ 可用 1.87% 乳酸钠代替；性质不明时先按等渗性脱水补 1/2 张含钠液。</p>`;
+  }
+
+  function seg(id, items, cur) {
+    return `<div class="seg" role="group" id="${id}">${items.map((t, i) => `<button type="button" data-i="${i}" aria-pressed="${i === cur}">${t}</button>`).join('')}</div>`;
+  }
+
+  function calc() {
+    const wt = Math.min(60, Math.max(1, +S.wt || 0)), D = DEG[S.deg], N = NAT[S.nat];
+    const perKg = (D.total[0] + D.total[1]) / 2, total = wt * perKg;
+    const v1 = S.shock ? Math.min(300, 20 * wt) : 0;
+    const v2 = Math.max(0, total / 2 - v1), v3 = total / 2;
+    const [a2, b2] = [v2 / 12, v2 / 8], [a3, b3] = [v3 / 16, v3 / 12];
+    const rate1 = 20, rate2 = (v2 / 8) / wt, rate3 = (v3 / 14) / wt;
+    const h = r => Math.max(16, Math.min(100, r / rate1 * 100));
+    const blocks = [];
+    if (v1) blocks.push(`<div class="tl" style="flex:0 0 13%;height:100%;background:var(--red);color:var(--bg)"><b>扩容</b>${r0(v1)} ml<br>0.5～1 h</div>`);
+    blocks.push(`<div class="tl" style="flex:10 1 0;height:${h(rate2)}%;background:var(--violet);color:var(--bg)"><b>累积损失</b>${r0(v2)} ml · ${N.ton}</div>`);
+    blocks.push(`<div class="tl" style="flex:14 1 0;height:${h(rate3)}%;background:var(--ok);color:var(--bg)"><b>继续损失 + 生理需要</b>${r0(v3)} ml · 1/3～1/5 张</div>`);
+    const kcl = [200 * wt, 300 * wt];
+    const steps = [];
+    if (v1) steps.push(['var(--red)', `<b>扩容</b>：2:1 等张含钠液 20 ml/kg，共 <b>${r0(v1)} ml</b>，30～60 分钟内快速输入（总量不超过 300 ml），这部分从累积损失量中扣除。`]);
+    steps.push(['var(--violet)', `<b>补累积损失量</b>：约为总量的一半${v1 ? '，扣除扩容液后' : ''}共 <b>${r0(v2)} ml</b>，用 <b>${N.ton}</b>含钠液（如 ${N.sol}），8～12 h 内输完，约 ${r0(a2)}～${r0(b2)} ml/h。`]);
+    steps.push(['var(--ok)', `<b>补继续损失量和生理需要量</b>：余下 <b>${r0(v3)} ml</b>，用 1/3～1/5 张含钠液，12～16 h 内输完，约 ${r0(a3)}～${r0(b3)} ml/h（约 5 ml/kg·h）。`]);
+    steps.push(['var(--defect)', `<b>见尿补钾</b>：每日氯化钾 200～300 mg/kg，即 ${r0(kcl[0])}～${r0(kcl[1])} mg（10% KCl ${r0(kcl[0] / 100)}～${r0(kcl[1] / 100)} ml）；浓度不超过 0.3%（每 100 ml 液体最多加 10% KCl 3 ml），静脉输注不少于 6～8 h。`]);
+    steps.push(['var(--ink3)', `<b>纠正酸中毒</b>：中、重度酸中毒另加碱性液，5% NaHCO₃ 5 ml/kg（${r0(5 * wt)} ml）约提高 HCO₃⁻ 5 mmol/L，稀释成 1.4% 等张液后输注。出现抽搐先补 10% 葡萄糖酸钙，无效考虑低镁。`]);
+    let extra = '';
+    if (D.ors && !S.shock) extra += `<p class="note">能口服时可改用低渗 ORS：${D.name}脱水 ${D.ors[0]}～${D.ors[1]} ml/kg，即 ${r5(D.ors[0] * wt)}～${r5(D.ors[1] * wt)} ml，8～12 h 内补完累积损失量。</p>`;
+    if (N.id === 'hyper') extra += `<p class="note" style="color:var(--warn)">高渗性脱水纠正宜慢，血钠每日下降不超过 10 mmol/L，以防脑水肿。</p>`;
+    if (N.id === 'hypo') extra += `<p class="note" style="color:var(--warn)">低渗性脱水脱水征偏重、易休克，判断程度时容易估重一级，注意循环情况。</p>`;
+    calcEl.querySelector('#out').innerHTML = `
+      <div class="result"><span class="sub">第一天补液总量</span><span class="big">${r5(total)} ml</span>
+        <span class="sub">${D.name}脱水按 ${D.total[0]}～${D.total[1]} ml/kg 计，取中值 ${perKg} ml/kg；包括累积损失量、继续损失量和生理需要量</span></div>
+      <div><div class="timeline" aria-label="24 小时补液速度示意">${blocks.join('')}</div>
+        <div class="tlaxis"><span>0 h</span><span>${v1 ? '1 h' : ''}</span><span>8～12 h</span><span>24 h</span></div></div>
+      <ol class="steps">${steps.map(([c, t], i) => `<li><i style="background:${c}">${i + 1}</i><span>${t}</span></li>`).join('')}</ol>
+      ${extra}
+      <p class="note">原则：先快后慢、先浓后淡、先盐后糖、见尿补钾、见惊补钙。计算结果只用于练习，实际补液需按病情和复查结果调整。</p>`;
+  }
+
+  function render() {
+    tables();
+    calcEl.querySelector('#degSeg').outerHTML = seg('degSeg', DEG.map(d => d.name), S.deg);
+    calcEl.querySelector('#natSeg').outerHTML = seg('natSeg', NAT.map(d => d.name), S.nat);
+    calcEl.querySelector('#shock').checked = S.shock;
+    calc();
+  }
+
+  function init(tEl, cEl) {
+    tablesEl = tEl; calcEl = cEl;
+    calcEl.innerHTML = `
+      <h3>第一天补液计算</h3>
+      <div class="inputs">
+        <label class="field" for="wt">体重（kg）<input id="wt" type="number" inputmode="decimal" min="1" max="60" step="0.1" value="${S.wt}"></label>
+        <div class="field"><span>脱水程度</span><div id="degSeg"></div></div>
+        <div class="field"><span>脱水性质</span><div id="natSeg"></div></div>
+      </div>
+      <label class="check" for="shock"><input id="shock" type="checkbox">有明显周围循环障碍（四肢厥冷、脉弱、血压下降），需先扩容</label>
+      <div id="out"></div>`;
+    calcEl.addEventListener('input', e => {
+      if (e.target.id === 'wt') { S.wt = e.target.value; calc(); }
+      if (e.target.id === 'shock') { S.shock = e.target.checked; S.shockTouched = true; calc(); }
+    });
+    calcEl.addEventListener('click', e => {
+      const b = e.target.closest('.seg button');
+      if (!b) return;
+      const i = +b.dataset.i;
+      if (b.parentElement.id === 'degSeg') { S.deg = i; if (!S.shockTouched) S.shock = i === 2; }
+      else S.nat = i;
+      render();
+    });
+    render();
+  }
+  return { init, data: { DEG, SIGNS, NAT, MIX } };
+})();
+
+</script>
+<script>
+'use strict';
+{
+  const $ = id => document.getElementById(id);
+  const stage = $('stage');
+  const ORDER = GROUPS.flatMap(g => g.ids);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 'normal', si = 0, playing = !reduce, speed = 1, clock = 0;
+
+  /* resolve theme colours (light-dark tokens) into rgb for particle mixing */
+  const probe = document.createElement('span');
+  probe.style.display = 'none';
+  document.body.appendChild(probe);
+  function rgb(v) {
+    probe.style.color = `var(${v})`;
+    const s = getComputedStyle(probe).color, n = (s.match(/[\d.]+/g) || ['0', '0', '0']).map(Number);
+    return s.startsWith('color(') ? n.slice(0, 3).map(x => x * 255) : n.slice(0, 3);
+  }
+  function palette() {
+    Gut.setPalette({ milk: rgb('--milk'), chyme: rgb('--chyme'), stool: rgb('--stool'), bile: rgb('--bile'), blood: rgb('--blood'), water: rgb('--water') });
+  }
+
+  $('tabs').innerHTML = GROUPS.map(g => `<div class="tgroup"><span>${g.name}</span><div>${g.ids.map(id =>
+    `<button class="tab" role="tab" id="tab-${id}" data-id="${id}" aria-selected="false" type="button">${CONDS[id].name}<small>${CONDS[id].short}</small></button>`).join('')}</div></div>`).join('');
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) go(b.dataset.id); });
+  $('tabs').addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const i = ORDER.indexOf(cur), n = ORDER[(i + (e.key === 'ArrowRight' ? 1 : ORDER.length - 1)) % ORDER.length];
+    go(n); $('tab-' + n).focus(); e.preventDefault();
+  });
+
+  function table() {
+    const head = `<thead><tr><th scope="col">鉴别点</th>${CMP_IDS.map(id => `<th scope="col" class="${id === cur ? 'cur' : ''}">${CONDS[id].name}</th>`).join('')}</tr></thead>`;
+    const body = CMP.map(([k, cells]) => `<tr><th scope="row">${k}</th>${cells.map((c, i) => `<td class="${CMP_IDS[i] === cur ? 'cur' : ''}">${c}</td>`).join('')}</tr>`).join('');
+    $('cmptable').innerHTML = head + `<tbody>${body}</tbody>`;
+  }
+  function info(c) {
+    $('info').innerHTML = `
+      <div class="ihead"><span class="pill" style="color:${c.color}">${c.cat}</span><h2>${c.name}</h2><span class="en">${c.en}</span></div>
+      <p>${c.summary}</p>
+      <div class="chain" aria-label="发病链条">${c.chain.map(s => `<span>${s}</span>`).join('<em>→</em>')}</div>
+      <dl class="facts">${c.facts.map(([k, v]) => `<div class="fact"><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+      <div class="exam"><h3>考点提示</h3><ul>${c.exam.map(e => `<li>${e}</li>`).join('')}</ul></div>`;
+  }
+  function applyState(rebuildOnly) {
+    const c = CONDS[cur], st = c.states[si];
+    Gut.setState(cur, st);
+    Gut.tick(0, clock);
+    if (rebuildOnly) return;
+    $('scen').innerHTML = c.states.length > 1 ? c.states.map((s, i) => `<button class="chip" type="button" data-i="${i}" aria-pressed="${i === si}">${s.label}</button>`).join('') : '';
+    $('statenote').innerHTML = `<b>${st.label}：</b>${st.note}`;
+    $('vitals').innerHTML = st.vit.map(([k, v]) => `<div class="vital">${k}<b>${v}</b></div>`).join('');
+    $('signsub').textContent = c.signTitle;
+    $('sign').innerHTML = Sign.render(c.sign, st);
+    $('signtext').textContent = st.signText || c.signText;
+  }
+  $('scen').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; si = +b.dataset.i; applyState(); });
+
+  function go(id, fromHash) {
+    if (!CONDS[id]) id = 'normal';
+    cur = id; si = 0;
+    for (const b of document.querySelectorAll('.tab')) b.setAttribute('aria-selected', String(b.dataset.id === id));
+    info(CONDS[id]);
+    table();
+    applyState();
+    if (!fromHash && location.hash.slice(1) !== id) { try { history.replaceState(null, '', '#' + id); } catch (e) { /* embedded viewers may forbid this */ } }
+  }
+
+  const setBtn = (el, on, onText, offText) => { el.setAttribute('aria-pressed', String(on)); if (onText) el.textContent = on ? onText : offText; };
+  $('play').addEventListener('click', () => { playing = !playing; setBtn($('play'), playing, '暂停', '播放动画'); });
+  $('speed').addEventListener('click', () => { speed = speed === 1 ? 0.5 : 1; setBtn($('speed'), speed === 0.5); });
+  $('labels').addEventListener('click', e => { const off = stage.classList.toggle('hide-labels'); setBtn(e.currentTarget, !off); });
+  setBtn($('play'), playing, '暂停', '播放动画');
+
+  function retheme() { palette(); applyState(true); }
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme);
+  new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (id && id !== cur && CONDS[id]) go(id, true); });
+
+  Gut.init($('gut'));
+  palette();
+  Fluid.init($('dehy'), $('calc'));
+  go(location.hash.slice(1) || 'normal', true);
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (playing) { clock += dt * speed; Gut.tick(dt * speed, clock); }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+</script>
+</body>
+</html>

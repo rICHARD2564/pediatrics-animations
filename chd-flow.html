@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>先心病血流图解</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;800&display=swap">
+<style>
+/* VOICE  everyday study aid: clinical, calm, exact
+   IDEA   a cardiology teaching plate wired to a stethoscope: anatomy, flow, sound, findings on one sheet
+   PICTURE the beating heart with blood particles coloured by SpO2, defects ringed, valves opening in time
+   COLOUR white ground, plum-black ink, arterial red, venous blue, mixed violet; rose myocardium
+   TYPE   Noto Serif SC for titles, Noto Sans SC for text and figures
+   LAYOUT laptop: heart stage + findings panel side by side, heart-sound strip under the stage, comparison table band;
+          phone: title, tabs, heart, controls, sound, findings, table */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#141017);
+  --panel:light-dark(#f7f3f5,#1d1720);
+  --panel2:light-dark(#efe7eb,#271f2a);
+  --line:light-dark(#e3d7dd,#3a2f3d);
+  --ink:light-dark(#1f1622,#f1e9ee);
+  --ink2:light-dark(#5e4f61,#bcaebe);
+  --ink3:light-dark(#8a7a8c,#8f8292);
+  --red:light-dark(#d4213c,#ff5a6e);
+  --blue:light-dark(#2a5bd7,#6e98ff);
+  --violet:light-dark(#8a3fc4,#b98af0);
+  --muscle:light-dark(#efc4ba,#6b3f3d);
+  --muscle-edge:light-dark(#b9675c,#c98a80);
+  --cavity:light-dark(#fff8f6,#2a1e23);
+  --vessel-edge:light-dark(#9e5a52,#d39a90);
+  --defect:light-dark(#e08a00,#ffb547);
+  --ok:light-dark(#11845b,#4fd39b);
+  --warn:light-dark(#b45a00,#ffb547);
+  --serif:"Noto Serif SC","Songti SC","STSong",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+.wrap{max-width:1280px;margin:0 auto;padding-block:clamp(18px,3vw,36px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.12;font-weight:800}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.2;font-weight:800}
+h3{font-size:17px;line-height:1.3;font-weight:600}
+p{margin:0}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 28px;align-items:end}
+.lede{color:var(--ink2);max-width:62ch;margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--ink2)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.tabs{display:flex;gap:18px;margin-top:20px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.tgroup{display:flex;flex-direction:column;gap:6px;flex:none}
+.tgroup>span{font-size:13px;color:var(--ink3)}
+.tgroup>div{display:flex;gap:6px}
+.tab{appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px/1.2 var(--sans);padding:10px 14px;border-radius:10px;cursor:pointer;min-height:44px;white-space:nowrap;text-align:left}
+.tab small{display:block;font-size:12px;color:var(--ink3);font-weight:400;margin-top:2px}
+.tab:hover{border-color:var(--ink3)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab[aria-selected=true] small{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+button:focus-visible,.tab:focus-visible,.chip:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.studio{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}
+.stagecol{display:flex;flex-direction:column;gap:12px}
+.stage{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto}
+.stage .hint{position:absolute;right:14px;bottom:10px;margin:0;font-size:12px;color:var(--ink3);pointer-events:none;text-align:right;max-width:46%}
+.vitals{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;pointer-events:none}
+.vital{background:color-mix(in srgb,var(--bg) 88%,transparent);border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:13px;line-height:1.3;backdrop-filter:blur(4px)}
+.vital b{display:block;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px/1.2 var(--sans);padding:10px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{background:color-mix(in srgb,var(--violet) 14%,var(--bg));border-color:var(--violet);color:var(--ink)}
+.chip.icon{display:inline-flex;align-items:center;gap:8px}
+.sep{flex:1 1 auto}
+.scen{display:flex;flex-wrap:wrap;gap:8px}
+.scen .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.statenote{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--ink)}
+.statenote b{color:var(--violet)}
+.sound{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.sound h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sound h3 span{font:400 13px/1.3 var(--sans);color:var(--ink3)}
+.phono{position:relative;height:118px;margin-top:8px}
+.phono canvas{position:absolute;inset:0;width:100%;height:100%}
+.soundrow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px;font-size:14px;color:var(--ink2)}
+.chest{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;color:var(--ink2);text-align:center}
+.chest svg{width:150px;height:auto}
+.info{display:flex;flex-direction:column;gap:14px}
+.ihead{display:flex;flex-direction:column;gap:6px}
+.pill{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid currentColor;width:max-content}
+.en{color:var(--ink3);font-size:14px}
+.summary{font-size:16px}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.chain span{background:var(--panel2);border-radius:8px;padding:4px 9px}
+.chain em{font-style:normal;color:var(--ink3)}
+.facts{display:grid;gap:0;border-top:1px solid var(--line)}
+.fact{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fact dt{color:var(--ink3);font-size:14px;padding-top:1px}
+.fact dd{margin:0}
+.fact dd b{font-weight:700}
+.exam{background:color-mix(in srgb,var(--defect) 12%,var(--bg));border:1px solid color-mix(in srgb,var(--defect) 45%,var(--line));border-radius:12px;padding:12px 14px;font-size:15px}
+.exam h3{font-size:15px;margin-bottom:4px}
+.exam ul{margin:0;padding-left:1.2em}
+.band2{margin-top:44px}
+.band2 .lede{margin-bottom:14px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:880px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+thead th{background:var(--panel);font-family:var(--serif);font-size:15px;position:sticky;top:0}
+tbody th{background:var(--panel);color:var(--ink2);font-weight:500;white-space:nowrap;position:sticky;left:0}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+td.cur,th.cur{background:color-mix(in srgb,var(--violet) 9%,var(--bg))}
+.foot{margin-top:28px;font-size:13px;color:var(--ink3);max-width:80ch}
+/* heart svg parts */
+#heart text{font-family:var(--sans)}
+.lbl{font-size:13px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.lbl2{font-size:11.5px;fill:var(--ink2);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.sat{font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.callout{font-size:12.5px;font-weight:700;fill:var(--defect);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{stroke-opacity:.2}}
+.hide-labels .lbl,.hide-labels .lbl2,.hide-labels .satg,.hide-labels .callout,.hide-labels .lead{display:none}
+.hide-sat .satg{display:none}
+@media (max-width:980px){.studio{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+  .top{grid-template-columns:minmax(0,1fr)}
+  .sound{grid-template-columns:minmax(0,1fr)}
+  .chest{flex-direction:row;justify-content:flex-start;text-align:left}
+  .chest svg{width:110px}
+  .stage .hint{position:static;max-width:none;text-align:left;padding:0 12px 10px}
+  .vital{padding:4px 8px;font-size:12px}
+  .vital b{font-size:16px}
+  .fact{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.pulse{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>看懂儿童常见先天性心脏病</h1>
+      <p class="lede">选一个病种，看血液怎样穿过缺损、绕开狭窄。粒子颜色就是血氧：每个心腔旁的百分数是典型血氧饱和度，同步的心音图和合成听诊音帮你把血流和杂音对上号。</p>
+    </div>
+    <div class="legend" aria-label="颜色图例">
+      <span><i style="background:var(--red)"></i>含氧血</span>
+      <span><i style="background:var(--violet)"></i>混合血</span>
+      <span><i style="background:var(--blue)"></i>缺氧血</span>
+      <span><i style="background:var(--defect)"></i>病变部位</span>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="选择病种"></nav>
+
+  <main class="studio">
+    <section class="stagecol" aria-label="心脏血流动画">
+      <div class="stage" id="stage">
+        <svg id="heart" viewBox="0 0 600 620" role="img" aria-label="心脏额面示意图，显示四个心腔、大血管和血流方向"></svg>
+        <div class="vitals" id="vitals"></div>
+        <p class="hint">示意图，非真实比例；心率已放慢便于观察</p>
+      </div>
+      <div class="controls">
+        <button class="chip icon" id="play" type="button" aria-pressed="true">暂停</button>
+        <button class="chip" id="speed" type="button" aria-pressed="false">慢放 0.5×</button>
+        <button class="chip" id="labels" type="button" aria-pressed="true">结构标注</button>
+        <button class="chip" id="sats" type="button" aria-pressed="true">血氧数值</button>
+      </div>
+      <div class="scen" id="scen" aria-label="病理状态"></div>
+      <p class="statenote" id="statenote" aria-live="polite"></p>
+      <section class="sound" aria-label="听诊">
+        <div>
+          <h3>心音图 <span id="soundsub"></span></h3>
+          <div class="phono"><canvas id="phono" aria-label="心音图，显示S1、S2和杂音的时相"></canvas></div>
+          <div class="soundrow">
+            <button class="chip icon" id="listen" type="button" aria-pressed="false">播放听诊音</button>
+            <span id="murmurtext"></span>
+          </div>
+        </div>
+        <div class="chest">
+          <svg id="chest" viewBox="0 0 150 170" role="img" aria-label="胸前听诊部位"></svg>
+          <span id="chesttext"></span>
+        </div>
+      </section>
+    </section>
+
+    <aside class="info" id="info"></aside>
+  </main>
+
+  <section class="band2" aria-labelledby="cmp">
+    <h2 id="cmp">六种先心病对照</h2>
+    <p class="lede">考试最常问的鉴别点放在一张表里。当前选中的病种会高亮。手机上可左右滑动表格。</p>
+    <div class="scroll"><table id="cmptable"></table></div>
+  </section>
+
+  <p class="foot">教学示意：血氧、分流比（Qp:Qs）为典型示例值，个体差异很大；合成听诊音只模拟杂音的时相、形态和大致音色，并非真实录音，建议戴耳机收听。内容依据《儿科学》（人民卫生出版社）先天性心脏病章节整理，临床决策请以教材和指南为准。</p>
+</div>
+<script>
+'use strict';
+/* Content: conditions, their pathological states (anatomy, SpO2, flow routes, heart sounds) and study notes.
+   Sound times are fractions of one cardiac cycle (S1 at 0, S2 at 0.38). Typical teaching values. */
+const NORM = { svc: 70, ivc: 72, ra: 71, rv: 71, pa: 71, pv: 98, la: 97, lv: 97, ao: 97 };
+const GROUPS = [
+  { name: '对照', ids: ['normal'] },
+  { name: '左向右分流 · 潜伏青紫型', ids: ['asd', 'vsd', 'pda'] },
+  { name: '无分流 · 无青紫型', ids: ['ps'] },
+  { name: '右向左分流 · 青紫型', ids: ['tof', 'tga'] }
+];
+const CONDS = {
+  normal: {
+    name: '正常心脏', short: '对照', en: 'Normal heart', cat: '对照', color: 'var(--ok)',
+    summary: '先看正常：体循环和肺循环首尾串联，右心只走缺氧血，左心只走含氧血。卵圆孔和动脉导管是胎儿期的两条“捷径”，出生后关闭。',
+    chain: ['上、下腔静脉', '右心房', '右心室', '肺动脉 → 肺', '肺静脉', '左心房', '左心室', '主动脉 → 全身'],
+    facts: [
+      ['体循环', '左心室 → 主动脉 → 全身毛细血管 → 上、下腔静脉 → 右心房'],
+      ['肺循环', '右心室 → 肺动脉 → 肺 → 肺静脉 → 左心房'],
+      ['压力', '左心系统压力明显高于右心系统：左心室收缩压约 100 mmHg，右心室约 25 mmHg。这个压差决定了缺损时血往哪边流'],
+      ['胎儿循环', '氧合血来自胎盘。下腔静脉血大部分经<b>卵圆孔</b>进入左心，供应心、脑；上腔静脉血进入右心室、肺动脉后，大部分经<b>动脉导管</b>进入降主动脉（肺未通气，肺血管阻力高）'],
+      ['生后转换', '呼吸建立 → 肺血管阻力下降、肺血流增加 → 左心房压高于右心房，卵圆孔功能性关闭（生后 5～7 个月多解剖闭合）；血氧升高使动脉导管收缩，足月儿生后 10～15 小时功能性关闭，约 80% 在 3 个月内、95% 在 1 岁内解剖闭合']
+    ],
+    exam: ['胎儿体内没有纯动脉血，都是混合血；肝脏血氧最高，心、脑、上肢次之，下半身最低', '卵圆孔、动脉导管该关不关，就成了房间隔缺损和动脉导管未闭'],
+    aus: null, ausText: '正常：无杂音',
+    states: [
+      { id: 'post', label: '出生后', anat: {}, sat: NORM, routes: [['sys', 9], ['pul', 9]],
+        note: '出生后两套循环完全分开：右侧心腔都是缺氧血（约 70%），左侧都是含氧血（约 97%）。动脉导管已闭合成动脉韧带。',
+        vit: [['SpO₂', '97%'], ['Qp : Qs', '1 : 1']],
+        sound: { s1: 1, a2: .9, p2: .5, split: .03, m: [], txt: 'S1、S2 清晰，无杂音；S2 的生理性分裂吸气时增宽' } },
+      { id: 'fetal', label: '胎儿循环', anat: { asd: 9, flap: 1, pda: 14, pdaRL: 1, fetal: 1 },
+        sat: { svc: 40, ivc: 70, ra: 55, rv: 52, pa: 52, pv: 52, la: 63, lv: 63, ao: 63, aod: 57 },
+        routes: [['ffo', 6], ['fsvc', 8], ['pul', 1.2]],
+        note: '胎儿期肺不通气：氧合较好的下腔静脉血经<b>卵圆孔</b>入左心，优先供应心、脑；上腔静脉血入右心室后大部分经<b>动脉导管</b>流入降主动脉，进入肺的血很少。',
+        vit: [['升主动脉', '63%'], ['降主动脉', '57%']],
+        sound: { s1: 1, a2: .9, p2: .5, split: .03, m: [], txt: '这里播放的是生后正常心音，仅作对照' } }
+    ]
+  },
+  asd: {
+    name: '房间隔缺损', short: 'ASD', en: 'Atrial septal defect', cat: '左向右分流', color: 'var(--warn)',
+    summary: '心房水平左向右分流。右心室比左心室顺应性好，含氧血从左心房流进右心房，再由右心室泵入肺。加重的是右心的<b>容量负荷</b>：右心房、右心室、肺动脉扩张，左心反而不大。',
+    chain: ['左心房 → 右心房', '右房、右室容量负荷↑', '肺血流↑（Qp:Qs 常 ≥ 2）', '肺动脉扩张', '长期 → 肺动脉高压'],
+    facts: [
+      ['分型', '继发孔型最常见（约 75%），位于卵圆窝；另有原发孔型、静脉窦型、冠状静脉窦型'],
+      ['症状', '缺损小者常无症状，多因体检发现杂音；分流量大者体形瘦长、乏力、活动后气促，易反复呼吸道感染'],
+      ['体征', '胸骨左缘第 2～3 肋间 2～3 级<b>收缩期喷射性杂音</b>（右心室射血增多致肺动脉瓣相对狭窄，不是血流穿过缺损的声音）；<b>P2 亢进、S2 宽而固定分裂</b>；分流量大时胸骨左缘下方可闻舒张期隆隆样杂音（三尖瓣相对狭窄）'],
+      ['X 线', '右心房、右心室增大，肺动脉段突出，肺野充血，主动脉结缩小；透视可见“肺门舞蹈”'],
+      ['心电图', '电轴右偏、<b>不完全性右束支传导阻滞</b>、右心室肥大；原发孔型常电轴左偏'],
+      ['超声', '房间隔回声中断，彩色多普勒显示心房水平分流，可测缺损大小'],
+      ['治疗', '直径 < 3 mm 多在 3 个月内自然闭合，> 8 mm 一般不会自闭；有血流动力学意义者多在 3～5 岁关闭，继发孔型边缘合适者首选经导管封堵，其余外科修补']
+    ],
+    exam: ['杂音来自肺动脉瓣相对狭窄，不是缺损本身', 'S2 宽而固定分裂（不随呼吸变化）是特征性体征', '右心增大 + 不完全性右束支传导阻滞'],
+    aus: { x: 88, y: 60 }, ausText: '胸骨左缘第 2～3 肋间',
+    states: [
+      { id: 'lr', label: '左向右分流', anat: { asd: 14 }, dil: ['RA', 'RV', 'PA'],
+        sat: { svc: 70, ivc: 72, ra: 82, rv: 82, pa: 82, pv: 98, la: 97, lv: 97, ao: 97 },
+        routes: [['sys', 8], ['pul', 6], ['asdlr', 7]],
+        note: '左心房压略高于右心房，含氧血穿过缺损进入右心房，与腔静脉血混合，右心房血氧比腔静脉高出约 10%（导管检查中的“血氧阶梯”）。右心多泵出的血全部进入肺循环。',
+        vit: [['SpO₂', '97%'], ['Qp : Qs', '≈ 2 : 1']],
+        sound: { s1: 1, a2: .9, p2: 1, split: .055, fixed: 1, m: [{ t0: .07, t1: .33, sh: 'dia', a: .22, f: 300 }, { t0: .5, t1: .72, sh: 'rum', a: .1, f: 110 }],
+          txt: '收缩期喷射性杂音（2～3 级）；S2 宽而固定分裂，P2 亢进' } },
+      { id: 'eis', label: '艾森曼格综合征', anat: { asd: 14, eis: 1 }, dil: ['RA', 'RV', 'PA'], hyp: ['RV'],
+        sat: { svc: 66, ivc: 68, ra: 67, rv: 67, pa: 67, pv: 96, la: 86, lv: 86, ao: 86 },
+        routes: [['sys', 7], ['pul', 5], ['asdrl', 4]],
+        note: '长期肺血过多使肺小动脉内膜增厚、管腔变窄，形成<b>梗阻性肺动脉高压</b>。右心房压超过左心房后分流逆转为<b>右向左</b>，出现青紫，此时已不能关闭缺损。',
+        vit: [['SpO₂', '≈ 86%'], ['Qp : Qs', '< 1']],
+        sound: { s1: 1, a2: .9, p2: 1.4, split: .02, m: [{ t0: .07, t1: .24, sh: 'dia', a: .07, f: 280 }], txt: '分流减少，杂音减轻或消失；P2 显著亢进，分裂变窄' } }
+    ]
+  },
+  vsd: {
+    name: '室间隔缺损', short: 'VSD', en: 'Ventricular septal defect', cat: '左向右分流', color: 'var(--warn)',
+    summary: '最常见的先心病。收缩期左心室压力远高于右心室，血液经缺损高速射入右心室并直接进入肺动脉。多出来的肺血回到左心，所以<b>左心房、左心室增大</b>；大型缺损伴肺动脉高压时右心室也增大。',
+    chain: ['收缩期 左心室 → 右心室', '直接射入肺动脉', '肺血流↑', '回流左房、左室', '左房、左室增大', '肺动脉高压 → 右室增大'],
+    facts: [
+      ['分型', '按部位：膜周部最常见，其次为肌部、双动脉下（干下型）；按大小：小型 < 5 mm（Roger 病）、中型 5～10 mm、大型 > 10 mm'],
+      ['症状', '小型无症状；大型在婴儿期即有喂养困难、吃奶气促、多汗、体重不增、反复肺炎和充血性心力衰竭；扩张的肺动脉压迫喉返神经可致声嘶'],
+      ['体征', '胸骨左缘第 3～4 肋间 3～4 级<b>粗糙全收缩期杂音</b>，向四周广泛传导，常伴震颤；分流量大时心尖区可闻舒张中期隆隆样杂音（二尖瓣相对狭窄）；肺动脉高压时 P2 亢进'],
+      ['X 线', '小型正常；大型心影增大，以左心室、左心房增大为主，可伴右心室增大，肺动脉段突出，肺血增多，主动脉结较小'],
+      ['心电图', '小型正常；中型左心室肥大；大型或伴肺动脉高压时双心室肥大'],
+      ['超声', '室间隔回声中断，彩色多普勒显示收缩期左向右分流，并可估测肺动脉压'],
+      ['并发症', '支气管肺炎（最常见）、充血性心力衰竭、肺水肿、感染性心内膜炎；晚期艾森曼格综合征'],
+      ['治疗', '膜周部和肌部小缺损可自然闭合（多在 5 岁内，尤其 1 岁内）；大型伴心衰、肺动脉高压者婴儿期尽早手术；部分可经导管封堵']
+    ],
+    exam: ['杂音在第 3～4 肋间，比 ASD 低一个肋间', '小型 VSD 杂音响而症状轻：杂音响度与缺损大小不成正比', '左房、左室增大；大型缺损时右室也大'],
+    aus: { x: 88, y: 76 }, ausText: '胸骨左缘第 3～4 肋间',
+    states: [
+      { id: 'lr', label: '左向右分流', anat: { vsd: 11 }, dil: ['LA', 'LV', 'PA'],
+        sat: { svc: 70, ivc: 72, ra: 71, rv: 83, pa: 84, pv: 98, la: 97, lv: 97, ao: 97 },
+        routes: [['sys', 8], ['pul', 7], ['vsdlr', 8]],
+        note: '收缩期左心室（约 100 mmHg）与右心室（约 25 mmHg）压差很大，含氧血以高速射流穿过缺损，这就是粗糙全收缩期杂音的来源。注意射流只在<b>收缩期</b>出现，右心室、肺动脉血氧明显升高。',
+        vit: [['SpO₂', '97%'], ['Qp : Qs', '≈ 2.5 : 1']],
+        sound: { s1: .9, a2: .9, p2: .8, split: .03, m: [{ t0: .005, t1: .375, sh: 'hol', a: .4, f: 380 }, { t0: .5, t1: .7, sh: 'rum', a: .08, f: 100 }],
+          txt: '粗糙的全收缩期杂音，从 S1 一直持续到 S2' } },
+      { id: 'eis', label: '艾森曼格综合征', anat: { vsd: 11, eis: 1 }, dil: ['PA'], hyp: ['RV'],
+        sat: { svc: 66, ivc: 68, ra: 67, rv: 67, pa: 67, pv: 96, la: 96, lv: 90, ao: 85 },
+        routes: [['sys', 7], ['pul', 6], ['vsdrl', 4]],
+        note: '肺血管阻力升高到接近或超过体循环，右心室压力不低于左心室，分流转为<b>右向左</b>：缺氧血直接进入主动脉，出现青紫、杵状指。此时禁忌关闭缺损。',
+        vit: [['SpO₂', '≈ 85%'], ['Qp : Qs', '< 1']],
+        sound: { s1: 1, a2: .9, p2: 1.4, split: .015, m: [{ t0: .06, t1: .22, sh: 'dia', a: .06, f: 300 }], txt: '两心室压力接近，杂音减弱或消失；P2 显著亢进' } }
+    ]
+  },
+  pda: {
+    name: '动脉导管未闭', short: 'PDA', en: 'Patent ductus arteriosus', cat: '左向右分流', color: 'var(--warn)',
+    summary: '主动脉压在收缩期和舒张期都高于肺动脉，血液经导管<b>持续</b>由主动脉流向肺动脉，产生连续性杂音。肺血回流使<b>左心房、左心室增大</b>；舒张期血液“漏”向肺动脉，舒张压下降、脉压增大。',
+    chain: ['主动脉 → 肺动脉（收缩 + 舒张期）', '肺血流↑', '左房、左室容量负荷↑', '主动脉舒张压↓', '脉压增大、周围血管征'],
+    facts: [
+      ['概况', '动脉导管是胎儿期连接肺动脉与降主动脉的通道，生后应闭合；早产儿发生率高。按形态分管型、漏斗型、窗型'],
+      ['症状', '导管细者无症状；粗大者气急、咳嗽、乏力、多汗、喂养困难、生长发育落后，易反复呼吸道感染；扩张的肺动脉压迫喉返神经可致声嘶'],
+      ['体征', '胸骨左缘第 2 肋间<b>连续性“机器样”杂音</b>，贯穿收缩期和舒张期，收缩末期最响，向左锁骨下、颈部和背部传导，常伴震颤；P2 亢进；<b>周围血管征</b>：脉压增大、水冲脉、毛细血管搏动征、股动脉枪击音'],
+      ['X 线', '左心室、左心房增大，肺动脉段突出，肺血增多，<b>主动脉弓增宽</b>（ASD、VSD 则主动脉结缩小）'],
+      ['心电图', '左心室肥大或左心房扩大；肺动脉高压时双心室肥大'],
+      ['超声', '二维超声可直接显示导管，多普勒见连续性分流'],
+      ['治疗', '早产儿可用<b>布洛芬或吲哚美辛</b>（抑制前列腺素合成）促进关闭；首选经导管封堵，必要时外科结扎。反过来，依赖导管供血的复杂先心病（如大动脉转位、肺动脉闭锁）要用<b>前列腺素 E1</b> 维持导管开放'],
+      ['注意', '婴儿期或合并肺动脉高压时舒张期分流减少，可能只听到收缩期杂音']
+    ],
+    exam: ['常见先心病中唯一以“连续性杂音”为特征', '主动脉弓增宽 + 周围血管征', '艾森曼格时差异性青紫：下半身青紫，上肢（尤其右上肢）不紫'],
+    aus: { x: 90, y: 46 }, ausText: '胸骨左缘第 2 肋间（锁骨下）',
+    states: [
+      { id: 'lr', label: '左向右分流', anat: { pda: 14 }, dil: ['LA', 'LV', 'PA', 'AO'],
+        sat: { svc: 70, ivc: 72, ra: 71, rv: 71, pa: 85, pv: 98, la: 97, lv: 97, ao: 97 },
+        routes: [['sys', 8], ['pul', 7], ['pdalr', 8]],
+        note: '整个心动周期主动脉压都高于肺动脉，含氧血经导管不停地流入肺动脉：血氧升高出现在<b>肺动脉</b>，右心房、右心室血氧仍正常。导管里的血流速度在 S2 前后最快。',
+        vit: [['SpO₂', '97%'], ['Qp : Qs', '≈ 2 : 1']],
+        sound: { s1: 1, a2: .9, p2: .9, split: .03, m: [{ t0: 0, t1: 1, sh: 'cont', a: .36, f: 330 }], txt: '连续性机器样杂音，跨越 S2，收缩末期最响' } },
+      { id: 'eis', label: '艾森曼格综合征', anat: { pda: 14, pdaRL: 1, eis: 1 }, dil: ['PA'], hyp: ['RV'],
+        sat: { svc: 66, ivc: 68, ra: 67, rv: 67, pa: 67, pv: 98, la: 97, lv: 97, ao: 97, aod: 82 },
+        routes: [['sys', 8], ['pul', 7], ['pdarl', 4]],
+        note: '肺动脉压超过主动脉后，缺氧血经导管进入<b>降主动脉</b>。导管开口在左锁骨下动脉以远，头颈和右上肢仍得到含氧血，下半身却青紫，这叫<b>差异性青紫</b>。',
+        vit: [['上肢 SpO₂', '97%'], ['下肢 SpO₂', '≈ 82%']],
+        sound: { s1: 1, a2: .9, p2: 1.4, split: .015, m: [], txt: '连续性杂音消失，只剩显著亢进的 P2' } }
+    ]
+  },
+  ps: {
+    name: '肺动脉瓣狭窄', short: 'PS', en: 'Pulmonary valve stenosis', cat: '无分流', color: 'var(--blue)',
+    summary: '没有分流，问题在出口。右心室要用更高的压力把血挤过狭窄的瓣口，于是<b>右心室向心性肥厚</b>；高速射流冲击肺动脉壁，造成<b>狭窄后扩张</b>。',
+    chain: ['肺动脉瓣口狭窄', '右心室收缩压↑（压力负荷）', '右心室向心性肥厚', '肺动脉狭窄后扩张', '重者右心衰 / 卵圆孔右向左分流'],
+    facts: [
+      ['概况', '单纯肺动脉瓣狭窄约占先心病的 10%，以瓣膜型最常见：瓣叶增厚、交界融合，收缩期呈“圆顶状”开放'],
+      ['症状', '轻者无症状；中重度活动耐力差、易疲乏、气促；重度可晕厥甚至猝死，卵圆孔开放时出现青紫'],
+      ['体征', '胸骨左缘第 2 肋间响亮（≥ 3 级）粗糙的<b>喷射性收缩期杂音</b>，向左上胸、颈部、背部传导，可触及震颤；瓣膜型有<b>收缩早期喀喇音</b>；<b>P2 减弱或消失、S2 分裂增宽</b>'],
+      ['X 线', '肺动脉段突出（狭窄后扩张），肺血管影稀少、肺野清晰，右心室增大'],
+      ['心电图', '电轴右偏、右心室肥大，程度与狭窄严重度相关；重者右心房扩大（P 波高尖）'],
+      ['超声', '瓣叶增厚、开放受限；多普勒测跨瓣压差判断严重程度'],
+      ['治疗', '首选<b>经皮球囊肺动脉瓣成形术</b>；瓣膜发育不良或合并其他畸形者外科手术']
+    ],
+    exam: ['狭窄越重：杂音越长、峰值越靠后，P2 越弱', '肺血少却肺动脉段突出（狭窄后扩张），法洛四联症则肺动脉段凹陷', '无分流型，一般无青紫；重度合并卵圆孔开放才青紫'],
+    aus: { x: 88, y: 52 }, ausText: '胸骨左缘第 2 肋间',
+    states: [
+      { id: 'mod', label: '中度狭窄', anat: { ps: 1 }, dil: ['PA'], hyp: ['RV'], sat: NORM, routes: [['sys', 8], ['pul', 8]],
+        note: '收缩期右心室压力明显高于肺动脉（跨瓣压差增大），血液以细束高速射流冲过瓣口。各处血氧正常，没有青紫。',
+        vit: [['SpO₂', '97%'], ['Qp : Qs', '1 : 1']],
+        sound: { s1: 1, a2: .9, p2: .35, split: .07, click: .07, m: [{ t0: .08, t1: .36, sh: 'dia', a: .45, f: 280 }],
+          txt: 'S1 后紧跟喀喇音，随后响亮的菱形喷射性杂音；P2 减弱，S2 分裂增宽' } },
+      { id: 'sev', label: '重度 + 卵圆孔右向左', anat: { ps: 1, asd: 7, flap: 1 }, dil: ['PA', 'RA'], hyp: ['RV'],
+        sat: { svc: 66, ivc: 68, ra: 67, rv: 67, pa: 67, pv: 98, la: 88, lv: 88, ao: 88 },
+        routes: [['sys', 6], ['pul', 6], ['asdrl', 3]],
+        note: '重度狭窄时右心室舒张末压、右心房压升高，若卵圆孔未闭，缺氧血经卵圆孔进入左心房，出现青紫，肺血更少。',
+        vit: [['SpO₂', '≈ 88%'], ['Qp : Qs', '< 1']],
+        sound: { s1: 1, a2: .9, p2: .15, split: .09, click: .04, m: [{ t0: .06, t1: .4, sh: 'late', a: .5, f: 270 }], txt: '杂音更长、峰值后移，可盖过 A2；P2 几乎听不到' } }
+    ]
+  },
+  tof: {
+    name: '法洛四联症', short: 'TOF', en: 'Tetralogy of Fallot', cat: '右向左分流', color: 'var(--violet)',
+    summary: '存活婴儿中最常见的青紫型先心病，由<b>右室流出道狭窄、室间隔缺损、主动脉骑跨、右心室肥厚</b>组成。流出道狭窄是核心：狭窄越重，右心室血越多地经缺损射入主动脉，青紫越重。',
+    chain: ['右室流出道狭窄', '右心室压力↑', '右室血经 VSD 进入骑跨的主动脉', '右向左分流 → 青紫', '肺血流↓ → 青紫加重'],
+    facts: [
+      ['症状', '青紫多在生后 3～6 个月（动脉导管关闭后）逐渐明显，哭闹、活动后加重；<b>蹲踞</b>；<b>杵状指（趾）</b>；<b>缺氧发作</b>：吃奶、哭闹、排便后突发呼吸急促、青紫加重，重者晕厥、抽搐甚至死亡'],
+      ['体征', '生长发育迟缓；胸骨左缘第 2～4 肋间 2～3 级粗糙<b>喷射性收缩期杂音</b>（来自流出道狭窄，不是 VSD），狭窄越重杂音越轻越短；<b>P2 减弱或消失</b>，S2 单一'],
+      ['化验', '红细胞增多，血红蛋白、血细胞比容升高；血小板减少，凝血功能障碍'],
+      ['X 线', '<b>靴形心</b>：心尖圆钝上翘、肺动脉段凹陷；肺门血管影缩小，肺野透亮度增加'],
+      ['心电图', '电轴右偏、右心室肥大，重者右心房肥大'],
+      ['超声', '主动脉增宽并骑跨于室间隔之上，室间隔连续性中断，右室流出道及肺动脉狭窄，右心室壁增厚'],
+      ['并发症', '<b>脑血栓</b>（红细胞增多、血黏度高，脱水时更易）、<b>脑脓肿</b>、感染性心内膜炎'],
+      ['治疗', '根治手术（修补 VSD、疏通右室流出道）多在婴儿期完成；肺血管发育差者先做姑息手术，如改良 Blalock-Taussig 体-肺分流']
+    ],
+    exam: ['缺氧发作：膝胸位、吸氧、吗啡 0.1～0.2 mg/kg 皮下注射、普萘洛尔解除漏斗部痉挛、碳酸氢钠纠正酸中毒，必要时去氧肾上腺素；平时口服普萘洛尔预防', '蹲踞：体循环阻力↑、静脉回流↓ → 右向左分流减少', '注意补液：脱水增加脑血栓风险'],
+    aus: { x: 88, y: 66, tall: 1 }, ausText: '胸骨左缘第 2～4 肋间',
+    states: [
+      { id: 'rest', label: '安静时', anat: { vsd: 16, tof: 1, rvot: .55 }, hyp: ['RV'],
+        sat: { svc: 62, ivc: 64, ra: 63, rv: 63, pa: 63, pv: 98, la: 97, lv: 97, ao: 80 },
+        routes: [['sys', 5], ['tofrl', 5], ['tofl', 7]],
+        note: '右心室血一部分挤过狭窄的流出道进入肺动脉，另一部分经 VSD 进入骑跨的主动脉。主动脉里是混合血，血氧约 80%。',
+        vit: [['SpO₂', '≈ 80%'], ['Qp : Qs', '≈ 0.6 : 1']],
+        sound: { s1: 1, a2: 1.1, p2: 0, split: 0, m: [{ t0: .07, t1: .34, sh: 'dia', a: .32, f: 260 }], txt: '粗糙喷射性收缩期杂音；S2 单一（只剩 A2）' } },
+      { id: 'spell', label: '缺氧发作', anat: { vsd: 16, tof: 1, rvot: .92 }, hyp: ['RV'],
+        sat: { svc: 48, ivc: 50, ra: 49, rv: 49, pa: 49, pv: 97, la: 96, lv: 96, ao: 60 },
+        routes: [['sys', 1.5], ['tofrl', 9], ['tofl', 4]],
+        note: '哭闹、排便等诱因使流出道<b>漏斗部痉挛</b>，几乎全部右心室血都经 VSD 冲入主动脉：肺血骤减，血氧急降，<b>杂音反而减弱甚至消失</b>。',
+        vit: [['SpO₂', '≈ 60%'], ['Qp : Qs', '≈ 0.3 : 1']],
+        sound: { s1: 1, a2: 1.1, p2: 0, split: 0, m: [{ t0: .1, t1: .24, sh: 'dia', a: .07, f: 260 }], txt: '流出道几乎闭塞，杂音变轻变短甚至消失' } },
+      { id: 'squat', label: '蹲踞 / 膝胸位', anat: { vsd: 16, tof: 1, rvot: .45 }, hyp: ['RV'],
+        sat: { svc: 66, ivc: 68, ra: 67, rv: 67, pa: 67, pv: 98, la: 97, lv: 97, ao: 86 },
+        routes: [['sys', 7], ['tofrl', 3], ['tofl', 7]],
+        note: '蹲踞时下肢屈曲、股动脉受压，<b>体循环阻力升高</b>，经 VSD 进入主动脉的血减少，更多血被迫流向肺动脉：肺血增加，青紫缓解，杂音增强。',
+        vit: [['SpO₂', '≈ 86%'], ['Qp : Qs', '≈ 0.8 : 1']],
+        sound: { s1: 1, a2: 1.1, p2: 0, split: 0, m: [{ t0: .07, t1: .35, sh: 'dia', a: .38, f: 260 }], txt: '更多血流经流出道，杂音增强' } }
+    ]
+  },
+  tga: {
+    name: '完全性大动脉转位', short: 'TGA', en: 'Transposition of the great arteries', cat: '右向左分流', color: 'var(--violet)',
+    summary: '新生儿期最常见的青紫型先心病。<b>主动脉发自右心室，肺动脉发自左心室</b>，体、肺循环变成两个并行的环路：缺氧血在全身打转，含氧血在肺里打转。能否存活取决于两环路之间的混合（卵圆孔/ASD、PDA、VSD）。',
+    chain: ['腔静脉血 → 右心室 → 主动脉 → 全身', '肺静脉血 → 左心室 → 肺动脉 → 肺', '两个并行循环', '靠 ASD / PDA / VSD 混合', '生后即严重青紫'],
+    facts: [
+      ['解剖', '主动脉位于肺动脉右前方，两大动脉<b>平行</b>排列（正常时二者螺旋交叉）；分为室间隔完整型、合并 VSD 型、合并 VSD 及肺动脉狭窄型'],
+      ['症状', '生后数小时至数天即严重<b>青紫，吸氧不能缓解</b>；呼吸急促、喂养困难、代谢性酸中毒；合并 VSD 者早期出现心力衰竭'],
+      ['体征', '室间隔完整者可无明显杂音；<b>S2 单一而响亮</b>（主动脉位于前方）；合并 VSD 或肺动脉狭窄时出现相应杂音'],
+      ['X 线', '心影呈<b>蛋形</b>，上纵隔狭窄（两大动脉前后重叠），肺血增多'],
+      ['心电图', '新生儿期可无特殊；之后电轴右偏、右心室肥大'],
+      ['超声', '主要确诊手段：主动脉发自右心室、肺动脉发自左心室，两大动脉平行'],
+      ['急救', '静脉输注<b>前列腺素 E1</b> 维持动脉导管开放；<b>球囊房间隔造口术</b>（Rashkind）扩大心房水平混合；纠正酸中毒、低血糖'],
+      ['手术', '<b>大动脉调转术（Switch 术）</b>：室间隔完整者宜在生后约 2 周内完成，趁左心室还能承担体循环压力']
+    ],
+    exam: ['肺动脉血氧高于主动脉，是 TGA 的标志性“反常”', '与 TOF 鉴别：TGA 生后即青紫、肺血多、蛋形心；TOF 青紫多在 3～6 个月后出现、肺血少、靴形心', '依赖导管：用前列腺素 E1 维持开放，忌用布洛芬、吲哚美辛'],
+    aus: null, ausText: '室隔完整者常无明显杂音',
+    states: [
+      { id: 'mix', label: '仅靠卵圆孔 + PDA', anat: { tga: 1, asd: 7, flap: 1, pda: 10 }, hyp: ['RV'],
+        sat: { svc: 52, ivc: 54, ra: 56, rv: 58, pa: 93, pv: 98, la: 95, lv: 94, ao: 60 },
+        routes: [['tgas', 8], ['tgap', 8], ['tgaalr', 2], ['tgaarl', 2], ['tgapda', 2]],
+        note: '缺氧血只能通过很小的卵圆孔和动脉导管与肺循环交换少量血液：主动脉血氧仅约 60%，肺动脉血氧反而在 90% 以上。',
+        vit: [['SpO₂', '≈ 60%'], ['肺动脉', '93%']],
+        sound: { s1: 1, a2: 1.4, p2: 0, split: 0, m: [], txt: '常无明显杂音；S2 单一响亮' } },
+      { id: 'bas', label: '球囊房间隔造口后', anat: { tga: 1, asd: 18, pda: 10 }, hyp: ['RV'],
+        sat: { svc: 62, ivc: 64, ra: 72, rv: 74, pa: 90, pv: 98, la: 90, lv: 90, ao: 76 },
+        routes: [['tgas', 6], ['tgap', 6], ['tgaalr', 6], ['tgaarl', 5], ['tgapda', 2]],
+        note: '用球囊导管撕开房间隔后，心房水平双向混合明显增加：更多含氧血进入右心室和主动脉，血氧升到 75% 左右，为 Switch 手术争取时间。',
+        vit: [['SpO₂', '≈ 76%'], ['肺动脉', '90%']],
+        sound: { s1: 1, a2: 1.4, p2: 0, split: 0, m: [], txt: '仍无明显杂音；S2 单一响亮' } }
+    ]
+  }
+};
+/* comparison table: one row per finding, cells in GROUP order (asd, vsd, pda, ps, tof, tga) */
+const CMP_IDS = ['asd', 'vsd', 'pda', 'ps', 'tof', 'tga'];
+const CMP = [
+  ['分流', ['心房水平 左→右', '心室水平 左→右', '大动脉水平 主→肺', '无分流', '心室水平 右→左', '两循环并行，靠 ASD/PDA/VSD 混合']],
+  ['青紫', ['无；艾森曼格时出现', '无；艾森曼格时出现', '无；艾森曼格时下半身青紫', '一般无', '有，3～6 月后渐明显', '生后即严重']],
+  ['杂音部位', ['胸骨左缘 2～3 肋间', '胸骨左缘 3～4 肋间', '胸骨左缘 2 肋间', '胸骨左缘 2 肋间', '胸骨左缘 2～4 肋间', '常无']],
+  ['杂音性质', ['2～3 级收缩期喷射性', '3～4 级粗糙全收缩期，伴震颤', '连续性机器样，伴震颤', '≥ 3 级粗糙喷射性，伴喀喇音', '2～3 级喷射性（流出道）', '合并 VSD 时才有']],
+  ['P2 / S2', ['P2 亢进，S2 固定分裂', 'P2 亢进', 'P2 亢进', 'P2 减弱，分裂增宽', 'P2 减弱或消失', 'S2 单一响亮']],
+  ['增大心腔', ['右房、右室', '左房、左室（大型伴右室）', '左房、左室', '右室肥厚', '右室肥厚', '右室肥厚']],
+  ['肺血', ['增多', '增多', '增多', '减少，肺野清晰', '减少', '增多']],
+  ['X 线特征', ['肺动脉段突出，主动脉结小', '肺动脉段突出，主动脉结小', '肺动脉段突出，主动脉弓增宽', '狭窄后扩张，肺动脉段突出', '靴形心，肺动脉段凹陷', '蛋形心，上纵隔窄']],
+  ['心电图', ['不完全性右束支阻滞', '左室肥大或双室肥大', '左室肥大', '右室肥大', '右室肥大', '右室肥大']],
+  ['治疗要点', ['介入封堵或修补，3～5 岁', '小型可自闭，大型婴儿期手术', '早产儿布洛芬/吲哚美辛；封堵', '球囊瓣膜成形术', '婴儿期根治；缺氧发作急救', 'PGE1、房隔造口、2 周内 Switch']]
+];
+
+</script>
+<script>
+'use strict';
+/* Heart: schematic frontal heart (viewBox 600x620) + blood-particle engine.
+   Particles follow chained path segments; colour = SpO2 of the segment they are in. */
+const Heart = (() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const STEP = 3, SYS = 0.38, BASE = 112;
+
+  /* flow segments: d path, t speed-type, k saturation key, L layer (0 back, 1 chambers, ao/pa great-vessel groups, B front, du duct), w lateral spread */
+  const S = {
+    svc: { d: 'M196 0L196 250C196 290 198 330 200 372', t: 'v', k: 'svc', L: 1, w: 26, en: 1 },
+    ivc: { d: 'M111 620L111 500C112 466 130 446 158 428C174 418 190 410 198 402', t: 'v', k: 'ivc', L: 1, w: 24, en: 1 },
+    tv: { d: 'M200 372C202 400 204 430 206 448C207 458 208 464 210 470', t: 'av', k: 'ra', L: 1, w: 30 },
+    tv2: { d: 'M198 402C202 424 205 440 207 452C208 460 209 466 210 470', t: 'av', k: 'ra', L: 1, w: 24 },
+    rv: { d: 'M210 470C222 528 262 556 300 540C304 520 290 488 274 460', t: 'ej', k: 'rv', L: 1, w: 26 },
+    rvot: { d: 'M274 460L271 352', t: 'ej', k: 'rv', L: 'B', w: 28 },
+    pa: { d: 'M271 352C271 300 296 256 352 214', t: 'ej', k: 'pa', L: 'pa', w: 26 },
+    rpa: { d: 'M352 214C300 206 200 200 0 206', t: 'art', k: 'pa', L: 0, w: 16, ex: 1 },
+    lpa: { d: 'M352 214C400 200 470 200 600 212', t: 'art', k: 'pa', L: 'pa', w: 16, ex: 1 },
+    pv1: { d: 'M600 282C560 284 500 300 452 326', t: 'v', k: 'pv', L: 1, w: 12, en: 1 },
+    pv2: { d: 'M600 352C560 350 500 340 452 326', t: 'v', k: 'pv', L: 1, w: 12, en: 1 },
+    mv: { d: 'M452 326C440 360 420 400 412 440', t: 'av', k: 'la', L: 1, w: 30 },
+    lv: { d: 'M412 440C410 500 412 560 398 580C380 560 352 500 334 446', t: 'ej', k: 'lv', L: 1, w: 24 },
+    aor: { d: 'M334 446C330 432 324 420 322 410', t: 'ej', k: 'lv', L: 'ao', w: 16 },
+    aoa: { d: 'M322 410C320 360 300 300 294 240C290 190 296 130 330 106', t: 'ej', k: 'ao', L: 'ao', w: 26 },
+    arch: { d: 'M330 106C368 80 432 88 460 116C478 134 484 160 484 200L484 240', t: 'art', k: 'ao', L: 'ao', w: 24, ex: 1 },
+    br1: { d: 'M336 101C334 70 332 40 330 0', t: 'art', k: 'ao', L: 'ao', w: 7, ex: 1 },
+    br2: { d: 'M378 86L380 0', t: 'art', k: 'ao', L: 'ao', w: 7, ex: 1 },
+    br3: { d: 'M416 90C420 60 426 30 432 0', t: 'art', k: 'ao', L: 'ao', w: 7, ex: 1 },
+    asdlr: { d: 'M452 326C420 334 390 340 359 343C330 346 290 364 258 396C236 418 218 440 210 470', t: 'sa', k: 'la', L: 1, w: 8 },
+    asdrl: { d: 'M200 380C250 368 310 350 359 343C390 338 420 332 452 326', t: 'sa', k: 'ra', L: 1, w: 8 },
+    vsdlr: { d: 'M412 440C400 470 372 472 346 460C334 454 324 450 312 450C298 450 286 454 274 460', t: 'ss', k: 'lv', L: 1, w: 8 },
+    vsdrl: { d: 'M210 470C240 482 290 458 322 450C328 448 331 447 334 446', t: 'ss', k: 'rv', L: 1, w: 8 },
+    tofrl: { d: 'M210 470C240 488 280 474 298 456C306 444 310 426 312 410', t: 'ej', k: 'rv', L: 1, w: 12 },
+    aort: { d: 'M334 446C326 432 316 420 312 410', t: 'ej', k: 'lv', L: 'ao', w: 16 },
+    aoat: { d: 'M312 410C312 360 298 300 294 240C290 190 296 130 330 106', t: 'ej', k: 'ao', L: 'ao', w: 30 },
+    archd: { d: 'M330 106C360 86 400 84 424 92', t: 'art', k: 'ao', L: 'ao', w: 10 },
+    pdalr: { d: 'M424 108C424 140 420 170 418 202', t: 'sc', k: 'ao', L: 'du', w: 5 },
+    lpat: { d: 'M418 204C460 202 520 204 600 212', t: 'art', k: 'pa', L: 'pa', w: 14, ex: 1 },
+    pa2d: { d: 'M352 214C380 206 400 204 418 202', t: 'art', k: 'pa', L: 'pa', w: 10 },
+    pdarl: { d: 'M418 202C420 170 424 140 424 108', t: 'sc', k: 'pa', L: 'du', w: 5 },
+    desc: { d: 'M440 100C468 118 484 160 484 200L484 240', t: 'art', k: 'aod', L: 'ao', w: 14, ex: 1 },
+    aog: { d: 'M271 352C271 290 276 200 290 150C300 118 316 106 330 106', t: 'ej', k: 'ao', L: 'ao', w: 26 },
+    pag: { d: 'M322 410C324 340 334 270 352 214', t: 'ej', k: 'pa', L: 'pa', w: 26 },
+    forl: { d: 'M198 402C240 392 300 360 359 343C390 336 420 330 452 326', t: 'v', k: 'ivc', L: 1, w: 8 }
+  };
+  const AOX = ['br1', 'br2', 'br3', 'arch', 'arch'];
+  const LR = ['rpa', 'lpa'];
+  const VEN = ['svc+tv', 'ivc+tv2'];
+  const R = {
+    sys: [VEN, 'rv', 'rvot', 'pa', LR],
+    pul: [['pv1', 'pv2'], 'mv', 'lv', 'aor', 'aoa', AOX],
+    asdlr: [['pv1', 'pv2'], 'asdlr', 'rv', 'rvot', 'pa', LR],
+    asdrl: [['svc', 'ivc'], 'asdrl', 'mv', 'lv', 'aor', 'aoa', AOX],
+    vsdlr: [['pv1', 'pv2'], 'mv', 'vsdlr', 'rvot', 'pa', LR],
+    vsdrl: [VEN, 'vsdrl', 'aor', 'aoa', AOX],
+    pdalr: [['pv1', 'pv2'], 'mv', 'lv', 'aor', 'aoa', 'archd', 'pdalr', 'lpat'],
+    pdarl: [VEN, 'rv', 'rvot', 'pa', 'pa2d', 'pdarl', 'desc'],
+    tofrl: [VEN, 'tofrl', 'aoat', AOX],
+    tofl: [['pv1', 'pv2'], 'mv', 'lv', 'aort', 'aoat', AOX],
+    tgas: [VEN, 'rv', 'rvot', 'aog', AOX],
+    tgap: [['pv1', 'pv2'], 'mv', 'lv', 'aor', 'pag', LR],
+    tgaalr: [['pv1', 'pv2'], 'asdlr', 'rv', 'rvot', 'aog', AOX],
+    tgaarl: [['svc', 'ivc'], 'asdrl', 'mv', 'lv', 'aor', 'pag', LR],
+    tgapda: [VEN, 'rv', 'rvot', 'aog', 'archd', 'pdalr', 'lpat'],
+    ffo: ['ivc', 'forl', 'mv', 'lv', 'aor', 'aoa', ['br1', 'br2', 'br3', 'arch']],
+    fsvc: [VEN, 'rv', 'rvot', 'pa', ['pa2d+pdarl+desc', 'pa2d+pdarl+desc', 'pa2d+pdarl+desc', 'pa2d+pdarl+desc', 'rpa', 'lpa']]
+  };
+
+  /* static anatomy paths */
+  const P = {
+    out: 'M150 240C220 226 330 230 376 246C430 234 498 238 510 262C528 320 522 400 498 432C512 500 482 566 410 612C396 620 382 616 372 606C300 612 214 596 176 566C138 536 128 486 136 446C112 410 108 340 116 300C120 268 132 246 150 240Z',
+    ra: 'M168 252C230 244 300 248 370 262L347 424L330 438L158 440C136 420 124 380 126 330C128 290 140 262 168 252Z',
+    la: 'M370 262C420 250 470 252 490 268C504 300 504 380 478 418L352 428L347 424Z',
+    rv: 'M150 450L316 440C330 500 350 560 372 590C330 602 250 592 196 558C160 532 146 492 150 450Z',
+    lv: 'M330 438L352 430L470 422C492 470 482 545 432 592C418 603 404 607 394 601C376 581 352 520 330 438Z',
+    rvWall: 'M316 440C330 500 350 560 372 590C330 602 250 592 196 558C160 532 146 492 150 450',
+    lungL: 'M-30 96C34 86 84 140 94 220C102 300 72 362 18 372C-8 374 -30 362 -30 340Z',
+    lungR: 'M630 108C568 98 522 150 514 222C508 300 540 362 592 374C612 376 630 364 630 342Z',
+    svc: 'M196 0L196 258', ivc: 'M111 620L111 500C112 466 128 446 158 428',
+    pv1: 'M600 282C560 284 530 290 496 298', pv2: 'M600 352C560 352 530 350 496 348',
+    rpa: 'M352 214C300 206 200 200 0 206', lpa: 'M352 214C400 200 470 200 600 212',
+    pa: 'M271 356C271 300 296 256 352 214',
+    ao: 'M322 446C320 360 300 300 294 240C290 190 296 130 330 106C368 80 432 88 460 116C478 134 484 160 484 200L484 240',
+    aoT: 'M312 446C312 360 298 300 294 240C290 190 296 130 330 106C368 80 432 88 460 116C478 134 484 160 484 200L484 240',
+    aoG: 'M271 356C271 290 276 200 290 150C300 118 316 106 330 106C368 80 432 88 460 116C478 134 484 160 484 200L484 240',
+    paG: 'M322 446C324 340 334 270 352 214',
+    br: ['M336 101C334 70 332 40 330 0', 'M378 86L380 0', 'M416 90C420 60 426 30 432 0'],
+    duct: 'M418 204C418 170 424 140 424 104'
+  };
+
+  let svg, pal, st, cid = '', segW = {}, parts = [], accs = [], routes = [], layers = [], vEls = [], VAL = {}, lmap = {};
+  const cache = new Map();
+
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  function satRGB(s) {
+    if (s <= 70) return pal.blue;
+    if (s <= 85) return mix(pal.blue, pal.violet, (s - 70) / 15);
+    if (s < 96) return mix(pal.violet, pal.red, (s - 85) / 11);
+    return pal.red;
+  }
+  function col(s) {
+    const k = Math.round(s * 2) / 2;
+    let c = cache.get(k);
+    if (!c) { const v = satRGB(k); c = `rgb(${v[0] | 0},${v[1] | 0},${v[2] | 0})`; cache.set(k, c); }
+    return c;
+  }
+
+  function sample() {
+    const tmp = document.createElementNS(NS, 'svg');
+    tmp.setAttribute('width', '0'); tmp.setAttribute('height', '0');
+    tmp.style.cssText = 'position:absolute;visibility:hidden;left:0;top:0';
+    document.body.appendChild(tmp);
+    const p = document.createElementNS(NS, 'path');
+    tmp.appendChild(p);
+    for (const key in S) {
+      const g = S[key];
+      p.setAttribute('d', g.d);
+      const L = p.getTotalLength(), n = Math.max(2, Math.ceil(L / STEP) + 1);
+      const x = new Float32Array(n), y = new Float32Array(n), nx = new Float32Array(n), ny = new Float32Array(n);
+      for (let i = 0; i < n; i++) { const q = p.getPointAtLength(L * i / (n - 1)); x[i] = q.x; y[i] = q.y; }
+      for (let i = 0; i < n; i++) {
+        const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1);
+        const dx = x[b] - x[a], dy = y[b] - y[a], m = Math.hypot(dx, dy) || 1;
+        nx[i] = -dy / m; ny[i] = dx / m;
+      }
+      Object.assign(g, { len: L, n, x, y, nx, ny, st: L / (n - 1) });
+    }
+    tmp.remove();
+  }
+
+  function spd(t, p) {
+    const sys = p < SYS;
+    switch (t) {
+      case 'av': return sys ? 0.22 : (p > 0.86 ? 1.7 : 1.25);
+      case 'ej': return sys ? (p < 0.05 ? 0.6 : 2.0) : 0.2;
+      case 'art': return sys ? 1.45 : 0.7;
+      case 'ss': return sys ? 1.7 : 0.1;
+      case 'sc': return 0.55 + 0.95 * Math.exp(-((p - 0.36) ** 2) / 0.03);
+      case 'sa': return sys ? 0.45 : 1.0;
+      default: return 0.85;
+    }
+  }
+
+  const layerOf = L => (typeof L === 'number' ? L : lmap[L]);
+  function pick(route) {
+    const out = [];
+    for (const e of route) {
+      const v = Array.isArray(e) ? e[(Math.random() * e.length) | 0] : e;
+      for (const s of v.split('+')) out.push(s);
+    }
+    return out;
+  }
+  function satAt(p, g) {
+    const target = st.sat[g.k] ?? 70;
+    return p.prev + (target - p.prev) * Math.min(1, p.s / 40);
+  }
+  function enter(p, prevSat) {
+    const g = S[p.seq[p.i]];
+    const L = layerOf(g.L);
+    if (L !== p.layer) { layers[L].appendChild(p.el); p.layer = L; }
+    p.prev = prevSat == null ? (st.sat[g.k] ?? 70) : prevSat;
+  }
+  function spawn(ri) {
+    const p = { seq: pick(routes[ri].r), i: 0, s: 0, off: Math.random() * 2 - 1, layer: -1, c: '', o: -1 };
+    p.el = document.createElementNS(NS, 'circle');
+    p.el.setAttribute('r', '3.6');
+    parts.push(p);
+    enter(p, null);
+  }
+  function place(p, g) {
+    const f = p.s / g.st;
+    let i = f | 0;
+    if (i >= g.n - 1) i = g.n - 2;
+    const t = f - i, w = (segW[p.seq[p.i]] ?? g.w) / 2;
+    const x = g.x[i] + (g.x[i + 1] - g.x[i]) * t + g.nx[i] * p.off * w;
+    const y = g.y[i] + (g.y[i + 1] - g.y[i]) * t + g.ny[i] * p.off * w;
+    p.el.setAttribute('cx', x.toFixed(1));
+    p.el.setAttribute('cy', y.toFixed(1));
+    const c = col(satAt(p, g));
+    if (c !== p.c) { p.el.setAttribute('fill', c); p.c = c; }
+    let o = 1;
+    if (g.en && p.i === 0 && p.s < 40) o = p.s / 40;
+    if (g.ex && p.i === p.seq.length - 1 && g.len - p.s < 50) o = Math.max(0, (g.len - p.s) / 50);
+    o = Math.round(o * 20) / 20;
+    if (o !== p.o) { p.el.setAttribute('opacity', String(o)); p.o = o; }
+  }
+
+  function step(dt, phase, render) {
+    for (let i = 0; i < routes.length; i++) {
+      accs[i] += routes[i].n * dt;
+      while (accs[i] >= 1) { accs[i] -= 1; if (parts.length < 560) spawn(i); }
+    }
+    for (let j = parts.length - 1; j >= 0; j--) {
+      const p = parts[j];
+      let g = S[p.seq[p.i]];
+      p.s += BASE * spd(g.t, phase) * dt;
+      let dead = false;
+      while (p.s >= g.len) {
+        p.s -= g.len;
+        const cur = satAt(p, g);
+        p.i++;
+        if (p.i >= p.seq.length) { dead = true; break; }
+        g = S[p.seq[p.i]];
+        enter(p, cur);
+      }
+      if (dead) { p.el.remove(); parts.splice(j, 1); continue; }
+      if (render) place(p, g);
+    }
+  }
+
+  /* valves: hinge A,B; n = downstream normal; sl = semilunar */
+  function valveOpen(sl, p) {
+    if (sl) {
+      if (p < 0.05 || p >= 0.38) return 0;
+      if (p < 0.09) return (p - 0.05) / 0.04;
+      if (p > 0.36) return (0.38 - p) / 0.02;
+      return 1;
+    }
+    return p < 0.44 ? 0 : Math.min(1, (p - 0.44) / 0.05);
+  }
+  function drawValves(phase) {
+    let k = 0;
+    for (const id in VAL) {
+      const v = VAL[id], el = vEls[k++];
+      if (!el) continue;
+      const o = valveOpen(v.sl, phase) * (v.max ?? 1);
+      const ux = v.b[0] - v.a[0], uy = v.b[1] - v.a[1], len = Math.hypot(ux, uy);
+      const u = [ux / len, uy / len], l = len / 2 * (v.sl ? 1.02 : 0.8), th = o * 1.25;
+      const c = Math.cos(th), s = Math.sin(th);
+      const ta = [v.a[0] + l * (c * u[0] + s * v.n[0]), v.a[1] + l * (c * u[1] + s * v.n[1])];
+      const tb = [v.b[0] + l * (-c * u[0] + s * v.n[0]), v.b[1] + l * (-c * u[1] + s * v.n[1])];
+      el.setAttribute('d', `M${v.a[0]} ${v.a[1]}L${ta[0].toFixed(1)} ${ta[1].toFixed(1)}M${v.b[0]} ${v.b[1]}L${tb[0].toFixed(1)} ${tb[1].toFixed(1)}`);
+    }
+  }
+
+  /* label positions and defect callouts */
+  const CALL = {
+    normal: s => s.anat.fetal
+      ? [{ x: 358, y: 343, tx: 512, ty: 384, t: '卵圆孔\n右→左' }, { x: 421, y: 150, tx: 520, ty: 92, t: '动脉导管\n右→左' }]
+      : [{ x: 421, y: 150, tx: 520, ty: 96, t: '动脉韧带', c: 'lbl2' }],
+    asd: () => [{ x: 362, y: 345, tx: 512, ty: 396, t: '房间隔缺损' }],
+    vsd: () => [{ x: 330, y: 450, tx: 512, ty: 470, t: '室间隔缺损' }],
+    pda: () => [{ x: 424, y: 150, tx: 520, ty: 96, t: '动脉导管未闭' }],
+    ps: s => [{ x: 250, y: 352, tx: 114, ty: 372, t: '肺动脉瓣狭窄', a: 'end' }, { x: 152, y: 520, tx: 86, ty: 536, t: '右室肥厚', a: 'end' }]
+      .concat(s.anat.asd ? [{ x: 358, y: 343, tx: 512, ty: 392, t: '卵圆孔\n右→左' }] : []),
+    tof: () => [{ x: 256, y: 405, tx: 114, ty: 404, t: '流出道狭窄', a: 'end' }, { x: 312, y: 414, tx: 512, ty: 424, t: '主动脉骑跨' },
+      { x: 330, y: 452, tx: 512, ty: 470, t: '室间隔缺损' }, { x: 152, y: 520, tx: 86, ty: 536, t: '右室肥厚', a: 'end' }],
+    tga: () => [{ x: 250, y: 330, tx: 114, ty: 336, t: '主动脉←右室', a: 'end' }, { x: 330, y: 380, tx: 512, ty: 436, t: '肺动脉←左室' },
+      { x: 362, y: 345, tx: 512, ty: 392, t: '房间隔交通' }, { x: 424, y: 150, tx: 520, ty: 96, t: '动脉导管' }]
+  };
+
+  function build() {
+    const a = st.anat || {}, sat = st.sat, tga = !!a.tga, tof = !!a.tof;
+    const dil = new Set(st.dil || []), hyp = new Set(st.hyp || []);
+    const cav = k => `color-mix(in srgb, ${col(sat[k] ?? 70)} 15%, var(--cavity))`;
+    const vf = k => `color-mix(in srgb, ${col(sat[k] ?? 70)} 28%, var(--cavity))`;
+    const tube = (d, w, k) => `<path d="${d}" fill="none" stroke="var(--vessel-edge)" stroke-width="${w + 3}"/><path d="${d}" fill="none" style="stroke:${vf(k)}" stroke-width="${w}"/>`;
+    const up = id => (dil.has(id) ? '<tspan fill="var(--defect)"> ↑</tspan>' : '');
+    const T = (x, y, t, cls = 'lbl', an = 'middle') => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${an}">${t}</text>`;
+    const pill = (x, y, k) => {
+      const v = sat[k];
+      if (v == null) return '';
+      return `<g class="satg"><rect x="${x - 18}" y="${y - 10}" width="36" height="17" rx="8.5" style="fill:${col(v)}"/><text x="${x}" y="${y + 3}" class="sat" text-anchor="middle" fill="var(--bg)">${Math.round(v)}%</text></g>`;
+    };
+    const paW = tof ? 26 : (dil.has('PA') ? 46 : 38), brW = tof ? 16 : (a.eis ? 17 : 24);
+    const aoW = tof ? 48 : (dil.has('AO') ? 44 : 40);
+    let h = `<defs><clipPath id="cpRV"><path d="${P.rv}"/></clipPath></defs>`;
+    h += `<g style="fill:color-mix(in srgb, var(--red) 8%, transparent)"><path d="${P.lungL}"/><path d="${P.lungR}"/></g>`;
+    h += tube(P.rpa, brW, 'pa') + '<g id="g0"></g>';
+    h += tube(P.svc, 38, 'svc') + tube(P.ivc, 36, 'ivc') + tube(P.pv1, 18, 'pv') + tube(P.pv2, 18, 'pv');
+    h += `<path d="${P.out}" fill="var(--muscle)" stroke="var(--muscle-edge)" stroke-width="1.5"/>`;
+    h += `<path d="${P.ra}" style="fill:${cav('ra')}"/><path d="${P.la}" style="fill:${cav('la')}"/>`;
+    h += `<path d="${P.rv}" style="fill:${cav('rv')}"/><path d="${P.lv}" style="fill:${cav('lv')}"/>`;
+    h += `<rect x="156" y="436" width="92" height="18" style="fill:${cav('ra')}"/>`;
+    h += `<polygon points="352,425 478,415 472,429 352,435" style="fill:${cav('la')}"/>`;
+    if (hyp.has('RV')) h += `<path d="${P.rvWall}" fill="none" stroke="var(--muscle)" stroke-width="${tof ? 30 : 24}" clip-path="url(#cpRV)"/>`;
+    // interatrial septum, gap for ASD / foramen ovale
+    const A0 = [370, 262], A1 = [347, 424], len = Math.hypot(A1[0] - A0[0], A1[1] - A0[1]);
+    const at = t => [A0[0] + (A1[0] - A0[0]) * t, A0[1] + (A1[1] - A0[1]) * t];
+    if (a.asd) {
+      const g = a.asd / len, p1 = at(0.5 - g), p2 = at(0.5 + g);
+      h += `<path d="M${A0}L${p1}M${p2}L${A1}" stroke="var(--muscle)" stroke-width="10" stroke-linecap="round" fill="none"/>`;
+      if (a.flap) h += `<path d="M${p2}C${p2[0] + 16} ${p2[1] - 6} ${p2[0] + 18} ${p2[1] - 22} ${p2[0] + 12} ${p2[1] - 30}" stroke="var(--muscle-edge)" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+      h += `<circle cx="358.5" cy="343" r="${a.asd + 6}" fill="none" stroke="var(--defect)" stroke-width="2" stroke-dasharray="4 4" class="pulse"/>`;
+    } else {
+      h += `<path d="M${A0}L${A1}" stroke="var(--muscle)" stroke-width="10" stroke-linecap="round" fill="none"/>`;
+    }
+    if (a.vsd) {
+      const vx = 322, vy = tof ? 452 : 448;
+      h += `<ellipse cx="${vx}" cy="${vy}" rx="${a.vsd}" ry="${a.vsd * 0.75}" style="fill:${cav('rv')}"/>`;
+      h += `<circle cx="${vx}" cy="${vy}" r="${a.vsd + 6}" fill="none" stroke="var(--defect)" stroke-width="2" stroke-dasharray="4 4" class="pulse"/>`;
+    }
+    for (const [id, d] of [['RA', P.ra], ['RV', P.rv], ['LA', P.la], ['LV', P.lv]]) {
+      if (dil.has(id)) h += `<path d="${d}" fill="none" stroke="var(--defect)" stroke-width="2" stroke-dasharray="7 6" opacity=".75"/>`;
+    }
+    h += '<g id="g1"></g>';
+    // great vessels: group A drawn first (behind), group B in front
+    const rvot = () => {
+      const n = a.rvot || 0, pts = [], back = [];
+      for (let y = 460; y >= 352; y -= 6) {
+        const bump = Math.exp(-((y - 405) ** 2) / (2 * 20 * 20));
+        const hw = 21 - (21 - 4) * n * bump, cx = 274 - (460 - y) * 3 / 108;
+        pts.push(`${(cx - hw).toFixed(1)},${y}`); back.unshift(`${(cx + hw).toFixed(1)},${y}`);
+      }
+      return `<path d="M274 462L271 350" stroke="var(--muscle-edge)" stroke-width="63" fill="none"/><path d="M274 462L271 350" stroke="var(--muscle)" stroke-width="60" fill="none"/>` +
+        `<polygon points="${pts.concat(back).join(' ')}" style="fill:${cav('rv')}"/>`;
+    };
+    const aorta = tga ? P.aoG : (tof ? P.aoT : P.ao);
+    const aoGroup = `<g opacity=".8">${tga ? rvot() : ''}${tube(aorta, aoW, 'ao')}${P.br.map(d => tube(d, 13, 'ao')).join('')}</g>`;
+    const paGroup = tga
+      ? `<g opacity=".82">${tube(P.paG, 38, 'pa')}${tube(P.lpa, brW, 'pa')}</g>`
+      : `<g opacity=".84">${rvot()}${tube(P.pa, paW, 'pa')}${tube(P.lpa, brW, 'pa')}</g>`;
+    const duct = a.pda
+      ? tube(P.duct, a.pda, a.pdaRL ? 'pa' : 'ao') + `<circle cx="421" cy="152" r="${a.pda + 10}" fill="none" stroke="var(--defect)" stroke-width="2" stroke-dasharray="4 4" class="pulse"/>`
+      : `<path d="${P.duct}" stroke="var(--muscle-edge)" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    if (tga) h += paGroup + '<g id="g2"></g>' + duct + aoGroup + '<g id="g3"></g>';
+    else h += aoGroup + '<g id="g2"></g>' + duct + paGroup + '<g id="g3"></g>';
+    if (a.ps) h += `<circle cx="271" cy="352" r="30" fill="none" stroke="var(--defect)" stroke-width="2" stroke-dasharray="4 4" class="pulse"/>`;
+    if (a.rvot) h += `<ellipse cx="271" cy="405" rx="34" ry="38" fill="none" stroke="var(--defect)" stroke-width="2" stroke-dasharray="4 4" class="pulse"/>`;
+    h += `<g id="valves" stroke="var(--vessel-edge)" stroke-linecap="round" fill="none"><path stroke-width="3"/><path stroke-width="3"/><path stroke-width="${a.ps ? 6 : 3}"/><path stroke-width="3"/></g>`;
+    // labels
+    h += T(156, 326, '右心房' + up('RA')) + pill(156, 344, 'ra');
+    h += T(178, 498, '右心室' + up('RV') + (hyp.has('RV') ? '<tspan class="lbl2" font-weight="400"> 肥厚</tspan>' : '')) + pill(178, 516, 'rv');
+    h += T(420, 282, '左心房' + up('LA')) + pill(420, 300, 'la');
+    h += T(452, 498, '左心室' + up('LV')) + pill(452, 516, 'lv');
+    h += T(244, 150, '主动脉' + up('AO')) + pill(244, 168, 'ao');
+    h += T(378, 246, '肺动脉' + up('PA'), 'lbl', 'start') + pill(452, 241, 'pa');
+    h += T(224, 44, '上腔静脉', 'lbl2', 'start') + pill(300, 40, 'svc');
+    h += T(86, 604, '下腔静脉', 'lbl2', 'end') + pill(62, 580, 'ivc');
+    h += T(556, 312, '肺静脉', 'lbl2') + pill(556, 329, 'pv');
+    h += T(34, 252, '肺', 'lbl2') + T(572, 252, '肺', 'lbl2');
+    h += T(446, 20, '至头颈、上肢', 'lbl2', 'start');
+    h += T(512, 150, '降主动脉', 'lbl2', 'start') + T(512, 166, '至下半身', 'lbl2', 'start') + (sat.aod != null ? pill(530, 184, 'aod') : '');
+    for (const c of (CALL[cid] || (() => []))(st)) {
+      const an = c.a || 'start', dx = an === 'end' ? 4 : -4, lines = c.t.split('\n');
+      h += `<line class="lead" x1="${c.x}" y1="${c.y}" x2="${c.tx + dx}" y2="${c.ty - 4}" stroke="var(--defect)" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+      h += `<text x="${c.tx}" y="${c.ty}" class="${c.c || 'callout'}" text-anchor="${an}">${lines.map((l, i) => `<tspan x="${c.tx}" dy="${i ? 15 : 0}">${l}</tspan>`).join('')}</text>`;
+    }
+    return h;
+  }
+
+  function setState(condId, state) {
+    cid = condId; st = state;
+    for (const p of parts) p.el.remove();
+    parts = [];
+    const a = st.anat || {};
+    lmap = a.tga ? { ao: 3, pa: 2, B: 3, du: 3 } : { ao: 2, pa: 3, B: 3, du: 3 };
+    segW = {};
+    if (a.rvot) segW.rvot = Math.max(5, 28 - 22 * a.rvot);
+    if (a.ps) segW.rvot = 14;
+    if (a.tof) { segW.pa = 14; segW.lpa = 10; segW.rpa = 10; }
+    VAL = {
+      tv: { a: [158, 444], b: [246, 446], n: [0, 1] },
+      mv: { a: [354, 428], b: [468, 420], n: [0, 1] },
+      pv: { a: a.tof ? [258, 352] : [250, 352], b: a.tof ? [284, 352] : [292, 352], n: [0, -1], sl: 1, max: a.ps ? 0.28 : (a.tof ? 0.6 : 1) },
+      ao: { a: a.tof ? [286, 410] : [300, 410], b: a.tof ? [338, 410] : [344, 410], n: [0, -1], sl: 1 }
+    };
+    svg.innerHTML = build();
+    layers = [0, 1, 2, 3].map(i => svg.querySelector('#g' + i));
+    vEls = [...svg.querySelectorAll('#valves path')];
+    routes = (st.routes || []).map(([name, n]) => ({ r: R[name], n: n * 1.6 }));
+    accs = routes.map(() => Math.random());
+    for (let i = 0; i < 150; i++) step(0.05, (i * 0.05 / 1.1) % 1, false);
+  }
+
+  return {
+    init(el) { svg = el; sample(); },
+    setPalette(p) { pal = p; cache.clear(); },
+    setState,
+    tick(dt, phase) { if (!st) return; step(dt, phase, true); drawValves(phase); },
+    col
+  };
+})();
+
+</script>
+<script>
+'use strict';
+/* Heart-sound strip (canvas phonocardiogram), synthesized auscultation (Web Audio) and chest map. */
+const SYSF = 0.38;
+function envShape(sh, u) { // u: 0..1 inside the murmur window
+  switch (sh) {
+    case 'hol': return Math.max(0, Math.min(1, u / 0.06, (1 - u) / 0.06));
+    case 'dia': return u < 0.45 ? u / 0.45 : (1 - u) / 0.55;
+    case 'late': return u < 0.66 ? u / 0.66 : (1 - u) / 0.34;
+    case 'rum': return Math.sin(Math.PI * u) * (0.75 + 0.25 * Math.sin(u * 40));
+    case 'cont': return u < SYSF ? 0.3 + 0.7 * (u / SYSF) : 1 - 0.7 * ((u - SYSF) / (1 - SYSF));
+    default: return 0;
+  }
+}
+
+const Phono = (() => {
+  let cv, base, cfg, pal, dpr = 1, W = 0, H = 0;
+  function rnd(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+  function resize() {
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = cv.clientWidth; H = cv.clientHeight;
+    if (!W || !H) return;
+    cv.width = W * dpr; cv.height = H * dpr;
+    base = document.createElement('canvas'); base.width = cv.width; base.height = cv.height;
+    paintBase();
+  }
+  function paintBase() {
+    if (!base || !cfg || !pal) return;
+    const g = base.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, W, H);
+    const m = 6, top = 18, bot = 20, mid = top + (H - top - bot) / 2, amp = (H - top - bot) / 2, cw = (W - 2 * m) / 2;
+    const X = (c, p) => m + c * cw + p * cw;
+    g.font = '12px "Noto Sans SC", system-ui, sans-serif';
+    g.textBaseline = 'alphabetic';
+    for (let c = 0; c < 2; c++) {
+      g.fillStyle = pal.band;
+      g.fillRect(X(c, 0), top - 4, cw * SYSF, H - top - bot + 8);
+      g.fillStyle = pal.ink3;
+      g.textAlign = 'center';
+      g.fillText('收缩期', X(c, SYSF / 2), H - 5);
+      g.fillText('舒张期', X(c, (1 + SYSF) / 2), H - 5);
+    }
+    g.strokeStyle = pal.line; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(m, mid); g.lineTo(W - m, mid); g.stroke();
+    const r = rnd(7);
+    // murmurs
+    g.strokeStyle = pal.murmur; g.lineWidth = 1.2;
+    for (let c = 0; c < 2; c++) {
+      for (const mm of cfg.m || []) {
+        const x0 = X(c, mm.t0), x1 = X(c, mm.t1);
+        g.beginPath();
+        for (let x = x0; x <= x1; x += 2) {
+          const u = (x - x0) / Math.max(1, x1 - x0), e = envShape(mm.sh, u) * Math.min(1, mm.a * 2.1);
+          const hgt = amp * 0.85 * e * (0.45 + 0.55 * r());
+          g.moveTo(x, mid - hgt); g.lineTo(x, mid + hgt);
+        }
+        g.stroke();
+      }
+    }
+    // heart sounds
+    const burst = (x, a, w) => {
+      g.beginPath();
+      for (let i = 0; i <= 6; i++) {
+        const xx = x + (i / 6) * w, hh = amp * a * (1 - Math.abs(i - 2.5) / 4.5) * (i % 2 ? 1 : -1);
+        if (i === 0) g.moveTo(xx, mid); else g.lineTo(xx, mid + hh);
+      }
+      g.lineTo(x + w + 1, mid); g.stroke();
+    };
+    g.strokeStyle = pal.ink; g.lineWidth = 1.6;
+    const sp = (cfg.split || 0) / 1.1;
+    for (let c = 0; c < 2; c++) {
+      burst(X(c, 0.005), Math.min(1, 0.85 * cfg.s1), cw * 0.04);
+      burst(X(c, SYSF), Math.min(1, 0.8 * cfg.a2), cw * 0.03);
+      if (cfg.p2 > 0.05) burst(X(c, SYSF + sp), Math.min(1, 0.8 * cfg.p2), cw * 0.03);
+      if (cfg.click) burst(X(c, cfg.click), 0.45, cw * 0.012);
+      g.fillStyle = pal.ink; g.textAlign = 'center';
+      g.fillText('S1', X(c, 0.025), 13);
+      g.fillText(cfg.p2 > 0.05 && sp > 0.03 ? 'A2 P2' : 'S2', X(c, SYSF + Math.max(sp, 0.02) / 2 + 0.01), 13);
+      if (cfg.click && cw > 200) { g.fillStyle = pal.murmur; g.fillText('喀喇音', X(c, cfg.click + 0.05), 13); }
+    }
+  }
+  return {
+    init(canvas) { cv = canvas; const ro = new ResizeObserver(resize); ro.observe(cv); },
+    set(c, p) { cfg = c; if (p) pal = p; if (!base) resize(); else paintBase(); },
+    palette(p) { pal = p; paintBase(); },
+    draw(phase) {
+      if (!base || !W) return;
+      const g = cv.getContext('2d');
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.clearRect(0, 0, cv.width, cv.height);
+      g.drawImage(base, 0, 0);
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const m = 6, cw = (W - 2 * m) / 2, x = m + phase * cw * 2;
+      g.strokeStyle = pal.head; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(x, 16); g.lineTo(x, H - 20); g.stroke();
+    }
+  };
+})();
+
+const Snd = (() => {
+  let ctx = null, out = null, noise = null, cfg = null, last = -1;
+  function ensure() {
+    if (ctx) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    ctx = new AC();
+    const comp = ctx.createDynamicsCompressor();
+    out = ctx.createGain(); out.gain.value = 0.9;
+    out.connect(comp); comp.connect(ctx.destination);
+    const len = ctx.sampleRate * 2, b = ctx.createBuffer(1, len, ctx.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    noise = b;
+  }
+  function thump(t, a, f, dur = 0.09) {
+    if (a <= 0.02) return;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.setValueAtTime(f * 1.5, t);
+    o.frequency.exponentialRampToValueAtTime(f, t + 0.04);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.55 * a, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.02);
+    const n = ctx.createBufferSource(), lp = ctx.createBiquadFilter(), ng = ctx.createGain();
+    n.buffer = noise; lp.type = 'lowpass'; lp.frequency.value = f * 3.2;
+    ng.gain.setValueAtTime(0.0001, t);
+    ng.gain.exponentialRampToValueAtTime(0.5 * a, t + 0.004);
+    ng.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.6);
+    n.connect(lp); lp.connect(ng); ng.connect(out); n.start(t, Math.random()); n.stop(t + dur);
+  }
+  function murmur(t, m, T) {
+    const start = t + m.t0 * T, dur = Math.max(0.05, (m.t1 - m.t0) * T);
+    const n = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), g = ctx.createGain();
+    n.buffer = noise; n.loop = true;
+    bp.type = 'bandpass'; bp.frequency.value = m.f; bp.Q.value = m.sh === 'rum' ? 2.4 : 0.85;
+    const curve = new Float32Array(64);
+    for (let i = 0; i < 64; i++) curve[i] = Math.max(0.0001, envShape(m.sh, i / 63) * m.a * 1.6);
+    g.gain.setValueAtTime(curve[0], start);
+    g.gain.setValueCurveAtTime(curve, start, dur);
+    n.connect(bp); bp.connect(g);
+    if (m.sh === 'cont') { // machinery quality: slow irregular amplitude modulation
+      const lfo = ctx.createOscillator(), lg = ctx.createGain(), am = ctx.createGain();
+      lfo.frequency.value = 7 + Math.random() * 3; lg.gain.value = 0.35; am.gain.value = 0.65;
+      lfo.connect(lg); lg.connect(am.gain); g.connect(am); am.connect(out);
+      lfo.start(start); lfo.stop(start + dur + 0.05);
+    } else g.connect(out);
+    n.start(start, Math.random()); n.stop(start + dur + 0.05);
+  }
+  function beat(t, T) {
+    const c = cfg;
+    if (!c) return;
+    thump(t + 0.005, c.s1, 62); thump(t + 0.02, c.s1 * 0.6, 105, 0.07);
+    const s2 = t + SYSF * T;
+    thump(s2, c.a2, 85, 0.07);
+    if (c.p2 > 0.05) thump(s2 + (c.split || 0.03) * (T / 1.1 > 1.5 ? 1.6 : 1), c.p2, 80, 0.07);
+    if (c.click) thump(t + c.click * T, 0.5, 340, 0.03);
+    for (const m of c.m || []) murmur(t, m, T);
+  }
+  return {
+    get on() { return !!ctx && ctx.state === 'running'; },
+    async start() { ensure(); if (ctx.state !== 'running') await ctx.resume(); last = -1; },
+    async stop() { if (ctx && ctx.state === 'running') await ctx.suspend(); },
+    set(c) { cfg = c; },
+    /* called each animation frame: schedule the next beat a little ahead so sound lines up with the strip */
+    sync(phase, T) {
+      if (!ctx || ctx.state !== 'running') return;
+      const tNext = ctx.currentTime + (1 - phase) * T;
+      if (tNext - ctx.currentTime < 0.2 && Math.abs(tNext - last) > T * 0.5) { beat(tNext, T); last = tNext; }
+    }
+  };
+})();
+
+function drawChest(svg, aus) {
+  const ribs = [43, 57, 71, 85, 99].map(y =>
+    `<path d="M66 ${y}C52 ${y - 2} 38 ${y + 4} 28 ${y + 13}M84 ${y}C98 ${y - 2} 112 ${y + 4} 122 ${y + 13}" stroke="var(--line)" stroke-width="2" fill="none"/>`).join('');
+  let mark = '';
+  if (aus) {
+    mark = aus.tall
+      ? `<rect x="${aus.x - 7}" y="${aus.y - 18}" width="14" height="36" rx="7" fill="var(--defect)" opacity=".9"/><rect x="${aus.x - 13}" y="${aus.y - 24}" width="26" height="48" rx="13" fill="none" stroke="var(--defect)" stroke-width="2" class="pulse"/>`
+      : `<circle cx="${aus.x}" cy="${aus.y}" r="6.5" fill="var(--defect)"/><circle cx="${aus.x}" cy="${aus.y}" r="13" fill="none" stroke="var(--defect)" stroke-width="2" class="pulse"/>`;
+  }
+  svg.innerHTML = `<path d="M34 18C56 8 94 8 116 18L130 58C136 100 132 140 126 166H24C18 140 14 100 20 58Z" fill="var(--bg)" stroke="var(--ink3)" stroke-width="1.5"/>
+    <path d="M40 27L69 34M81 34L110 27" stroke="var(--ink3)" stroke-width="2.5" stroke-linecap="round"/>${ribs}
+    <rect x="68" y="32" width="14" height="86" rx="6" fill="var(--panel2)" stroke="var(--ink3)" stroke-width="1"/>
+    <text x="12" y="16" font-size="14" fill="var(--ink3)">右</text><text x="124" y="16" font-size="14" fill="var(--ink3)">左</text>${mark}`;
+}
+
+</script>
+<script>
+'use strict';
+{
+  const $ = id => document.getElementById(id);
+  const stage = $('stage'), heartSvg = $('heart');
+  const ORDER = GROUPS.flatMap(g => g.ids);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 'normal', si = 0, playing = !reduce, speed = 1, sound = false, phase = 0, beat = 0;
+
+  /* resolve theme colours (light-dark tokens) into rgb for SVG mixing and canvas */
+  const probe = document.createElement('span');
+  probe.style.display = 'none';
+  document.body.appendChild(probe);
+  function rgb(v) {
+    probe.style.color = `var(${v})`;
+    const s = getComputedStyle(probe).color, n = (s.match(/[\d.]+/g) || ['0', '0', '0']).map(Number);
+    return s.startsWith('color(') ? n.slice(0, 3).map(x => x * 255) : n.slice(0, 3);
+  }
+  const css = v => { const c = rgb(v); return `rgb(${c.map(Math.round).join(',')})`; };
+  function palette() {
+    Heart.setPalette({ red: rgb('--red'), blue: rgb('--blue'), violet: rgb('--violet') });
+    return { ink: css('--ink'), ink3: css('--ink3'), line: css('--line'), band: css('--panel2'), murmur: css('--defect'), head: css('--violet') };
+  }
+
+  /* tabs */
+  $('tabs').innerHTML = GROUPS.map(g => `<div class="tgroup"><span>${g.name}</span><div>${g.ids.map(id =>
+    `<button class="tab" role="tab" id="tab-${id}" data-id="${id}" aria-selected="false" type="button">${CONDS[id].name}<small>${CONDS[id].short}</small></button>`).join('')}</div></div>`).join('');
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) go(b.dataset.id); });
+  $('tabs').addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const i = ORDER.indexOf(cur), n = ORDER[(i + (e.key === 'ArrowRight' ? 1 : ORDER.length - 1)) % ORDER.length];
+    go(n); $('tab-' + n).focus(); e.preventDefault();
+  });
+
+  /* comparison table */
+  function table() {
+    const head = `<thead><tr><th scope="col">鉴别点</th>${CMP_IDS.map(id => `<th scope="col" class="${id === cur ? 'cur' : ''}">${CONDS[id].name}<br><span class="en">${CONDS[id].short}</span></th>`).join('')}</tr></thead>`;
+    const body = CMP.map(([k, cells]) => `<tr><th scope="row">${k}</th>${cells.map((c, i) => `<td class="${CMP_IDS[i] === cur ? 'cur' : ''}">${c}</td>`).join('')}</tr>`).join('');
+    $('cmptable').innerHTML = head + `<tbody>${body}</tbody>`;
+  }
+
+  function info(c) {
+    $('info').innerHTML = `
+      <div class="ihead"><span class="pill" style="color:${c.color}">${c.cat}</span><h2>${c.name}</h2>
+      <span class="en">${c.en}${c.short !== '对照' ? `（${c.short}）` : ''}</span></div>
+      <p class="summary">${c.summary}</p>
+      <div class="chain" aria-label="病理生理链条">${c.chain.map(s => `<span>${s}</span>`).join('<em>→</em>')}</div>
+      <dl class="facts">${c.facts.map(([k, v]) => `<div class="fact"><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+      <div class="exam"><h3>考点提示</h3><ul>${c.exam.map(e => `<li>${e}</li>`).join('')}</ul></div>`;
+  }
+
+  function applyState(rebuildOnly) {
+    const c = CONDS[cur], st = c.states[si];
+    Heart.setState(cur, st);
+    Heart.tick(0, phase);
+    if (rebuildOnly) return;
+    $('scen').innerHTML = c.states.map((s, i) => `<button class="chip" type="button" data-i="${i}" aria-pressed="${i === si}">${s.label}</button>`).join('');
+    $('statenote').innerHTML = `<b>${st.label}：</b>${st.note}`;
+    $('vitals').innerHTML = st.vit.map(([k, v]) => `<div class="vital">${k}<b>${v}</b></div>`).join('');
+    $('murmurtext').textContent = st.sound.txt;
+    $('soundsub').textContent = '合成示意音，建议戴耳机';
+    Phono.set(st.sound);
+    Snd.set(st.sound);
+  }
+  $('scen').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; si = +b.dataset.i; applyState(); });
+
+  function go(id, fromHash) {
+    if (!CONDS[id]) id = 'normal';
+    cur = id; si = 0;
+    for (const b of document.querySelectorAll('.tab')) b.setAttribute('aria-selected', String(b.dataset.id === id));
+    const c = CONDS[id];
+    info(c);
+    drawChest($('chest'), c.aus);
+    $('chesttext').textContent = c.ausText;
+    table();
+    applyState();
+    if (!fromHash && location.hash.slice(1) !== id) { try { history.replaceState(null, '', '#' + id); } catch (e) { /* embedded viewers may forbid history changes */ } }
+  }
+
+  /* controls */
+  const setBtn = (el, on, onText, offText) => { el.setAttribute('aria-pressed', String(on)); if (onText) el.textContent = on ? onText : offText; };
+  $('play').addEventListener('click', () => { playing = !playing; setBtn($('play'), playing, '暂停', '播放动画'); });
+  $('speed').addEventListener('click', () => { speed = speed === 1 ? 0.5 : 1; setBtn($('speed'), speed === 0.5); });
+  $('labels').addEventListener('click', e => { const on = stage.classList.toggle('hide-labels'); setBtn(e.currentTarget, !on); });
+  $('sats').addEventListener('click', e => { const on = stage.classList.toggle('hide-sat'); setBtn(e.currentTarget, !on); });
+  $('listen').addEventListener('click', async () => {
+    try {
+      if (!sound) {
+        await Snd.start(); sound = true;
+        if (!playing) { playing = true; setBtn($('play'), true, '暂停', '播放动画'); }
+      } else { await Snd.stop(); sound = false; }
+    } catch (err) { sound = false; $('murmurtext').textContent = '此浏览器无法播放声音，可以只看心音图。'; }
+    setBtn($('listen'), sound, '停止听诊音', '播放听诊音');
+  });
+  setBtn($('play'), playing, '暂停', '播放动画');
+
+  /* theme changes: re-resolve colours and redraw */
+  function retheme() { Phono.palette(palette()); applyState(true); }
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme);
+  new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (id && id !== cur && CONDS[id]) go(id, true); });
+
+  /* boot */
+  Heart.init(heartSvg);
+  Phono.init($('phono'));
+  const pal = palette();
+  Phono.set(CONDS.normal.states[0].sound, pal);
+  go(location.hash.slice(1) || 'normal', true);
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000), T = 1.1 / speed;
+    last = now;
+    if (playing) {
+      const np = phase + dt / T;
+      if (np >= 1) beat++;
+      phase = np % 1;
+      Heart.tick(dt * speed, phase);
+      if (sound) Snd.sync(phase, T);
+    }
+    Phono.draw(((beat % 2) + phase) / 2);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+</script>
+</body>
+</html>
