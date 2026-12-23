@@ -1,0 +1,8 @@
+{
+ "chd-flow": {
+  "scene": "tof"
+ },
+ "gi-flow": {
+  "scene": "normal"
+ }
+}

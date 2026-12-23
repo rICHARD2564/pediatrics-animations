@@ -3,26 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>儿科学动画图解</title>
+<title>儿科学图解</title>
+<meta name="description" content="儿科学动画与交互图解：先天性心脏病血流动画与合成听诊音，小儿消化系统疾病与补液计算。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20stop-color%3D'%23ffc46b'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%23ff9bb0'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'9'%20fill%3D'url(%23g)'%2F%3E%3Cpath%20d%3D'M12.500%209.500%2022.500%2016l-10%206.500z'%20fill%3D'%2310152c'%2F%3E%3C%2Fsvg%3E">
 <style>
-:root{color-scheme:light dark}
-body{margin:0;font:16px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:#fff;color:#1f1622}
-main{max-width:640px;margin:0 auto;padding:40px 16px}
-h1{font-size:30px;line-height:1.2;margin:0 0 16px}
-ul{padding-left:1.2em}
-a{color:#8a3fc4}
-p{color:#5e4f61}
-@media (prefers-color-scheme:dark){body{background:#141017;color:#f1e9ee}a{color:#b98af0}p{color:#bcaebe}}
+:root{color-scheme:light dark;--brand:#d9731a;--brand2:#e2477a;--brand-ink:#fff;--bg:#eef1fb;--pan:#fff;--ink:#1a2142;--mut:#525d82;--glass:rgba(255,255,255,.74);--gl:rgba(90,110,190,.17);--sh:rgba(40,55,130,.28);--th:#111934;
+--font:"Segoe UI","Noto Sans SC","MiSans","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei UI","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--brand:#ffc46b;--brand2:#ff9bb0;--brand-ink:#10152c;--bg:#0a0f20;--pan:#151c37;--ink:#ecf0fc;--mut:#a9b5d6;--glass:rgba(23,31,62,.62);--gl:rgba(150,168,255,.16);--sh:rgba(0,0,0,.75)}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.7 var(--font);-webkit-font-smoothing:antialiased;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(56rem 30rem at 4% -10%,color-mix(in srgb,var(--brand) 26%,transparent),transparent 72%),radial-gradient(48rem 26rem at 104% -4%,color-mix(in srgb,var(--brand2) 22%,transparent),transparent 72%),radial-gradient(54rem 30rem at 60% 112%,color-mix(in srgb,#22b8e6 13%,transparent),transparent 70%),var(--bg)}
+main{max-width:1360px;margin:0 auto;padding:16px 20px 44px}
+a{color:inherit;text-decoration:none}
+:is(a,input):focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.subj{display:flex;flex-wrap:wrap;gap:4px;width:max-content;max-width:100%;padding:4px;border-radius:15px;background:var(--glass);border:1px solid var(--gl)}
+.subj a{padding:4px 15px;border-radius:11px;font-size:13.5px;font-weight:600;color:var(--mut);transition:color .15s,background .15s}
+.subj a:hover{color:var(--ink);background:color-mix(in srgb,var(--brand) 14%,transparent)}
+.subj a[aria-current]{color:var(--brand-ink);font-weight:700;background:linear-gradient(120deg,var(--brand),var(--brand2));box-shadow:0 8px 20px -10px var(--brand)}
+.hero{padding:26px 2px 12px}
+h1{margin:0;font-size:clamp(30px,5.4vw,46px);line-height:1.2;font-weight:800;letter-spacing:.01em;background:linear-gradient(96deg,var(--ink) 18%,var(--brand) 68%,var(--brand2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;width:max-content;max-width:100%}
+.hero p{margin:9px 0 0;max-width:80ch;color:var(--mut);font-size:14.5px}
+code{font:600 12.5px ui-monospace,Consolas,monospace;padding:1px 7px;border-radius:7px;background:color-mix(in srgb,var(--brand) 15%,transparent);color:color-mix(in srgb,var(--brand) 60%,var(--ink))}
+.nums{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.nums span{padding:6px 16px 7px;border-radius:14px;background:var(--glass);border:1px solid var(--gl);font-size:12.5px;color:var(--mut)}
+.nums b{font-size:20px;font-weight:800;color:var(--ink);margin-right:6px;font-variant-numeric:tabular-nums}
+.find{position:sticky;top:0;z-index:4;display:flex;gap:10px;align-items:center;margin:0 -8px;padding:12px 8px;background:linear-gradient(var(--bg) 60%,transparent)}
+.find input{flex:0 1 280px;font:inherit;font-size:14px;color:inherit;padding:7px 15px 7px 38px;border-radius:13px;border:1px solid var(--gl);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b98c4' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.500'/%3E%3Cpath d='m16 16 4.500 4.500'/%3E%3C/svg%3E") 12px 50%/17px no-repeat,var(--pan)}
+.find input::placeholder{color:var(--mut);opacity:.85}
+.jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+.jump a{flex:none;padding:5px 13px;border-radius:11px;font-size:13px;font-weight:600;color:var(--mut);background:color-mix(in srgb,var(--mut) 13%,transparent)}
+.jump a:hover{color:var(--ink);background:color-mix(in srgb,var(--brand) 20%,transparent)}
+h2{display:flex;align-items:center;gap:10px;margin:22px 0 12px;font-size:19px;line-height:1.35;font-weight:800}
+h2::before{content:"";width:5px;height:20px;border-radius:4px;background:linear-gradient(180deg,var(--brand),var(--brand2))}
+h2 small{font-size:12.5px;font-weight:500;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:15px}
+.card{display:flex;flex-direction:column;border-radius:19px;overflow:hidden;background:var(--glass);border:1px solid var(--gl);box-shadow:0 18px 38px -26px var(--sh);transition:transform .22s cubic-bezier(.2,.8,.3,1),border-color .2s,box-shadow .22s}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--brand) 60%,transparent);box-shadow:0 26px 46px -24px color-mix(in srgb,var(--brand) 55%,var(--sh))}
+.th{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--th)}
+.th img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.card:hover img{transform:scale(1.045)}
+.th i{position:absolute;right:9px;bottom:9px;font:600 11.5px/1.6 var(--font);color:#eef2ff;padding:1px 9px;border-radius:999px;background:rgba(9,14,32,.72);border:1px solid rgba(160,176,255,.22)}
+.card h3{margin:12px 15px 3px;font-size:15.5px;line-height:1.45;font-weight:700}
+.card p{margin:0 15px 14px;font-size:12.8px;line-height:1.65;color:var(--mut);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.none{display:none;padding:26px 4px;color:var(--mut)}
+footer{margin-top:30px;font-size:12.5px;color:var(--mut)}
+[hidden]{display:none!important}
+@media (max-width:760px){main{padding:12px 11px 30px}.hero{padding-top:18px}.find{flex-wrap:wrap}.find input{flex:1 1 100%}.jump{flex:1 1 100%}html{scroll-padding-top:112px}.grid{grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:11px}.card{border-radius:16px}.card h3{font-size:14.5px;margin:10px 12px 2px}.card p{margin:0 12px 12px;font-size:12.3px}.subj a{padding:4px 11px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <main>
-<h1>儿科学动画图解</h1>
-<ul>
-<li><a href="chd-flow.html">先心病血流图解</a>：ASD、VSD、PDA、PS、TOF、TGA 的血流动画与合成听诊音</li>
-<li><a href="gi-flow.html">小儿消化病图解</a>：胃食管反流、幽门狭窄、肠套叠、巨结肠、腹泻与补液计算</li>
-</ul>
-<p>教学示意，内容依据人卫版《儿科学》整理，数值为典型示例。</p>
+<nav class="subj" aria-label="学科"><a href="../internal-medicine-animations/">内科学</a><a href="../surgery-animations/">外科学</a><a href="../neurology-animations/">神经病学</a><a href="../infectious-diseases-animations/">传染病学</a><a href="./" aria-current="page">儿科学</a></nav>
+<header class="hero">
+<h1>儿科学图解</h1>
+<p>动画与交互图解，内容依据人卫版《儿科学》整理，数值为典型示例。网址后加 <code>#代号</code> 可直接打开某个病种。</p>
+<div class="nums"><span><b>2</b>个图解页面</span><span><b>30</b>种病理状态</span></div>
+</header>
+<div class="find"><input type="search" placeholder="搜病名、考点…" aria-label="搜索图解"></div>
+<section id="s1">
+<h2>图解<small>2 页</small></h2>
+<div class="grid">
+<a class="card" href="chd-flow.html" title="ASD、VSD、PDA、PS、TOF、TGA 的血流动画与合成听诊音"><span class="th"><img src="assets/thumb/chd-flow.webp" alt="" width="576" height="324" loading="lazy" decoding="async"><i>7 组 · 15 种状态</i></span><h3>先心病血流图解</h3><p>ASD、VSD、PDA、PS、TOF、TGA 的血流动画与合成听诊音</p></a>
+<a class="card" href="gi-flow.html" title="胃食管反流、幽门狭窄、肠套叠、巨结肠、腹泻与补液计算"><span class="th"><img src="assets/thumb/gi-flow.webp" alt="" width="576" height="324" loading="lazy" decoding="async"><i>6 组 · 15 种状态</i></span><h3>小儿消化病图解</h3><p>胃食管反流、幽门狭窄、肠套叠、巨结肠、腹泻与补液计算</p></a>
+</div>
+</section>
+<p class="none">没有找到。换个更短的词试试。</p>
+<footer>教学示意，图形为程序绘制；临床要点以所用教材为准。</footer>
 </main>
+<script>(function(){var q=document.querySelector('.find input'),S=[].slice.call(document.querySelectorAll('section')),n=document.querySelector('.none');
+q.addEventListener('input',function(){var t=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean),any=0;S.forEach(function(s){var c=0;[].forEach.call(s.querySelectorAll('.card'),function(a){var h=(a.textContent+' '+a.title).toLowerCase(),ok=t.every(function(w){return h.indexOf(w)>=0});a.hidden=!ok;if(ok)c++});s.hidden=!c;any+=c});n.style.display=any?'none':'block'});
+document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}})})()</script>
 </body>
 </html>
