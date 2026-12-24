@@ -5,205 +5,192 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>小儿消化病图解</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'9'%20fill%3D'%23ffc46b'%2F%3E%3Cpath%20d%3D'M12.5%209.5%2022.5%2016l-10%206.5z'%20fill%3D'%2310152c'%2F%3E%3C%2Fsvg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'3'%20fill%3D'%23deb876'%2F%3E%3Cpath%20d%3D'M16%2010c-2.4-1.6-5-2-8-2v14c3%200%205.6.4%208%202%202.4-1.6%205-2%208-2V8c-3%200-5.6.4-8%202zm0%200v14'%20fill%3D'none'%20stroke%3D'%2314171b'%20stroke-width%3D'1.8'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E">
 <style>
-/* 儿科学动画图解 · 样式。设计变量与内科、外科、神经、传染四科一致，主色为琥珀 → 粉 */
+/* 儿科学动画图解 · 样式。和内科、外科、神经、传染四科同一套图谱版式，主色为赭 */
 :root{
   color-scheme:light dark;
-  --brand:light-dark(#c9620c,#ffc46b);--brand2:light-dark(#dc3f74,#ff9bb0);--brand-ink:light-dark(#fff,#10152c);
-  --bg:light-dark(#eef1fb,#0a0f20);--panel:light-dark(#ffffff,#151c37);--panel2:light-dark(#f3f6ff,#1d2647);--line:light-dark(#dbe1f3,#2e3a66);
-  --ink:light-dark(#1a2142,#ecf0fc);--ink2:light-dark(#525d82,#a9b5d6);--ink3:light-dark(#66718f,#8f9cc4);
-  --glass:light-dark(rgba(255,255,255,.72),rgba(23,31,62,.62));--glass-line:light-dark(rgba(90,110,190,.17),rgba(150,168,255,.16));
-  --sh1:light-dark(rgba(40,55,130,.28),rgba(0,0,0,.75));--sh2:light-dark(rgba(30,40,90,.05),rgba(255,255,255,.04));
-  --stage-a:light-dark(#ffffff,#1b2549);--stage-b:light-dark(#f4f6ff,#111934);--stage-c:light-dark(#e9eefc,#0c1228);--dots:light-dark(rgba(70,90,170,.10),rgba(160,178,255,.085));
-  --halo:light-dark(rgba(255,255,255,.88),rgba(14,20,43,.86));
-  --violet:light-dark(#8440d0,#bd9bff);--ok:light-dark(#0d8558,#63e2a8);--warn:light-dark(#a35c00,#ffc873);--red:light-dark(#dc2f4b,#ff7083);
-  --muscle:light-dark(#efb0aa,#a4505f);--muscle-hi:light-dark(#fbdcd5,#d58089);--muscle-lo:light-dark(#dc908f,#64293f);--muscle-edge:light-dark(#b45c68,#f3a7b0);
-  --defect:light-dark(#b96300,#ffbf5e);
-  --lumen:light-dark(#fde9e4,#371f33);--lumen-hi:light-dark(#fff7f4,#4d2c44);--lumen-lo:light-dark(#efc9c3,#220f24);
-  --liver:light-dark(#d38674,#a2574c);--liver-hi:light-dark(#eeb0a0,#cf7d6b);--liver-lo:light-dark(#b8614f,#6a3034);
-  --milk:light-dark(#fff3d6,#fff1d2);--chyme:light-dark(#e2a71c,#ffcf66);--stool:light-dark(#8f5524,#d39a5a);--bile:light-dark(#4c9a27,#9fe063);--blood:light-dark(#a01c30,#ff6078);--water:light-dark(#2f7fd6,#86c3ff);
-  --panc:light-dark(#e9b27c,#c98a68);
-  --torso-a:light-dark(#fdeee4,#222b52);--torso-b:light-dark(#f7e2d6,#161d3c);--torso-e:light-dark(#dcb9a6,#4a588f);
-  --sans:"Segoe UI","Noto Sans SC","MiSans","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei UI","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC",system-ui,sans-serif;
-  --serif:var(--sans);
+  --brand:light-dark(#9a5e17,#deb876);--brand2:light-dark(#9a5e17,#deb876);--brand-ink:light-dark(#fff,#14171b);
+  --bg:light-dark(#f5f2eb,#0e1013);--panel:light-dark(#fbf9f4,#15181d);--panel2:light-dark(#f1ede3,#1d2127);--line:light-dark(#d8d1c2,#333941);--rule:light-dark(#24272c,#c9c6be);
+  --ink:light-dark(#24272c,#ece9e1);--ink2:light-dark(#4d4f53,#c3c5c8);--ink3:light-dark(#686763,#a3a7ae);
+  --glass-line:light-dark(#d8d1c2,#333941);--stage-a:light-dark(#fbf9f4,#121519);--halo:light-dark(#fbf9f4,#121519);
+  --violet:light-dark(#775398,#b09ad4);--ok:light-dark(#2d7650,#7dc19b);--warn:light-dark(#8a5a0c,#dcb265);--red:light-dark(#bb3a34,#d9655c);--blue:light-dark(#44719f,#7da2d3);
+  --muscle:light-dark(#cf8b7c,#a45a4f);--muscle-hi:light-dark(#e9b7a8,#c27f70);--muscle-lo:light-dark(#aa6457,#6f352d);--muscle-edge:light-dark(#8a4a3e,#d9a090);--outline:light-dark(#7a4034,#2b1310);
+  --defect:light-dark(#a65c10,#e6b25e);--skin:light-dark(#f1d2bc,#c4937b);--skin-lo:light-dark(#d9a98c,#8a5f4d);--bone:light-dark(#efe4cd,#d8cbb0);--lung:light-dark(#e9b9ad,#9c625c);
+  --lumen:light-dark(#eebfb0,#6c3a36);--lumen-hi:light-dark(#fbe0d5,#8c544c);--lumen-lo:light-dark(#d08c7d,#3d1d1c);
+  --liver:light-dark(#a9594a,#8d4839);--liver-hi:light-dark(#c98271,#ae6454);--liver-lo:light-dark(#7b3a30,#562620);
+  --milk:light-dark(#fffdf5,#fbf3df);--chyme:light-dark(#d79f2c,#e8bd62);--stool:light-dark(#7d4c1b,#b98347);--bile:light-dark(#5d8b36,#93b85a);--blood:light-dark(#971a27,#dc4f58);--water:light-dark(#3a76b6,#86b4dc);
+  --panc:light-dark(#dcab76,#bb885a);--fat:light-dark(#ecd08f,#c3a463);--cart:light-dark(#e3dccb,#a9a294);
+  --cav-a:light-dark(#d9a494,#3d211d);--cav-b:light-dark(#c58c7b,#291411);
+  --sans:"Noto Sans SC","Source Han Sans SC","PingFang SC","MiSans","HarmonyOS Sans SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink2) 45%,transparent) transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip;min-height:100vh}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
-  radial-gradient(52rem 26rem at 6% -10%,color-mix(in srgb,var(--brand) 22%,transparent),transparent 72%),
-  radial-gradient(46rem 24rem at 102% -4%,color-mix(in srgb,var(--brand2) 20%,transparent),transparent 72%),
-  radial-gradient(54rem 30rem at 60% 112%,color-mix(in srgb,#22b8e6 13%,transparent),transparent 70%),var(--bg)}
-.wrap{max-width:1360px;margin:0 auto;padding-block:16px 30px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+html{scroll-padding-top:24px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink3) 45%,transparent) transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip;min-height:100vh}
+.wrap{max-width:1320px;margin:0 auto;padding-block:18px 34px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
 h1,h2,h3{margin:0;text-wrap:balance}
-h2{font-size:22px;line-height:1.3;font-weight:800}
-h3{font-size:15.5px;line-height:1.4;font-weight:700}
+h2{font:700 23px/1.4 var(--serif);letter-spacing:.04em}
+h3{font:700 16.5px/1.5 var(--serif);letter-spacing:.03em}
 p{margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
 :is(button,a,input,select):focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 
-/* 页头 */
-.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 24px;align-items:end;padding:0 2px}
+/* 书眉 + 篇名 */
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 24px;align-items:end}
 .top>div:first-child{display:contents}
-.top>div:first-child::before{content:"儿科学 · 动画图解";display:block;font-size:12px;font-weight:700;letter-spacing:.09em;color:var(--brand);padding-left:15px;margin-bottom:1px;background:linear-gradient(135deg,var(--brand),var(--brand2)) 0 50%/7px 7px no-repeat}
-h1{font-size:27px;line-height:1.28;font-weight:800;letter-spacing:.01em;background:linear-gradient(92deg,var(--ink) 30%,color-mix(in srgb,var(--ink) 45%,var(--brand)) 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.lede{color:var(--ink2);font-size:13.5px;line-height:1.65;max-width:96ch;margin-top:4px;grid-column:1/-1;grid-row:3}
-.legend{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;line-height:1.6;color:var(--ink2);max-width:350px;grid-column:2;grid-row:1/3;justify-content:flex-end}
-.legend span{display:inline-flex;align-items:center;gap:7px;padding:2px 11px 2px 8px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-line)}
-.legend i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 9%,transparent)}
+.top>div:first-child::before{content:"儿科学";grid-column:1/-1;font:600 13px/1.6 var(--serif);letter-spacing:.22em;color:var(--brand);padding-bottom:7px;margin-bottom:13px;border-bottom:1px solid var(--line)}
+h1{font:700 28px/1.36 var(--serif);letter-spacing:.03em}
+.lede{color:var(--ink3);font-size:13.5px;line-height:1.75;max-width:88ch;margin-top:6px;grid-column:1/-1}
+.legend{grid-column:2;grid-row:2;display:flex;flex-wrap:wrap;gap:2px 16px;font-size:12.5px;line-height:1.7;color:var(--ink2);max-width:372px;justify-content:flex-end;padding-bottom:5px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 34%,transparent)}
 
-/* 病种标签 */
-.tabs{display:flex;flex-wrap:wrap;gap:9px 18px;margin-top:14px;overflow-x:auto;padding:12px 14px;border-radius:18px;background:var(--glass);border:1px solid var(--glass-line);box-shadow:0 1px 2px var(--sh2),0 14px 34px -20px var(--sh1);scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink2) 40%,transparent) transparent}
-.tgroup{display:flex;flex-direction:column;gap:5px;flex:none}
-.tgroup>span{font-size:11.5px;font-weight:500;letter-spacing:.04em;color:var(--ink3)}
-.tgroup>div{display:flex;gap:6px}
-.tab{border:1px solid transparent;background:color-mix(in srgb,var(--ink2) 13%,transparent);color:color-mix(in srgb,var(--ink) 88%,var(--ink2));font-weight:600;font-size:13.5px;line-height:1.3;padding:6px 12px;border-radius:12px;white-space:nowrap;text-align:left;transition:background .15s,box-shadow .2s}
-.tab small{display:block;font-size:11px;color:var(--ink3);font-weight:500;letter-spacing:.03em}
-.tab:hover{background:color-mix(in srgb,var(--brand) 20%,transparent)}
-.tab[aria-selected=true]{background:linear-gradient(120deg,var(--brand),var(--brand2));color:var(--brand-ink);font-weight:700;box-shadow:0 8px 20px -10px color-mix(in srgb,var(--brand) 95%,transparent)}
-.tab[aria-selected=true] small{color:color-mix(in srgb,var(--brand-ink) 74%,transparent)}
+/* 病种：文字页签 */
+.tabs{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:16px;padding:10px 0 11px;border-top:2px solid var(--rule);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tgroup{display:flex;flex-direction:column;gap:1px;flex:none}
+.tgroup>span{font:600 12px/1.6 var(--serif);letter-spacing:.08em;color:var(--ink3)}
+.tgroup>div{display:flex;gap:4px;margin-left:-8px}
+.tab{position:relative;border:0;background:none;color:color-mix(in srgb,var(--ink) 80%,var(--ink3));font-size:14px;line-height:1.45;padding:3px 8px 6px;white-space:nowrap;text-align:left;transition:color .15s}
+.tab small{display:block;font-size:11px;color:var(--ink3);letter-spacing:.04em}
+.tab::after{content:"";position:absolute;left:8px;right:8px;bottom:1px;height:2px;background:var(--brand);transform:scaleX(0);transform-origin:0 50%;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.tab:hover{color:var(--ink)}
+.tab:hover::after{transform:none;opacity:.35}
+.tab[aria-selected=true]{color:var(--ink);font-weight:700}
+.tab[aria-selected=true]::after{transform:none;opacity:1}
+.tab[aria-selected=true] small{font-weight:400}
 
 /* 主区 */
-.studio{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:16px;margin-top:14px;align-items:start}
-.stagecol{display:flex;flex-direction:column;gap:11px}
-.stage,.sound,.signbox,.calc,.info{background:var(--glass);border:1px solid var(--glass-line);border-radius:20px;box-shadow:0 1px 2px var(--sh2),0 18px 40px -24px var(--sh1)}
-.stage{position:relative;overflow:hidden;background:
-  radial-gradient(circle,var(--dots) 1px,transparent 1.3px) 0 0/22px 22px,
-  radial-gradient(64% 58% at 12% 0,color-mix(in srgb,var(--brand) 12%,transparent),transparent 75%),
-  radial-gradient(60% 60% at 100% 100%,color-mix(in srgb,var(--brand2) 12%,transparent),transparent 75%),
-  linear-gradient(180deg,var(--stage-a),var(--stage-b) 55%,var(--stage-c))}
+.studio{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:22px 34px;margin-top:20px;align-items:start}
+.stagecol{display:flex;flex-direction:column;gap:14px}
+.stage{position:relative;overflow:hidden;background:var(--stage-a);outline:1px solid var(--line);outline-offset:-1px}
 .stage svg{display:block;width:100%;height:auto;max-height:max(480px,min(100vh - 210px,860px));user-select:none;-webkit-user-select:none}
-.stage .hint{margin:0;padding:0 14px 8px;font-size:11.5px;line-height:1.5;color:var(--ink3);text-align:right}
-.vitals{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:7px;align-items:flex-start;pointer-events:none;max-width:44%}
-.vital{position:relative;background:color-mix(in srgb,var(--panel) 78%,transparent);border:1px solid var(--glass-line);border-radius:13px;padding:6px 14px 7px 17px;font-size:12px;line-height:1.35;color:var(--ink2);backdrop-filter:blur(8px)}
-.vital::before{content:"";position:absolute;left:7px;top:9px;bottom:9px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--brand),var(--brand2))}
-.vital b{display:block;font-size:18px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.stage .hint{margin:0;padding:0 14px 9px;font-size:11.5px;line-height:1.5;color:var(--ink3);text-align:right}
+.vitals{position:absolute;left:18px;top:14px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;pointer-events:none;max-width:44%}
+.vital{font-size:12px;line-height:1.45;color:var(--ink3);border-top:2px solid var(--brand);padding:4px 12px 0 0;text-shadow:0 0 4px var(--halo),0 0 4px var(--halo)}
+.vital b{display:block;font:600 21px/1.25 var(--serif);color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
 
 /* 按钮 */
 .controls,.scen{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
 .scen:empty{display:none}
-.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--glass-line);background:color-mix(in srgb,var(--ink2) 11%,transparent);color:var(--ink2);font-weight:600;font-size:13.5px;line-height:1.3;padding:5px 15px;border-radius:12px;min-height:38px;transition:background .15s,color .15s,border-color .15s}
-.chip:hover{background:color-mix(in srgb,var(--brand) 18%,transparent);color:var(--ink)}
-.chip[aria-pressed=true]{background:color-mix(in srgb,var(--brand) 20%,transparent);border-color:color-mix(in srgb,var(--brand) 55%,transparent);color:var(--ink)}
-#play,#listen{background:linear-gradient(120deg,var(--brand),var(--brand2));border-color:transparent;color:var(--brand-ink);font-weight:700;box-shadow:0 8px 20px -10px color-mix(in srgb,var(--brand) 95%,transparent)}
-#play:hover,#listen:hover{filter:brightness(1.06)}
-#play::before,#listen::before{content:"";width:13px;height:13px;background:currentColor;clip-path:polygon(12% 0,100% 50%,12% 100%)}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:none;color:var(--ink3);font-size:13.5px;line-height:1.3;padding:5px 14px;border-radius:2px;min-height:36px;transition:color .15s,border-color .15s}
+.chip:hover{color:var(--ink);border-color:var(--ink)}
+.chip[aria-pressed=true]{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 55%,transparent)}
+#play,#listen{background:var(--brand);border-color:var(--brand);color:var(--brand-ink);font-weight:700}
+#play::before,#listen::before{content:"";width:12px;height:12px;background:currentColor;clip-path:polygon(12% 0,100% 50%,12% 100%)}
 :is(#play,#listen)[aria-pressed=true]::before{clip-path:polygon(8% 0,38% 0,38% 100%,8% 100%,8% 0,62% 0,92% 0,92% 100%,62% 100%,62% 0)}
-.scen{padding:4px;border-radius:15px;background:color-mix(in srgb,var(--ink2) 11%,transparent);width:max-content;max-width:100%;gap:4px}
-.scen .chip{border:0;background:none;min-height:34px;border-radius:11px}
-.scen .chip:hover{color:var(--ink);background:color-mix(in srgb,var(--brand) 14%,transparent)}
-.scen .chip[aria-pressed=true]{background:var(--panel2);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.18),inset 0 0 0 1.5px color-mix(in srgb,var(--brand) 60%,transparent)}
-.statenote{position:relative;background:linear-gradient(120deg,color-mix(in srgb,var(--brand) 13%,transparent),color-mix(in srgb,var(--brand2) 5%,transparent));border:1px solid color-mix(in srgb,var(--brand) 24%,transparent);border-radius:14px;padding:11px 15px 11px 20px;font-size:14.5px;line-height:1.75}
-.statenote::before{content:"";position:absolute;left:8px;top:12px;bottom:12px;width:4px;border-radius:4px;background:linear-gradient(180deg,var(--brand),var(--brand2))}
-.statenote b{color:color-mix(in srgb,var(--brand) 70%,var(--ink))}
+.scen{gap:4px;border-bottom:1px solid var(--line)}
+.scen .chip{position:relative;border:0;padding:5px 12px 8px;min-height:34px}
+.scen .chip::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--brand);transform:scaleX(0);transform-origin:0 50%;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.scen .chip[aria-pressed=true]{font-weight:700}
+.scen .chip[aria-pressed=true]::after{transform:none}
+.statenote{border-left:3px solid var(--brand);background:color-mix(in srgb,var(--brand) 8%,transparent);padding:10px 16px;font-size:14.5px;line-height:1.8}
+.statenote b{color:color-mix(in srgb,var(--brand) 80%,var(--ink))}
 
 /* 要点栏 */
-.info{display:flex;flex-direction:column;gap:13px;padding:18px 18px 20px}
-.ihead{display:flex;flex-direction:column;gap:3px}
-.pill{display:inline-block;font-size:12px;font-weight:700;line-height:1.5;padding:2px 11px;border-radius:999px;width:max-content;background:color-mix(in srgb,currentColor 15%,transparent);margin-bottom:3px}
-.en{color:var(--ink3);font-size:12.5px;font-weight:400}
-.summary{font-size:14.5px}
-.info>p b,.fact dd b,.steps b{color:color-mix(in srgb,var(--brand) 52%,var(--ink));font-weight:700}
-.chain{display:flex;flex-wrap:wrap;gap:6px 5px;align-items:center;font-size:13px}
-.chain span{background:linear-gradient(140deg,color-mix(in srgb,var(--brand) 17%,transparent),color-mix(in srgb,var(--brand2) 8%,transparent));border:1px solid color-mix(in srgb,var(--brand) 26%,transparent);border-radius:10px;padding:3px 10px;line-height:1.5}
-.chain em{font-style:normal;color:var(--brand);font-weight:700}
-.facts{display:grid;margin:0;border:1px solid var(--glass-line);border-radius:14px;overflow:hidden}
-.fact{display:grid;grid-template-columns:5.4em minmax(0,1fr);font-size:14px;line-height:1.7}
-.fact+.fact{border-top:1px solid var(--glass-line)}
-.fact dt{color:var(--brand);font-weight:600;font-size:13px;line-height:1.85;padding:8px 6px 8px 13px;background:color-mix(in srgb,var(--brand) 8%,transparent)}
-.fact dd{margin:0;padding:8px 13px}
-.exam{position:relative;--k:var(--warn);background:linear-gradient(120deg,color-mix(in srgb,var(--k) 18%,transparent),color-mix(in srgb,var(--k) 6%,transparent));border:1px solid color-mix(in srgb,var(--k) 28%,transparent);border-radius:14px;padding:12px 15px 12px 44px;font-size:14px;line-height:1.7}
-.exam::before{content:"";position:absolute;left:14px;top:14px;width:19px;height:19px;background:var(--k);--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21.5h4M12 2.5a6.5 6.5 0 0 0-4 11.6c.8.7 1 1.4 1 2.4h6c0-1 .2-1.700 1-2.400a6.500 6.500 0 0 0-4-11.600z'/%3E%3C/svg%3E");-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
-.exam h3{font-size:14px;color:var(--k);margin-bottom:2px}
+.info{display:flex;flex-direction:column;gap:15px;border-top:2px solid var(--rule);padding-top:12px}
+.ihead{display:flex;flex-direction:column;gap:2px}
+.pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;line-height:1.6;width:max-content}
+.en{color:var(--ink3);font:italic 400 13.5px/1.6 Georgia,"Times New Roman",serif}
+.summary{font-size:14.5px;line-height:1.85}
+.info>p b,.fact dd b,.steps b{color:color-mix(in srgb,var(--brand) 78%,var(--ink));font-weight:700}
+.chain{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:13.5px}
+.chain span{border-bottom:1px solid var(--line);padding:0 1px;line-height:1.7}
+.chain em{font-style:normal;color:var(--brand)}
+.facts{display:grid;margin:0;border-top:1.5px solid var(--rule);border-bottom:1.5px solid var(--rule)}
+.fact{display:grid;grid-template-columns:5.2em minmax(0,1fr);font-size:14px;line-height:1.75}
+.fact+.fact{border-top:1px solid var(--line)}
+.fact dt{font:600 13.5px/1.85 var(--serif);letter-spacing:.04em;color:var(--brand);padding:8px 6px 8px 0}
+.fact dd{margin:0;padding:8px 0}
+.exam{--k:var(--warn);border-left:3px solid var(--k);background:color-mix(in srgb,var(--k) 9%,transparent);padding:10px 16px 12px;font-size:14px;line-height:1.75}
+.exam h3{font-size:14.5px;letter-spacing:.06em;color:var(--k);margin-bottom:2px}
 .exam ul{margin:0;padding-left:1.15em}
 .exam li{margin:3px 0}
 .exam li::marker{color:var(--k)}
 
 /* 下方通栏 */
-.band2{margin-top:34px}
-.band2>h2{display:flex;align-items:center;gap:10px}
-.band2>h2::before{content:"";width:5px;height:21px;border-radius:4px;background:linear-gradient(180deg,var(--brand),var(--brand2))}
-.band2>.lede{margin:4px 0 14px}
-.scroll{overflow-x:auto;border:1px solid var(--glass-line);border-radius:16px;background:var(--glass);scrollbar-width:thin}
-table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.6}
+.band2{margin-top:42px}
+.band2>h2{display:flex;align-items:center;gap:14px}
+.band2>h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.band2>.lede{margin:4px 0 16px}
+.scroll{overflow-x:auto;scrollbar-width:thin;border-top:1.5px solid var(--rule);border-bottom:1.5px solid var(--rule)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.65}
 #cmptable{min-width:860px}
-th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--glass-line)}
-thead th{background:color-mix(in srgb,var(--brand) 13%,var(--panel));color:color-mix(in srgb,var(--brand) 45%,var(--ink));font-weight:700;font-size:13.5px}
-tbody th{background:color-mix(in srgb,var(--brand) 5%,var(--panel));color:var(--ink2);font-weight:600;white-space:nowrap}
+th,td{text-align:left;vertical-align:top;padding:8px 11px;border-bottom:1px solid var(--line)}
+:is(th,td):first-child{padding-left:0}
+thead th{font:700 14px/1.6 var(--serif);letter-spacing:.03em;border-bottom-color:var(--rule);background:var(--bg)}
+tbody th{color:var(--ink3);font-weight:600;white-space:nowrap;background:var(--bg)}
 #cmptable tbody th,#cmptable thead th:first-child{position:sticky;left:0;z-index:1}
 tbody tr:last-child :is(td,th){border-bottom:0}
-tbody tr:hover td{background:color-mix(in srgb,var(--brand) 7%,transparent)}
-td.cur{background:color-mix(in srgb,var(--brand) 14%,transparent);box-shadow:inset 1px 0 0 color-mix(in srgb,var(--brand) 34%,transparent),inset -1px 0 0 color-mix(in srgb,var(--brand) 34%,transparent)}
-thead th.cur{background:linear-gradient(120deg,var(--brand),var(--brand2));color:var(--brand-ink)}
-thead th.cur .en{color:color-mix(in srgb,var(--brand-ink) 74%,transparent)}
-tbody th.cur{background:color-mix(in srgb,var(--brand) 24%,var(--panel));color:var(--ink)}
-.foot{margin-top:24px;font-size:12px;line-height:1.7;color:var(--ink3);max-width:92ch}
+td.cur{background:color-mix(in srgb,var(--brand) 11%,transparent)}
+thead th.cur{color:var(--brand);background:color-mix(in srgb,var(--brand) 11%,var(--bg));box-shadow:inset 0 2px 0 var(--brand)}
+tbody th.cur{color:var(--ink);background:color-mix(in srgb,var(--brand) 11%,var(--bg));box-shadow:-11px 0 0 color-mix(in srgb,var(--brand) 11%,var(--bg))}
+.foot{margin-top:32px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;line-height:1.75;color:var(--ink3);max-width:none}
 
 /* SVG 共用 */
+/* 会动的部分各自成层：粒子移动时不用重画带阴影的底图 */
+#heart,#gut,#g0,#g1,#g2,#g3,#wall,#chord,#valves,#rings{will-change:transform}
 .stage svg text{font-family:var(--sans)}
-.lbl{font-size:13.5px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--halo);stroke-width:4px;stroke-linejoin:round}
-.lbl2{font-size:12px;fill:var(--ink2);paint-order:stroke;stroke:var(--halo);stroke-width:3.6px;stroke-linejoin:round}
-.callout{font-size:13px;font-weight:700;fill:var(--defect);paint-order:stroke;stroke:var(--halo);stroke-width:4px;stroke-linejoin:round}
-.lead{stroke-opacity:.85}
+.lbl{font-size:13.5px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:color-mix(in srgb,var(--halo) 88%,transparent);stroke-width:3.4px;stroke-linejoin:round}
+.lbl2{font-size:12px;fill:color-mix(in srgb,var(--ink) 80%,var(--ink3));paint-order:stroke;stroke:color-mix(in srgb,var(--halo) 80%,transparent);stroke-width:3px;stroke-linejoin:round}
+.callout{font-size:13px;font-weight:700;fill:var(--defect);paint-order:stroke;stroke:color-mix(in srgb,var(--halo) 88%,transparent);stroke-width:3.4px;stroke-linejoin:round}
+.stage svg .lead{stroke:var(--ink);stroke-width:.9;stroke-dasharray:none;stroke-opacity:.75}
 .pulse{animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{stroke-opacity:.25}}
 .hide-labels :is(.lbl,.lbl2,.satg,.callout,.lead){display:none}
-.pt{stroke:light-dark(rgba(60,30,30,.42),rgba(10,12,30,.55));stroke-width:.9}
-.signbox{padding:15px 16px;display:grid;gap:9px}
-.signbox h3 span{font-size:12.5px;font-weight:400;color:var(--ink3);margin-left:8px}
+.fx-lo{flood-color:light-dark(#7a3626,#160705);flood-opacity:.6}.fx-sk{flood-color:light-dark(#a8643f,#2a120b);flood-opacity:.42}.fx-hi{flood-color:light-dark(#fffdf8,#ffe9d8);flood-opacity:.42}.fx-hi2{flood-color:light-dark(#fffdf8,#ffe9d8);flood-opacity:.13}
+.pt{stroke:light-dark(rgba(80,40,30,.7),rgba(30,10,8,.75));stroke-width:.9}
+.stage svg circle.lead{fill:var(--ink)}
+.signbox{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:10px}
+.signbox h3 span{font:400 12.5px/1.5 var(--sans);letter-spacing:0;color:var(--ink3);margin-left:12px}
 .signbox svg{width:100%;height:auto;display:block}
-.signbox p{font-size:13.5px;line-height:1.7;color:var(--ink2)}
-.fluid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
-.tables{display:grid;gap:13px}
-.calc{padding:17px 18px;display:grid;gap:14px;background:linear-gradient(140deg,color-mix(in srgb,var(--brand) 11%,transparent),color-mix(in srgb,var(--brand2) 6%,transparent)),var(--glass)}
-.calc>h3{font-size:16.5px;color:color-mix(in srgb,var(--brand) 62%,var(--ink))}
-.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px}
-.field{display:grid;gap:6px;font-size:13px;color:var(--ink2)}
-.field input[type=number]{font:700 17px var(--sans);font-variant-numeric:tabular-nums;padding:7px 13px;border:1px solid var(--glass-line);border-radius:12px;background:var(--panel);color:var(--ink);width:100%;min-height:42px}
-.seg{display:flex;gap:4px;padding:4px;border-radius:13px;background:color-mix(in srgb,var(--ink2) 13%,transparent)}
-.seg button{flex:1;border:0;border-radius:10px;background:none;color:var(--ink2);font-weight:600;font-size:13.5px;min-height:34px;padding:0 4px;white-space:nowrap}
+.signbox p{font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.fluid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 38px;align-items:start}
+.tables{display:grid;gap:24px}
+.calc{border-top:2px solid var(--rule);padding-top:12px;display:grid;gap:16px}
+.calc>h3{font-size:18px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px 22px}
+.field{display:grid;gap:4px;font-size:13px;color:var(--ink3)}
+.field input[type=number]{font:600 20px var(--serif);font-variant-numeric:lining-nums tabular-nums;padding:3px 2px;border:0;border-bottom:1.5px solid var(--rule);border-radius:0;background:none;color:var(--ink);width:100%;min-height:38px}
+.seg{display:flex;gap:2px;border-bottom:1px solid var(--line)}
+.seg button{position:relative;flex:1;border:0;background:none;color:var(--ink3);font-size:14px;min-height:38px;padding:0 4px;white-space:nowrap}
 .seg button:hover{color:var(--ink)}
-.seg button[aria-pressed=true]{background:linear-gradient(120deg,var(--brand),var(--brand2));color:var(--brand-ink);font-weight:700;box-shadow:0 6px 16px -9px var(--brand)}
+.seg button[aria-pressed=true]{color:var(--ink);font-weight:700}
+.seg button[aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:var(--brand)}
 .check{display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--ink2);min-height:34px;cursor:pointer}
-.check input{width:19px;height:19px;accent-color:var(--brand);flex:none}
-#out{display:grid;gap:14px}
-.result{display:grid;gap:3px}
-.result .big{font-size:clamp(30px,4vw,42px);font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums;background:linear-gradient(100deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;width:max-content}
-.result .sub{font-size:13px;color:var(--ink2)}
-.timeline{display:flex;align-items:flex-end;gap:4px;height:150px;border-bottom:2px solid color-mix(in srgb,var(--ink3) 60%,transparent);padding-top:8px}
-.tl{position:relative;border-radius:11px 11px 0 0;display:flex;flex-direction:column;justify-content:flex-start;padding:7px 10px;font-size:12px;line-height:1.35;overflow:hidden;background-image:linear-gradient(160deg,rgba(255,255,255,.26),rgba(255,255,255,0) 60%)!important}
+.check input{width:18px;height:18px;accent-color:var(--brand);flex:none}
+#out{display:grid;gap:16px}
+.result{display:grid;gap:2px;border-top:1px solid var(--line);padding-top:13px}
+.result .big{font:600 clamp(32px,4vw,44px)/1.18 var(--serif);color:var(--brand);font-variant-numeric:lining-nums tabular-nums}
+.result .sub{font-size:13px;color:var(--ink3)}
+.timeline{display:flex;align-items:flex-end;gap:2px;height:150px;border-bottom:1.5px solid var(--rule);padding-top:8px}
+.tl{display:flex;flex-direction:column;justify-content:flex-start;min-height:50px;padding:7px 10px;font-size:12px;line-height:1.45;overflow:hidden}
 .tl b{font-size:12.5px}
 .tlaxis{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3);margin-top:4px;font-variant-numeric:tabular-nums}
-.steps{display:grid;gap:9px;margin:0;padding:0;list-style:none}
-.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px;font-size:14px;line-height:1.7;align-items:start}
-.steps li i{font-style:normal;font-weight:800;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;color:light-dark(#fff,#0b1026)}
-.note{font-size:12.5px;line-height:1.7;color:var(--ink3)}
+.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;font-size:14px;line-height:1.75;align-items:start}
+.steps li i{font:600 14px/22px var(--serif);width:22px;height:22px;margin-top:2px;text-align:center;color:var(--bg)}
+.note{font-size:12.5px;line-height:1.75;color:var(--ink3)}
 @media (max-width:980px){.fluid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:980px){.studio{grid-template-columns:minmax(0,1fr)}.stage svg{max-height:max(470px,calc(100vh - 300px))}}
 @media (max-width:760px){/*760*/
-  h1{font-size:24px}
-  .legend{gap:5px;font-size:12px}
-  .legend span{padding:1px 9px 1px 7px;gap:6px}
-  .wrap{padding-left:10px;padding-right:10px;padding-top:11px}
-  .tabs{padding:9px 10px;gap:8px 10px;margin-top:10px}
-  .tgroup>div{gap:5px}
-  .tab{font-size:12.2px;padding:5px 9px}
+  .wrap{padding-left:16px;padding-right:16px;padding-top:12px}
+  .tabs{gap:6px 18px;margin-top:12px;padding:8px 0 9px}
+  .tab{font-size:13px}
   .tab small{font-size:10.5px}
-  .tgroup>span{font-size:11px}
-  .studio{margin-top:10px}
+  .studio{margin-top:14px}
 }
 @media (max-width:640px){
-  .legend{grid-column:1/-1;grid-row:4;max-width:none;justify-content:flex-start;margin-top:7px}
-  .wrap{padding-left:10px;padding-right:10px;padding-block:10px 22px}
-  h1{font-size:22px}
-  .tabs{padding:10px}
-  .vital{padding:4px 10px 5px 15px;font-size:11px}
-  .vital b{font-size:15px}
+  .legend{grid-column:1/-1;grid-row:auto;max-width:none;justify-content:flex-start;margin-top:8px;gap:0 14px;padding-bottom:0}
+  h1{font-size:23px}
+  .stage{display:flex;flex-direction:column}
+  .vitals{order:-1;position:static;max-width:none;flex-flow:row wrap;gap:8px 24px;padding:12px 14px 10px}
+  .vital b{font-size:17px}
   .fact{grid-template-columns:minmax(0,1fr)}
-  .fact dt{padding:6px 13px 4px}
+  .fact dt{padding:8px 0 0}
+  .fact dd{padding:0 0 9px}
   .timeline{height:130px}
   .tl{font-size:11px;padding:5px 6px}
 }
@@ -233,7 +220,7 @@ tbody th.cur{background:color-mix(in srgb,var(--brand) 24%,var(--panel));color:v
   <main class="studio">
     <section class="stagecol" aria-label="消化道动画">
       <div class="stage" id="stage">
-        <svg id="gut" viewBox="0 0 600 700" role="img" aria-label="儿童消化道额面示意图，显示从口腔到肛门的内容物流动"></svg>
+        <svg id="gut" viewBox="0 -36 600 740" role="img" aria-label="儿童消化道额面示意图，显示从口腔到肛门的内容物流动"></svg>
         <div class="vitals" id="vitals"></div>
         <p class="hint">示意图，非真实比例</p>
       </div>
@@ -270,6 +257,51 @@ tbody th.cur{background:color-mix(in srgb,var(--brand) 24%,var(--panel));color:v
 
   <p class="foot">教学示意：解剖比例、粒子数量均为示意；内容依据《儿科学》（人民卫生出版社）消化系统疾病与液体疗法章节整理，个别数值不同版本可能略有出入，请以所用教材为准。</p>
 </div>
+<script>
+'use strict';
+/* 图谱画笔：shade 给形状加内侧暗部和受光边（inv 为凹面）；tube / taper 把一条线画成圆柱体；gut 画剖开的肠管。
+   每段管子自带小范围模糊，不拖慢动画 */
+const Px = (() => {
+  let uid = 0;
+  const DK = '#1a0a07', LT = 'light-dark(#fffaf2,#ffeedd)', f = v => v.toFixed(1);
+  const mix = (a, p, b) => `color-mix(in srgb, ${a} ${p}%, ${b})`;
+  const box = (d, w) => {
+    const n = d.match(/-?\d+(?:\.\d+)?/g).map(Number), x = n.filter((v, i) => i % 2 === 0), y = n.filter((v, i) => i % 2), p = w / 2 + 6;
+    return `x="${f(Math.min(...x) - p)}" y="${f(Math.min(...y) - p)}" width="${f(Math.max(...x) - Math.min(...x) + 2 * p)}" height="${f(Math.max(...y) - Math.min(...y) + 2 * p)}"`;
+  };
+  const line = (d, w, c, o = '') => `<path d="${d}" fill="none" stroke-width="${f(w)}" style="stroke:${c}" ${o}/>`;
+  const shade = (id, r, bx, inv, lo = 'fx-lo') => {
+    const g = inv ? -1 : 1;
+    return `<filter id="${id}" filterUnits="userSpaceOnUse" ${bx || 'x="-60" y="-60" width="720" height="820"'} color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="${f(r * .6)}" result="b"/><feOffset in="b" dx="${f(-r * .42 * g)}" dy="${f(-r * .5 * g)}" result="o"/><feComponentTransfer in="o" result="e"><feFuncA type="linear" slope="-1.7" intercept="1.55"/></feComponentTransfer><feFlood class="${lo}" result="c"/><feComposite in="c" in2="e" operator="in" result="d"/><feComposite in="d" in2="SourceAlpha" operator="in" result="lo"/><feOffset in="SourceAlpha" dx="${f(r * .24 * g)}" dy="${f(r * .32 * g)}" result="s"/><feComposite in="SourceAlpha" in2="s" operator="out" result="m"/><feGaussianBlur in="m" stdDeviation="${Math.max(.35, r * .15).toFixed(2)}" result="m2"/><feFlood class="${inv ? 'fx-hi2' : 'fx-hi'}" result="h"/><feComposite in="h" in2="m2" operator="in" result="h1"/><feComposite in="h1" in2="SourceAlpha" operator="in" result="hi"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="lo"/><feMergeNode in="hi"/></feMerge></filter>`;
+  };
+  function tube(d, w, c, cap = 'butt', o = {}) {
+    const id = 'tb' + (++uid), t = k => `transform="translate(${f(-k * w)} ${f(-k * w)})"`;
+    return `<g stroke-linecap="${cap}" stroke-linejoin="round"><filter id="${id}" filterUnits="userSpaceOnUse" ${box(d, w)}><feGaussianBlur stdDeviation="${Math.max(.5, w * .07).toFixed(2)}"/></filter>` +
+      line(d, w + (o.edge ?? 2), mix(c, 42, DK)) + line(d, w, mix(c, 78, DK)) +
+      `<g filter="url(#${id})">` + line(d, w * .7, c, t(.07)) + line(d, w * .3, mix(c, 66, LT), t(.13)) + '</g>' +
+      (w > 9 ? line(d, w * .07, mix(c, 40, LT), t(.2) + ' stroke-opacity=".5"') : '') + '</g>';
+  }
+  /* 渐细的管：pts 是中心线采样点，wf(路程) 给出该处管径 */
+  function taper(pts, wf, c) {
+    const id = 'tb' + (++uid), n = pts.length, len = [0];
+    for (let i = 1; i < n; i++) len[i] = len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    const N = pts.map((_, i) => { const a = pts[Math.max(0, i - 4)], b = pts[Math.min(n - 1, i + 4)], m = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / m, (b[0] - a[0]) / m]; });
+    const W = len.map(wf), q = Math.max(...W);
+    const poly = (k, add, off, col) => {
+      const A = [], B = [];
+      pts.forEach(([x, y], i) => { const h = W[i] / 2 * k + add, o = -off * W[i]; A.push(f(x + o + N[i][0] * h) + ',' + f(y + o + N[i][1] * h)); B.unshift(f(x + o - N[i][0] * h) + ',' + f(y + o - N[i][1] * h)); });
+      return `<polygon points="${A.concat(B).join(' ')}" style="fill:${col}"/>`;
+    };
+    const X = pts.map(p => p[0]), Y = pts.map(p => p[1]), x0 = Math.min(...X) - q, y0 = Math.min(...Y) - q;
+    return `<filter id="${id}" filterUnits="userSpaceOnUse" x="${f(x0)}" y="${f(y0)}" width="${f(Math.max(...X) + q - x0)}" height="${f(Math.max(...Y) + q - y0)}"><feGaussianBlur stdDeviation="${(q * .07).toFixed(2)}"/></filter>` +
+      poly(1, 1, 0, mix(c, 42, DK)) + poly(1, 0, 0, mix(c, 78, DK)) + `<g filter="url(#${id})">` + poly(.7, 0, .07, c) + poly(.3, 0, .13, mix(c, 66, LT)) + '</g>';
+  }
+  /* 渐隐遮罩：从 (x1,y1) 完全不透明到 (x2,y2) 完全透明 */
+  const fade = (id, x1, y1, x2, y2) => `<linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="${id}" maskUnits="userSpaceOnUse" x="-60" y="-60" width="720" height="840"><rect x="-60" y="-60" width="720" height="840" fill="url(#${id}g)"/></mask>`;
+  const sm = t => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+  return { shade, tube, taper, fade, line, mix, box, sm, DK, LT };
+})();
+</script>
 <script>
 'use strict';
 /* Content: conditions, their states (anatomy flags, content routes and rates, speeds), key findings and study notes. */
@@ -469,9 +501,9 @@ const Gut = (() => {
     pyl: 'M287 319L250 322',
     duo: 'M250 322C236 322 224 326 220 340L216 382C214 396 222 402 236 402L300 400C314 398 322 392 324 380',
     bile: 'M246 314C242 334 234 352 226 368',
-    jej: 'M324 380C326 410 330 440 344 458L396 458C412 458 412 486 396 486L232 486C216 486 216 514 232 514L396 514C412 514 412 542 396 542L240 542C226 542 214 548 206 554L194 561',
-    colA: 'M180 580L178 430C178 418 186 412 198 412C240 414 270 426 300 426C340 426 380 414 420 410C432 409 440 414 442 424L444 560',
-    colA2: 'M178 520L178 430C178 418 186 412 198 412C240 414 270 426 300 426C340 426 380 414 420 410C432 409 440 414 442 424L444 560',
+    jej: 'M324 380C325 365 343 365 344 380C345 412 334 441 350 455C362 463 380 459 396 458C412 457 412 487 396 487C372 493 340 493 314 486C288 479 256 480 232 486C216 490 216 515 232 514C256 508 288 507 314 514C340 521 372 521 396 515C412 511 412 541 396 543C372 549 342 549 316 543C290 536 262 537 240 543C226 546 214 549 206 554L194 561',
+    colA: 'M180 600L178 430C178 418 186 412 198 412C240 414 270 426 300 426C340 426 380 414 420 410C432 409 440 414 442 424L444 560',
+    colA2: 'M178 540L178 430C178 418 186 412 198 412C240 414 270 426 300 426C340 426 380 414 420 410C432 409 440 414 442 424L444 560',
     sig: 'M444 560C444 590 420 606 390 604C360 602 344 586 324 590C306 594 300 606 300 620',
     rect: 'M300 620L300 684',
     app: 'M178 594C170 606 172 620 180 628'
@@ -485,7 +517,7 @@ const Gut = (() => {
     bile: { d: 'M248 300C246 320 236 350 222 368', sp: 40, c: 'bile', L: 1, w: 2, en: 1 },
     duob: { d: 'M220 368L216 382C214 396 222 402 236 402L300 400C314 398 322 392 324 380', sp: 70, c: 'bile', L: 1, w: 7 },
     jej: { d: P.jej, sp: 75, c: [1, 1.5], L: 1, w: 7, t: 'si' },
-    jejT: { d: 'M324 380C326 410 330 440 344 458L396 458C412 458 412 486 396 486L232 486C216 486 216 514 232 514L396 514C412 514 412 542 396 542L250 542', sp: 75, c: [1, 1.4], L: 1, w: 9, t: 'si', ex: 1 },
+    jejT: { d: 'M324 380C325 365 343 365 344 380C345 412 334 441 350 455C362 463 380 459 396 458C412 457 412 487 396 487C372 493 340 493 314 486C288 479 256 480 232 486C216 490 216 515 232 514C256 508 288 507 314 514C340 521 372 521 396 515C412 511 412 541 396 543C372 549 342 549 316 543C290 537 270 538 250 542', sp: 75, c: [1, 1.4], L: 1, w: 9, t: 'si', ex: 1 },
     col1: { d: 'M196 560C186 560 180 556 180 548L178 430C178 418 186 412 198 412C240 414 270 426 300 426C340 426 380 414 420 410C432 409 440 414 442 424L444 560', sp: 48, c: [1.6, 1.95], L: 2, w: 18, t: 'col' },
     colR: { d: 'M196 560C186 560 180 556 180 548L178 430C178 418 186 412 198 412C240 414 270 426 300 426C340 426 380 414 420 410C432 409 440 414 442 424L444 552', sp: 48, c: [1.6, 1.95], L: 2, w: 36, t: 'col', ex: 1 },
     col2: { d: 'M444 560C444 590 420 606 390 604C360 602 344 586 324 590C306 594 300 606 300 620L300 696', sp: 48, c: [1.95, 2], L: 2, w: 14, t: 'col', ex: 1 },
@@ -523,7 +555,7 @@ const Gut = (() => {
     burstGas: { r: ['colB'], gas: 1 }
   };
 
-  let svg, pal, st, cid = '', parts = [], accs = [], routes = [], layers = [], rings = [], ringEls = [], les = null, segW = {}, colorOver = {};
+  let svg, pal, st, cid = '', parts = [], accs = [], routes = [], layers = [], rings = [], ringEls = [], CL = {}, les = null, segW = {}, colorOver = {};
   const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
   const rgbs = c => `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`;
   function stageRGB(v) { return v <= 1 ? mix(pal.milk, pal.chyme, Math.max(0, v)) : mix(pal.chyme, pal.stool, Math.min(1, v - 1)); }
@@ -565,6 +597,8 @@ const Gut = (() => {
       }
       Object.assign(g, { len, n, x, y, nx, ny, st: len / (n - 1) });
     }
+    const cl = d => { p.setAttribute('d', d); const L = p.getTotalLength(), n = Math.ceil(L / 2.5), A = []; for (let i = 0; i <= n; i++) { const q = p.getPointAtLength(L * i / n); A.push([q.x, q.y]); } return A; };
+    CL = { colA: cl(P.colA), colA2: cl(P.colA2) };
     tmp.remove();
   }
   function at(g, s) {
@@ -661,27 +695,27 @@ const Gut = (() => {
         const el = ringEls[k++];
         const s = ((t * r.v) + (g.len / r.n) * i) % g.len;
         const [x, y, nx, ny] = at(g, s);
-        if (r.len) {
-          const sx = (390 - x) * nx + (290 - y) * ny > 0 ? 1 : -1;
-          el.setAttribute('d', `M${x.toFixed(1)} ${y.toFixed(1)}L${(x + sx * nx * r.len).toFixed(1)} ${(y + sx * ny * r.len).toFixed(1)}`);
-        } else {
-          const o = r.hw + 6, ii = r.hw - 1;
-          el.setAttribute('d', `M${(x + nx * o).toFixed(1)} ${(y + ny * o).toFixed(1)}L${(x + nx * ii).toFixed(1)} ${(y + ny * ii).toFixed(1)}M${(x - nx * o).toFixed(1)} ${(y - ny * o).toFixed(1)}L${(x - nx * ii).toFixed(1)} ${(y - ny * ii).toFixed(1)}`);
-        }
+        // 蠕动波：肠壁向腔内平滑隆起；bump 从壁上 A 点鼓到深度 h 再回到 B 点
+        const f = v => v.toFixed(1), bump = (sg, w, h, L) => {
+          const X = (u, v) => f(x + sg * nx * v + ny * u) + ' ' + f(y + sg * ny * v - nx * u);
+          return `M${X(-L, w)}C${X(-L * .5, w)} ${X(-L * .56, w - h)} ${X(0, w - h)}C${X(L * .56, w - h)} ${X(L * .5, w)} ${X(L, w)}L${X(L * .8, w + 2)}L${X(-L * .8, w + 2)}Z`;
+        };
+        if (r.len) el.setAttribute('d', bump((390 - x) * nx + (290 - y) * ny > 0 ? -1 : 1, 1, r.big ? 25 : 12, r.big ? 25 : 16));
+        else el.setAttribute('d', [1, -1].map(sg => bump(sg, r.hw + 1, r.hw * .52 + 1, r.hw * .75 + 5)).join(''));
       }
     }
     if (les) { // lower oesophageal sphincter: two bars across the junction, pushed apart while it relaxes
       const open = gateOn(t, st.tgate), d = open ? 11 : 5, u = 0.707;
       const bar = s => { const px = 323 - u * s, py = 249 + u * s; return `M${(px - u * 6).toFixed(1)} ${(py - u * 6).toFixed(1)}L${(px + u * 6).toFixed(1)} ${(py + u * 6).toFixed(1)}`; };
       les.setAttribute('d', bar(d) + bar(-d));
-      les.setAttribute('stroke', open ? 'var(--defect)' : 'var(--muscle-edge)');
+      les.setAttribute('stroke', open ? 'var(--defect)' : 'var(--muscle-hi)');
     }
   }
 
   const CALL = {
     normal: () => [{ x: 330, y: 252, tx: 468, ty: 196, t: '贲门松\n幽门紧' }, { x: 440, y: 300, tx: 478, ty: 332, t: '胃呈水平位' }],
     ger: s => [{ x: 330, y: 252, tx: 468, ty: 196, t: '食管下括约肌\n一过性松弛' }]
-      .concat(s.anat.ger === 'gerd' ? [{ x: 302, y: 176, tx: 468, ty: 142, t: '反流性食管炎' }, { x: 284, y: 112, tx: 236, ty: 96, t: '误吸', a: 'end' }] : []),
+      .concat(s.anat.ger === 'gerd' ? [{ x: 302, y: 176, tx: 468, ty: 142, t: '反流性食管炎' }, { x: 284, y: 112, tx: 228, ty: 78, t: '误吸', a: 'end' }] : []),
     ihps: s => s.anat.pyl === 'split'
       ? [{ x: 266, y: 308, tx: 140, ty: 300, t: '幽门环肌\n已切开', a: 'end' }]
       : [{ x: 254, y: 320, tx: 140, ty: 300, t: '幽门环肌肥厚\n橄榄样肿块', a: 'end' }, { x: 466, y: 290, tx: 478, ty: 332, t: '胃蠕动波\n由左向右' }, { x: 230, y: 356, tx: 140, ty: 346, t: '胆汁照常\n进入肠道', a: 'end' }],
@@ -695,73 +729,142 @@ const Gut = (() => {
     diarrhea: s => [{ x: 404, y: 500, tx: 474, ty: 524, t: '肠蠕动加快' }, { x: 306, y: 664, tx: 330, ty: 668, t: s.anat.diar === 'inv' ? '黏液脓血便' : (s.anat.diar === 'rota' ? '蛋花汤样便' : '水样便') }]
   };
 
+  /* 左右对称的轮廓：只写左半边的三次曲线，右半边镜像生成 */
+  const sym = (x0, y0, L) => {
+    const m = x => 600 - x;
+    let d = `M${x0} ${y0}` + L.map(s => `C${s.join(' ')}`).join(''), k = L.length;
+    while (k--) { const s = L[k], p = k ? L[k - 1].slice(4) : [x0, y0]; d += `C${m(s[2])} ${s[3]} ${m(s[0])} ${s[1]} ${m(p[0])} ${p[1]}`; }
+    return d + 'Z';
+  };
+  /* 结肠袋：沿中心线采样，半径随路程起伏，在半月襞处收窄 */
+  function haustra(pts, r, per, amp, cap, end) {   // r 腔半径，per 袋长，amp 起伏幅度，cap 外壁半径，end 末端腔半径
+    const n = pts.length, len = [0], f = v => v.toFixed(1);
+    for (let i = 1; i < n; i++) len[i] = len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    const rad = (s, w) => {   // 起始端是盲端：壁厚 cap - w，往里才是半球形的底
+      const q = w * (1 - amp + amp * 1.35 * Math.abs(Math.sin(Math.PI * s / per)) ** .8), e = s - (cap - w), k = end ? Px.sm((s - len[n - 1] + 26) / 24) : 0;
+      if (k) return q * (1 - k) + (w - r + end) * k;
+      return e <= 0 ? 0 : e < w ? q * Math.sqrt(1 - (1 - e / w) ** 2) : q;
+    };
+    const N = pts.map((_, i) => { const a = pts[Math.max(0, i - 3)], b = pts[Math.min(n - 1, i + 3)], m = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / m, (b[0] - a[0]) / m]; });
+    const poly = w => { const A = [], B = []; pts.forEach(([x, y], i) => { const h = rad(len[i], w); A.push(f(x + N[i][0] * h) + ',' + f(y + N[i][1] * h)); B.unshift(f(x - N[i][0] * h) + ',' + f(y - N[i][1] * h)); }); return A.concat(B).join(' '); };
+    let folds = '';
+    for (let k = 1; k * per < len[n - 1] - 8; k++) {
+      let i = len.findIndex(v => v >= k * per); if (i < 1) i = 1;
+      const [x, y] = pts[i], [a, b] = N[i], h = rad(len[i], r) - 1, t = r * .42 * (k % 2 ? 1 : .72), u = r * .38 * (k % 2 ? .72 : 1), bx = -b * 2.4, by = a * 2.4;
+      folds += `M${f(x + a * h)} ${f(y + b * h)}Q${f(x + a * (h - t * .5) + bx)} ${f(y + b * (h - t * .5) + by)} ${f(x + a * (h - t))} ${f(y + b * (h - t))}M${f(x - a * h)} ${f(y - b * h)}Q${f(x - a * (h - u * .5) + bx)} ${f(y - b * (h - u * .5) + by)} ${f(x - a * (h - u))} ${f(y - b * (h - u))}`;
+    }
+    return { poly, folds };
+  }
+
   function build() {
-    const a = st.anat || {}, hd = a.hd, hdN = hd && hd !== 'op', intus = a.intus;
+    const a = st.anat || {}, hd = a.hd, hdN = hd && hd !== 'op', intus = a.intus, ghost = intus && intus !== 'air', { mix, shade, fade, line, DK, LT } = Px;
     const T = (x, y, t, cls = 'lbl', an = 'middle') => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${an}">${t}</text>`;
-    const tube = (d, w, lumen = 'var(--lumen)', cap = 'round') =>
-      [[w + 15, "rgba(6,9,26,.15)"], [w + 9.4, "var(--muscle-edge)"], [w + 7, "var(--muscle-lo)"], [w + 5, "var(--muscle)"], [w + 2.4, "var(--muscle-hi)"], [w, `color-mix(in srgb, ${lumen} 40%, var(--lumen-lo))`], [w * 0.76, lumen], [w * 0.4, `color-mix(in srgb, ${lumen} 45%, var(--lumen-hi))`]]
-        .map(([sw, c]) => `<path d="${d}" fill="none" style="stroke:${c}" stroke-width="${sw.toFixed(1)}" stroke-linecap="${cap}" stroke-linejoin="round"/>`).join("");
-    const ring = (x, y, rx, ry) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="var(--defect)" stroke-width="2" stroke-dasharray="4 4" class="pulse"/>`;
-    const G = (id, a, b, c, o = "") => `<linearGradient id="${id}" x1=".1" y1="0" x2=".7" y2="1" ${o}><stop offset="0" style="stop-color:${a}"/><stop offset=".55" style="stop-color:${b}"/><stop offset="1" style="stop-color:${c}"/></linearGradient>`;
-    let h = `<defs>${G("gTor", "var(--torso-a)", "var(--torso-a)", "var(--torso-b)")}${G("gLiv", "var(--liver-hi)", "var(--liver)", "var(--liver-lo)")}${G("gPan", "color-mix(in srgb, var(--panc) 70%, #fff)", "var(--panc)", "color-mix(in srgb, var(--panc) 70%, #40162a)")}${G("gGb", "color-mix(in srgb, var(--bile) 60%, #fff)", "var(--bile)", "color-mix(in srgb, var(--bile) 50%, #0d2a12)")}<radialGradient id="gSto" gradientUnits="userSpaceOnUse" cx="398" cy="276" r="96"><stop offset="0" style="stop-color:var(--lumen-hi)"/><stop offset=".6" style="stop-color:var(--lumen)"/><stop offset="1" style="stop-color:var(--lumen-lo)"/></radialGradient></defs>`;
-    h += `<path d="${hdN ? P.torsoBig : P.torso}" fill="url(#gTor)" stroke="var(--torso-e)" stroke-width="2"/>`;
-    h += `<g style="fill:color-mix(in srgb, var(--red) 9%, transparent)" stroke="var(--red)" stroke-opacity=".2" stroke-width="1.1"><path d="${P.lungL}"/><path d="${P.lungR}"/></g>`;
-    h += `<circle cx="300" cy="38" r="40" fill="url(#gTor)" stroke="var(--torso-e)" stroke-width="2"/><path d="M276 34q6-6 12 0M312 34q6-6 12 0M300 1q-7 8 1 12q6 3 9-2" fill="none" stroke="var(--ink3)" stroke-width="2.4" stroke-linecap="round"/><g fill="#ff7f92" fill-opacity=".34"><ellipse cx="277" cy="47" rx="6" ry="3.6"/><ellipse cx="323" cy="47" rx="6" ry="3.6"/></g><path d="M288 58Q300 66 312 58" fill="none" stroke="var(--ink3)" stroke-width="2.5" stroke-linecap="round"/>`;
-    h += `<path d="M284 66L284 152" stroke="var(--torso-e)" stroke-width="12" stroke-linecap="round"/>` + [80, 94, 108, 122, 136].map(y => `<path d="M279 ${y}h10" stroke="var(--ink3)" stroke-width="1.5"/>`).join('');
-    h += `<path d="${P.diaph}" fill="none" stroke="var(--muscle-edge)" stroke-width="3" stroke-dasharray="7 5"/>`;
-    h += `<path d="${P.liver}" fill="url(#gLiv)" fill-opacity=".9" stroke="var(--liver-hi)" stroke-opacity=".55" stroke-width="1.2"/>`;
-    h += `<path d="${P.panc}" fill="url(#gPan)" fill-opacity=".62" stroke="var(--panc)" stroke-opacity=".7" stroke-width="1"/>`;
-    h += `<ellipse cx="248" cy="302" rx="11" ry="15" transform="rotate(-25 248 302)" fill="url(#gGb)" stroke="color-mix(in srgb, var(--bile) 60%, #fff)" stroke-opacity=".7" stroke-width="1.2"/>`;
-    h += `<path d="${P.bile}" fill="none" style="stroke:color-mix(in srgb, var(--bile) 72%, var(--panel2))" stroke-width="6" stroke-linecap="round"/>`;
-    const esoLumen = a.ger === 'gerd' ? 'color-mix(in srgb, var(--red) 40%, var(--lumen))' : 'var(--lumen)';
-    h += tube(P.eso, 13, esoLumen);
-    h += `<path d="${P.stom}" fill="none" stroke="rgba(6,9,26,.15)" stroke-width="17" stroke-linejoin="round"/><path d="${P.stom}" fill="none" stroke="var(--muscle-edge)" stroke-width="11.4" stroke-linejoin="round"/><path d="${P.stom}" fill="none" stroke="var(--muscle-lo)" stroke-width="9" stroke-linejoin="round"/><path d="${P.stom}" fill="none" stroke="var(--muscle)" stroke-width="7" stroke-linejoin="round"/><path d="${P.stom}" fill="url(#gSto)" stroke="var(--muscle-hi)" stroke-width="3" stroke-linejoin="round"/>`;
-    if (a.pyl === 'thick') h += `<path d="${P.pyl}" stroke="var(--muscle-edge)" stroke-width="40" stroke-linecap="round"/><path d="${P.pyl}" stroke="var(--muscle)" stroke-width="36" stroke-linecap="round"/><path d="${P.pyl}" stroke="var(--lumen)" stroke-width="4"/>` + ring(268, 320, 32, 28);
-    else if (a.pyl === 'split') h += `<path d="${P.pyl}" stroke="var(--muscle-edge)" stroke-width="34" stroke-linecap="round"/><path d="${P.pyl}" stroke="var(--muscle)" stroke-width="30" stroke-linecap="round"/><path d="${P.pyl}" stroke="var(--lumen)" stroke-width="13"/><path d="M282 305L254 308" stroke="var(--lumen)" stroke-width="4" stroke-linecap="round"/>`;
-    else h += tube(P.pyl, 11, 'var(--lumen)', 'butt');
-    h += tube(P.duo, 14);
-    h += tube(P.jej, intus && intus !== 'air' ? 17 : 12);
+    const M = 'var(--muscle)', MH = 'var(--muscle-hi)', ML = 'var(--muscle-lo)';
+    let uid = 0;
+    /* 剖开的肠管：外缘 → 肌层 → 黏膜缘 → 腔（左上在暗处、右下受光，看着是凹的）。part 为 1 只画壁，为 2 只画腔（打通两段的接口） */
+    const tube = (d, w, lumen = 'var(--lumen)', cap = 'round', wall = 4.6, part = 0) => {
+      const id = 'gt' + (++uid), W = w + wall * 2, t = k => `transform="translate(${(k * w).toFixed(1)} ${(k * w).toFixed(1)})"`;
+      return `<g stroke-linecap="${cap}" stroke-linejoin="round"><filter id="${id}" filterUnits="userSpaceOnUse" ${Px.box(d, W + 8)}><feGaussianBlur stdDeviation="${Math.max(.8, w * .09).toFixed(2)}"/></filter>` +
+        (part === 2 ? '' : line(d, W + 2, mix(ML, 55, DK)) + line(d, W, ML) + `<g filter="url(#${id})">${line(d, W - wall * .7, M, 'transform="translate(-.7 -.8)"')}${line(d, W - wall * 1.3, MH, 'transform="translate(-1.4 -1.6)"')}</g>`) +
+        (part === 1 ? '' : line(d, w + 2.6, mix(MH, 88, lumen)) + line(d, w, mix(lumen, 66, 'var(--lumen-lo)')) + `<g filter="url(#${id})">${line(d, w * .7, lumen, t(.09))}${line(d, w * .28, mix(lumen, 50, 'var(--lumen-hi)'), t(.17))}</g>`) + '</g>';
+    };
+    const ring = (x, y, rx, ry) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="var(--defect)" stroke-width="1.7" stroke-dasharray="3.5 3.5" class="pulse"/>`;
+    const G = (id, x1, y1, x2, y2, L) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${L.map(([o, c]) => `<stop offset="${o}" style="stop-color:${c}"/>`).join('')}</linearGradient>`;
+
+    // 躯干：正面开窗，切缘露出皮下脂肪和肌层；上臂、大腿渐隐
+    const skin = sym(300, 70, [[290, 70, 272, 72, 264, 78], [264, 88, 265, 97, 261, 105], [254, 121, 226, 125, 196, 131], [160, 138, 134, 151, 122, 178], [110, 206, 98, 234, 92, 266], [100, 272, 116, 272, 126, 266], [132, 246, 141, 230, 146, 214]]
+      .concat(hdN ? [[148, 248, 142, 286, 132, 322], [118, 366, 105, 420, 105, 474], [105, 540, 119, 588, 112, 644]] : [[150, 250, 146, 292, 142, 330], [138, 380, 128, 440, 128, 500], [128, 552, 120, 598, 112, 644]])
+      .concat([[108, 670, 106, 694, 104, 720], [150, 722, 206, 722, 252, 720], [260, 708, 280, 702, 300, 702]]));
+    const win = sym(300, 69, [[286, 69, 275, 74, 273, 86], [272, 98, 274, 109, 271, 119], [264, 132, 240, 134, 214, 140], [186, 147, 168, 166, 162, 198]]
+      .concat(hdN ? [[158, 240, 154, 286, 146, 322], [134, 368, 119, 420, 119, 474], [119, 560, 140, 630, 184, 664]] : [[158, 240, 158, 290, 156, 330], [152, 380, 142, 440, 142, 500], [142, 572, 154, 628, 186, 663]])
+      .concat([[214, 692, 260, 699, 300, 699]]));
+    let h = `<defs>${shade('fxB', 20, '', 0, 'fx-sk')}${shade('fxW', 17, '', 1)}${shade('fxO', 11)}${shade('fxG', 5.5)}${shade('fxI', 8, '', 1)}${shade('fxT', 13, 'x="230" y="190" width="280" height="190"', 1)}<clipPath id="cpW"><path d="${win}"/></clipPath>` +
+      G('gSkin', 200, 0, 420, 700, [[0, 'color-mix(in srgb,var(--skin) 88%,#fff)'], [.5, 'var(--skin)'], [1, 'color-mix(in srgb,var(--skin) 66%,var(--skin-lo))']]) + G('gCav', 0, 90, 0, 690, [[0, 'var(--cav-b)'], [.3, 'var(--cav-a)'], [1, 'var(--cav-b)']]) +
+      G('gLiv', 170, 215, 290, 310, [[0, 'var(--liver-hi)'], [.5, 'var(--liver)'], [1, 'var(--liver-lo)']]) + G('gPan', 240, 330, 430, 370, [[0, 'var(--panc)'], [1, mix('var(--panc)', 74, DK)]]) + G('gGb', 240, 290, 256, 316, [[0, mix('var(--bile)', 72, '#fff')], [.5, 'var(--bile)'], [1, mix('var(--bile)', 58, DK)]]) +
+      G('gWal', 180, 230, 460, 610, [[0, MH], [.4, M], [1, mix(M, 72, ML)]]) + `<radialGradient id="gSto" gradientUnits="userSpaceOnUse" cx="402" cy="284" r="104"><stop offset="0" style="stop-color:var(--lumen-hi)"/><stop offset=".55" style="stop-color:var(--lumen)"/><stop offset="1" style="stop-color:${mix('var(--lumen)', 72, 'var(--lumen-lo)')}"/></radialGradient>` +
+      fade('mCar', 326, 252, 340, 266) + fade('mPyl', 282, 0, 302, 0) + `<linearGradient id="gArm" gradientUnits="userSpaceOnUse" x1="126" y1="188" x2="100" y2="258"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></linearGradient><linearGradient id="gLeg" gradientUnits="userSpaceOnUse" x1="0" y1="640" x2="0" y2="699"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000"/></linearGradient>` +
+      `<mask id="mBody" maskUnits="userSpaceOnUse" x="0" y="-90" width="600" height="830"><rect y="-90" width="600" height="830" fill="#fff"/><path id="armF" d="M40 150H146V213L132 266 124 300H40Z" fill="url(#gArm)"/><use href="#armF" transform="matrix(-1 0 0 1 600 0)"/><rect y="640" width="600" height="100" fill="url(#gLeg)"/></mask></defs>`;
+    // 头颈：闭眼的婴儿面容，画框裁在额部
+    const both = s => s + `<g transform="matrix(-1 0 0 1 600 0)">${s}</g>`;
+    h += `<g mask="url(#mBody)"><g filter="url(#fxB)"><path d="${skin}" fill="url(#gSkin)"/></g><path d="${skin}" fill="none" stroke="var(--outline)" stroke-opacity=".45" stroke-width="1.1"/></g>`;
+    h += '<g filter="url(#fxB)">' + both('<path d="M226 -8C214 -14 210 2 214 14C217 24 224 30 230 26Z" fill="var(--skin)"/>') + '<path d="M300 -84C246 -84 220 -48 220 -2C220 20 223 36 232 52C246 78 272 95 300 95C328 95 354 78 368 52C377 36 380 20 380 -2C380 -48 354 -84 300 -84Z" fill="url(#gSkin)"/></g>' +
+      `<g fill="none" stroke-linecap="round" stroke="var(--outline)">${both('<path d="M254 15C260 21 274 22 281 16" stroke-width="2" stroke-opacity=".85"/><path d="M257 18L254 22M263 20.5L261 25M270 21L270 25.5M276 19.5L278 23.5" stroke-width="1.1" stroke-opacity=".7"/><path d="M252 -7C260 -13 272 -13 280 -9" stroke-width="2.6" stroke-opacity=".28"/><path d="M291 37C288 38 287 34 290 32" stroke-width="1.3" stroke-opacity=".55"/>')}<path d="M296 39Q300 42 304 39" stroke-width="1.2" stroke-opacity=".5"/></g>${both('<ellipse cx="250" cy="44" rx="15" ry="10" fill="var(--red)" fill-opacity=".13"/>')}`;
+    // 开窗切缘与体腔
+    h += `<g mask="url(#mBody)"><path d="${win}" fill="none" stroke="var(--outline)" stroke-opacity=".55" stroke-width="10"/><path d="${win}" fill="none" stroke="var(--fat)" stroke-width="8"/><path d="${win}" fill="none" stroke="${M}" stroke-width="3.4"/><g filter="url(#fxW)"><path d="${win}" fill="url(#gCav)"/></g></g>`;
+    // 肺、气管、膈
+    h += `<g clip-path="url(#cpW)"><g filter="url(#fxO)" fill="var(--lung)"><path d="${P.lungL}"/><path d="${P.lungR}"/></g><g fill="none" stroke="var(--outline)" stroke-opacity=".38" stroke-width="1.2"><path d="M170 172C200 178 240 196 268 212M426 168C396 180 356 196 330 210M432 188C408 186 380 182 352 176"/></g>`;
+    h += Px.tube('M284 146C283 158 272 166 254 172', 8, 'var(--cart)') + Px.tube('M284 146C288 160 304 168 330 173', 8, 'var(--cart)') + `<path d="${P.diaph}" fill="none" stroke="${mix(ML, 60, DK)}" stroke-width="7.5"/>${line(P.diaph, 5.6, M)}${line(P.diaph, 1.6, MH, 'transform="translate(0 -1.4)"')}</g>`;
+    h += Px.tube('M284 74L284 153', 12, 'var(--cart)') + `<path d="${[84, 92, 100, 108, 116, 124, 132, 140, 148].map(y => `M278 ${y}Q284 ${y + 2.6} 290 ${y}`).join('')}" fill="none" stroke="var(--outline)" stroke-opacity=".5" stroke-width="1.3"/>`;
+    // 肝、胰、胆
+    h += `<g filter="url(#fxO)"><path d="${P.liver}" fill="url(#gLiv)"/></g><path d="M262 217C266 238 264 262 256 288" fill="none" stroke="var(--liver-lo)" stroke-width="1.6" stroke-opacity=".8"/><path d="M263 217C267 238 265 262 257 288" fill="none" stroke="var(--liver-hi)" stroke-width=".8" stroke-opacity=".6"/>`;
+    const lob = [[242, 366, 12, 11], [240, 379, 9, 8], [256, 369, 11, 10.5], [270, 365, 10.5, 10], [284, 363, 10.5, 9.5], [298, 361, 10.5, 9.6], [312, 359, 10.5, 9.4], [326, 357, 10.5, 9.4], [340, 355, 10.5, 9.3], [354, 353, 10.5, 9.2], [368, 350, 10.5, 9], [382, 347, 10, 8.8], [396, 344, 10, 8.4], [409, 341, 9.5, 8], [421, 338, 9, 7.4], [432, 335, 8.5, 6.6], [442, 332, 7, 5.4]];
+    h += `<g filter="url(#fxG)" fill="url(#gPan)">${lob.map(([x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(-10 ${x} ${y})"/>`).join('')}</g><g fill="none" stroke="${mix('var(--panc)', 58, DK)}" stroke-width="1" stroke-opacity=".7" stroke-linecap="round">${lob.slice(2, -1).map(([x, y, rx, ry], i) => `<path d="M${x + rx - 3} ${y - ry + 2}q-4 ${(ry * .6).toFixed(1)} -1 ${(ry * .9).toFixed(1)}M${x + rx - 5 - i % 3} ${y + ry - 2}q-3 -3 -1 -6"/>`).join('')}<path d="M238 372C270 363 340 355 438 333" stroke-width="1.6"/></g>`;
+    h += Px.tube(P.bile, 5, 'var(--bile)', 'round') + `<ellipse cx="248" cy="302" rx="11" ry="15.5" transform="rotate(-25 248 302)" fill="url(#gGb)" filter="url(#fxG)"/>`;
+    const esoLumen = a.ger === 'gerd' ? 'color-mix(in srgb, var(--red) 46%, var(--lumen))' : 'var(--lumen)';
+    h += tube(P.eso.replace('M300 62', 'M300 68'), 13, esoLumen, 'butt') + tube(P.duo, 14, 'var(--lumen)', 'butt');
+    if (!a.pyl) h += tube('M300 318L249 322', 11, 'var(--lumen)', 'butt', 8.5);
+    // 胃：肌壁、腔、黏膜皱襞
+    h += `<g filter="url(#fxG)"><path d="${P.stom}" fill="url(#gWal)" stroke="url(#gWal)" stroke-width="12" stroke-linejoin="round"/></g><path d="${P.stom}" fill="none" stroke="${mix(MH, 88, 'var(--lumen)')}" stroke-width="2.6"/><g filter="url(#fxT)"><path d="${P.stom}" fill="url(#gSto)"/></g>`;
+    const ruga = 'M349 264C370 236 420 230 446 258C464 284 448 318 408 331C372 339 334 333 306 322M356 278C376 254 416 248 433 268C447 288 432 311 402 318C372 324 340 320 316 313M366 290C382 271 408 267 418 280C427 293 412 304 392 307C374 309 356 306 342 303';
+    h += `<g fill="none" stroke-linecap="round"><path d="${ruga}" stroke="${ML}" stroke-width="3.4" stroke-opacity=".34" transform="translate(1 1.4)"/><path d="${ruga}" stroke="var(--lumen-hi)" stroke-width="2.6" stroke-opacity=".6"/></g>`;
+    h += `<g mask="url(#mCar)">${tube('M312 235C317 244 326 252 344 270', 13, esoLumen, 'butt', 0, 2)}</g>`;   // 贲门打通
+    // 幽门：正常 / 肥厚成橄榄样 / 切开后
+    const olive = (rx, ry) => `<g transform="rotate(-6 268 320)"><g filter="url(#fxG)"><ellipse cx="268" cy="320" rx="${rx}" ry="${ry}" fill="url(#gWal)"/></g><g fill="none" stroke="${ML}" stroke-opacity=".6" stroke-width="1.2">${[.82, .62, .42].map(k => `<ellipse cx="268" cy="320" rx="${(rx * (.55 + k * .4)).toFixed(1)}" ry="${(ry * k).toFixed(1)}" stroke-dasharray="14 3 22 4"/>`).join('')}</g></g>`;
+    if (a.pyl === 'thick') h += olive(29, 20) + line(P.pyl.replace('M287 319L250 322', 'M296 318L240 323'), 7, mix(MH, 80, 'var(--lumen)')) + line('M297 318L239 323', 4, 'var(--lumen)') + ring(268, 320, 35, 28);
+    else if (a.pyl === 'split') h += olive(26, 18) + line('M292 318.5L244 322.5', 14, mix(MH, 80, 'var(--lumen)')) + line('M297 318L239 323', 11.5, 'var(--lumen)') + `<path d="M254 308.5Q268 301.5 283 305.5L281 311Q268 307 256 313Z" fill="var(--lumen)" stroke="${MH}" stroke-width="1.4"/>`;
+    else h += `<g mask="url(#mPyl)">${tube('M304 317.4L262 321', 11, 'var(--lumen)', 'butt', 0, 2)}</g>`;
+    h += tube(P.jej, ghost ? 17 : 12, 'var(--lumen)', 'butt');
     h += '<g id="g1"></g>';
-    // colon
-    const ghost = intus && intus !== 'air';
-    if (ghost) h += `<path d="M180 586L178 520" stroke="var(--muscle-edge)" stroke-width="3" stroke-dasharray="5 5" fill="none"/><path d="${P.app}" stroke="var(--muscle-edge)" stroke-width="2" stroke-dasharray="4 4" fill="none"/>`;
+    // 阑尾、结肠
+    if (ghost) h += `<path d="M180 592C168 588 164 572 168 556M180 592C194 588 197 572 192 556" stroke="${MH}" stroke-width="1.8" stroke-dasharray="4 4" fill="none"/><path d="${P.app}" stroke="${MH}" stroke-width="1.8" stroke-dasharray="4 4" fill="none"/>`;
     else h += tube(P.app, 6);
     const cw = hdN ? 50 : 30, cLumen = hdN ? 'color-mix(in srgb, var(--stool) 35%, var(--lumen))' : 'var(--lumen)';
-    h += tube(ghost ? P.colA2 : P.colA, cw, cLumen);
-    if (hdN) h += `<polygon points="418,546 470,546 452,580 436,580" fill="var(--muscle)" stroke="var(--muscle-edge)" stroke-width="1.5"/><polygon points="424,548 464,548 448,578 440,578" style="fill:${cLumen}"/>`;
-    h += tube(P.sig, hdN ? 10 : 24) + tube(P.rect, hdN ? 10 : 20, 'var(--lumen)', 'butt');
-    h += `<ellipse cx="300" cy="688" rx="9" ry="4" fill="var(--muscle-edge)"/>`;
+    const hs = haustra(ghost ? CL.colA2 : CL.colA, cw / 2, hdN ? 44 : 31, hdN ? .06 : .17, cw / 2 + 5.4, hdN ? 0 : 12);
+    h += tube(P.sig, hdN ? 10 : 24, 'var(--lumen)', 'butt') + tube(P.rect.replace('L300 684', 'L300 674'), hdN ? 10 : 20, 'var(--lumen)', 'butt');
+    h += `<g filter="url(#fxG)"><polygon points="${hs.poly(cw / 2 + 5.4)}" fill="url(#gWal)"/></g><polygon points="${hs.poly(cw / 2 + 1.6)}" style="fill:${mix(MH, 88, 'var(--lumen)')}"/><g filter="url(#fxI)"><polygon points="${hs.poly(cw / 2 + .2)}" style="fill:${cLumen}"/></g>` +
+      `<path d="${hs.folds}" fill="none" stroke="${ML}" stroke-width="3.4" stroke-opacity=".4" stroke-linecap="round" transform="translate(.8 1)"/><path d="${hs.folds}" fill="none" stroke="${mix(MH, 86, 'var(--lumen)')}" stroke-width="3" stroke-linecap="round"/>`;
+    if (!ghost) h += `<path d="M200 555Q191 557 188 560.5M200 567Q191 565 188 561.5" fill="none" stroke="${MH}" stroke-width="3.4" stroke-linecap="round"/>`;
+    if (hdN) h += `<g filter="url(#fxG)"><path d="M414 548C416 562 430 574 434 588H454C458 574 472 562 474 548Z" fill="url(#gWal)"/></g><path d="M420 546C422 560 436 572 439 588H449C452 572 466 560 468 546Z" style="fill:${cLumen}"/>`;
+    const q = hdN ? 5 : 10;   // 肛管收窄，两侧是括约肌
+    h += `<g filter="url(#fxG)" fill="url(#gWal)"><ellipse cx="${300 - q - 5}" cy="689" rx="5.5" ry="10"/><ellipse cx="${300 + q + 5}" cy="689" rx="5.5" ry="10"/><path d="M${300 - q - 4.6} 672C${300 - q - 5} 684 ${298 - q} 694 294 700H306C${302 + q} 694 ${300 + q + 5} 684 ${300 + q + 4.6} 672Z"/></g><path d="M${300 - q} 671C${300 - q + 1} 682 296 688 297 700H303C304 688 ${300 + q - 1} 682 ${300 + q} 671Z" style="fill:${mix('var(--lumen)', 76, 'var(--lumen-lo)')}"/>`;
     if (hd) { // ganglion cells along the bowel wall
       const g = S.col1, dots = [];
       for (let s = 30; s < g.len - 10; s += 24) {
         const [x, y, nx, ny] = at(g, s), o = (cw / 2) + 3;
-        dots.push(`<circle cx="${(x + nx * o).toFixed(1)}" cy="${(y + ny * o).toFixed(1)}" r="2.3"/><circle cx="${(x - nx * o).toFixed(1)}" cy="${(y - ny * o).toFixed(1)}" r="2.3"/>`);
+        dots.push(`<circle cx="${(x + nx * o).toFixed(1)}" cy="${(y + ny * o).toFixed(1)}" r="2.6"/><circle cx="${(x - nx * o).toFixed(1)}" cy="${(y - ny * o).toFixed(1)}" r="2.6"/>`);
       }
-      if (hd === 'op') { const g2 = S.col2; for (let s = 20; s < g2.len - 90; s += 24) { const [x, y, nx, ny] = at(g2, s); dots.push(`<circle cx="${(x + nx * 15).toFixed(1)}" cy="${(y + ny * 15).toFixed(1)}" r="2.3"/><circle cx="${(x - nx * 15).toFixed(1)}" cy="${(y - ny * 15).toFixed(1)}" r="2.3"/>`); } }
-      h += `<g fill="var(--violet)">${dots.join('')}</g>`;
+      if (hd === 'op') { const g2 = S.col2; for (let s = 20; s < g2.len - 90; s += 24) { const [x, y, nx, ny] = at(g2, s); dots.push(`<circle cx="${(x + nx * 15).toFixed(1)}" cy="${(y + ny * 15).toFixed(1)}" r="2.6"/><circle cx="${(x - nx * 15).toFixed(1)}" cy="${(y - ny * 15).toFixed(1)}" r="2.6"/>`); } }
+      h += `<g fill="var(--violet)" stroke="light-dark(#fffaf2,#1c1424)" stroke-width=".9">${dots.join('')}</g>`;
       if (hdN) h += ring(372, 600, 84, 22);
     }
     if (intus) { // telescoped ileum inside the ascending colon
       const [cx, cy, rx, ry] = intus === 'air' ? [180, 512, 16, 26] : [179, 456, 21, 44];
-      if (intus !== 'air') h += `<path d="M194 561C186 552 182 530 181 ${cy + ry - 4}" fill="none" stroke="var(--muscle-edge)" stroke-width="2.5" stroke-dasharray="4 3"/>`;
-      h += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="var(--muscle)" stroke="var(--muscle-edge)" stroke-width="2"/>`;
-      h += `<ellipse cx="${cx}" cy="${cy}" rx="${rx - 6}" ry="${ry - 7}" style="fill:color-mix(in srgb, var(--blood) 22%, var(--lumen))" stroke="var(--muscle-edge)" stroke-width="1.2"/>`;
-      h += `<ellipse cx="${cx}" cy="${cy}" rx="${rx - 12}" ry="${ry - 15}" fill="var(--muscle)" stroke="var(--muscle-edge)" stroke-width="1.2"/>`;
+      const el = (k, l, o) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx - k}" ry="${ry - l}" ${o}/>`;
+      if (intus !== 'air') h += `<path d="M194 561C186 552 182 530 181 ${cy + ry - 4}" fill="none" stroke="${MH}" stroke-width="2.4" stroke-dasharray="4 3"/>`;
+      h += `<g filter="url(#fxG)">${el(0, 0, 'fill="url(#gWal)"')}</g>${el(6, 7, `style="fill:color-mix(in srgb, var(--blood) 34%, var(--lumen))" stroke="${MH}" stroke-width="1.4"`)}<g filter="url(#fxG)">${el(11, 14, 'fill="url(#gWal)"')}</g>` +
+        `<path d="${[-.55, -.2, .15, .5].map(k => `M${cx - rx + 12} ${(cy + (ry - 14) * k).toFixed(1)}Q${cx} ${(cy + (ry - 14) * k + 5).toFixed(1)} ${cx + rx - 12} ${(cy + (ry - 14) * k).toFixed(1)}`).join('')}" fill="none" stroke="${ML}" stroke-opacity=".7" stroke-width="1.3"/>`;
       h += ring(cx, cy, rx + 8, ry + 8);
     }
     h += '<g id="g2"></g>';
-    h += `<g id="rings" fill="none" stroke="var(--muscle-edge)" stroke-linecap="round"></g>`;
-    if (a.ger) h += `<path id="les" fill="none" stroke-width="5" stroke-linecap="round"/>`;
+    h += `<g id="rings" style="fill:${mix(MH, 72, M)};stroke:${ML}" stroke-width="1" stroke-opacity=".55"></g>`;
+    if (a.ger) h += `<path id="les" fill="none" stroke-width="5.5" stroke-linecap="round"/>`;
+    // 口：食管从口底往下，下唇压在管口上
+    h += '<path d="M288 60C290 53 296 52 300 53.5C304 52 310 53 312 60C311 67 306 70 300 70C294 70 289 67 288 60Z" fill="#4a1c18"/><path d="M291 65Q300 60 309 65Q306 70 300 70Q294 70 291 65Z" fill="light-dark(#d68e82,#b06a5f)"/><path d="M286 60.5C289 53 295 50 300 52.6C305 50 311 53 314 60.5C309 56.5 305 55.6 300 57C295 55.6 291 56.5 286 60.5Z" fill="light-dark(#d58d7e,#ae6d60)"/><path d="M287 61.5C289 69.5 294 73 300 73C306 73 311 69.5 313 61.5C310 67 306 69 300 69C294 69 290 67 287 61.5Z" fill="light-dark(#dd998a,#ba7869)"/>';
     // labels
-    h += T(318, 64, '口', 'lbl2', 'start') + T(270, 112, '气管', 'lbl2', 'end') + T(316, 160, '食管', 'lbl', 'start') + T(142, 238, '膈肌', 'lbl2', 'end');
+    const E = hdN ? 98 : 116, F = hdN ? 502 : 484, lead = [];
+    const tag = (x, y, t, an, lx, ly) => { lead.push(`M${an === 'end' ? x + 4 : x - 4} ${y - 4}L${lx} ${ly}`); return T(x, y, t, 'lbl2', an); };
+    const dy = hd ? 504 : (intus === 'air' || a.diar ? 468 : 492);
+    h += tag(396, 64, '口', 'start', 318, 60) + tag(228, 100, '气管', 'end', 279, 104) + T(316, 160, '食管', 'lbl', 'start') + tag(E, 242, '膈肌', 'end', 158, 233);
     h += T(214, 266, '肝') + T(204, 318, '胆囊', 'lbl2', 'end') + T(430, 304, '胃') + T(272, 348, '幽门', 'lbl2') + T(198, 380, '十二指肠', 'lbl2', 'end');
-    h += T(290, 468, '小肠') + T(384, 398, '横结肠', 'lbl2') + T(hdN ? 146 : 154, 480, '升结肠', 'lbl2', 'end') + T(hdN ? 476 : 466, 504, '降结肠', 'lbl2', 'start');
-    if (!ghost) h += T(154, 574, '盲肠', 'lbl2', 'end') + T(166, 630, '阑尾', 'lbl2', 'end');
-    h += T(452, 620, '乙状结肠', 'lbl2', 'start') + T(316, 648, '直肠', 'lbl2', 'start') + T(316, 692, '肛门', 'lbl2', 'start');
+    h += T(290, 468, '小肠') + T(384, 398, '横结肠', 'lbl2') + tag(E, 484, '升结肠', 'end', hdN ? 152 : 160, 480) + tag(F, dy, '降结肠', 'start', hdN ? 470 : 462, dy - 4);
+    if (!ghost) h += tag(E, 578, '盲肠', 'end', 162, 574) + tag(E, 634, '阑尾', 'end', 172, 620);
+    h += tag(F, 616, '乙状结肠', 'start', 436, 594) + T(316, 648, '直肠', 'lbl2', 'start') + T(324, 690, '肛门', 'lbl2', 'start');
+    h += `<path class="lead" d="${lead.join('')}" fill="none"/>`;
     for (const c of (CALL[cid] || (() => []))(st)) {
       const an = c.a || 'start', dx = an === 'end' ? 4 : -4, lines = c.t.split('\n');
-      h += `<line class="lead" x1="${c.x}" y1="${c.y}" x2="${c.tx + dx}" y2="${c.ty - 4}" stroke="var(--defect)" stroke-width="1.2" stroke-dasharray="3 3"/>`;
-      h += `<text x="${c.tx}" y="${c.ty}" class="callout" text-anchor="${an}">${lines.map((l, i) => `<tspan x="${c.tx}" dy="${i ? 15 : 0}">${l}</tspan>`).join('')}</text>`;
+      const tx = c.tx < 145 ? Math.min(c.tx, E + 2) : c.tx > 460 ? Math.max(c.tx, F) : c.tx;
+      h += `<line class="lead" x1="${c.x}" y1="${c.y}" x2="${tx + dx}" y2="${c.ty - 4}"/><circle class="lead" cx="${c.x}" cy="${c.y}" r="1.5"/>`;
+      h += `<text x="${tx}" y="${c.ty}" class="callout" text-anchor="${an}">${lines.map((l, i) => `<tspan x="${tx}" dy="${i ? 15 : 0}">${l}</tspan>`).join('')}</text>`;
     }
     h += '<g id="g3"></g>';
     return h;
@@ -783,7 +886,6 @@ const Gut = (() => {
     ringEls = [];
     for (const r of rings) for (let i = 0; i < r.n; i++) {
       const el = document.createElementNS(NS, 'path');
-      el.setAttribute('stroke-width', r.big ? '5' : '3');
       rg.appendChild(el); ringEls.push(el);
     }
     les = svg.querySelector('#les');
@@ -806,21 +908,24 @@ const Gut = (() => {
 /* Key-finding figures (viewBox 440x170): stool chart, pH trace, ultrasound and barium schematics, villi mechanisms. */
 const Sign = (() => {
   const T = (x, y, t, o = '') => `<text x="${x}" y="${y}" font-size="14" text-anchor="middle" ${o}>${t}</text>`;
-  const W = (x, y, t, o = '') => T(x, y, t, o.includes('fill=') ? o : `fill="#f2f4ff" ${o}`);
+  const YL = '#e9c56a', W = (x, y, t, o = '') => T(x, y, t, o.includes('fill=') ? o : `fill="#f0ede6" ${o}`);
   const seeded = seed => { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; };
-  const speckle = (n, seed, x0, y0, w, h, col) => {
-    const r = seeded(seed); let d = '';
-    for (let i = 0; i < n; i++) d += `M${(x0 + r() * w).toFixed(1)} ${(y0 + r() * h).toFixed(1)}h1.6`;
-    return `<path d="${d}" stroke="${col}" stroke-width="1.6" opacity=".55"/>`;
-  };
-  const wrap = (body, label) => `<svg viewBox="0 0 440 170" role="img" aria-label="${label}" style="max-width:520px;margin:0 auto">${body}</svg>`;
+  const FULL = 'x="0" y="0" width="440" height="170"';
+  const wrap = (body, label) => `<svg viewBox="0 0 440 170" role="img" aria-label="${label}" style="max-width:520px;margin:0 auto"><defs>${Px.shade('sgA', 9, FULL)}${Px.shade('sgB', 4, FULL)}<filter id="sgS" ${FULL} filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="1"/></filter></defs>${body}</svg>`;
+  /* 超声底图：组织灰阶 + 斑点噪声；shapes 是回声不同的结构，边缘略糊 */
+  const scan = (shapes, notes, label) => wrap(`<defs><linearGradient id="usg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b6e72"/><stop offset=".5" stop-color="#484b4f"/><stop offset="1" stop-color="#27292c"/></linearGradient><filter id="usn" ${FULL} filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".5 .85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .86  0 0 0 0 .87  0 0 0 0 .88  2.6 0 0 0 -1.12"/></filter><filter id="usd" ${FULL} filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".42 .7" numOctaves="2" seed="21"/><feColorMatrix values="0 0 0 0 .04  0 0 0 0 .05  0 0 0 0 .06  0 2.6 0 0 -1.14"/></filter></defs>` +
+    `<rect width="440" height="170" fill="url(#usg)"/><g filter="url(#sgS)"><path d="M0 34Q110 22 220 32T440 26M0 150Q120 162 230 148T440 156" fill="none" stroke="#a9abad" stroke-width="3" stroke-opacity=".5"/>${shapes}</g><rect width="440" height="170" filter="url(#usn)" opacity=".5"/><rect width="440" height="170" filter="url(#usd)" opacity=".55"/><path d="M0 0H440V34Q330 40 220 34T0 34ZM0 170V140Q110 134 220 140T440 140V170Z" fill="#0d0f11" fill-opacity=".62" filter="url(#sgS)"/>${notes}`, label);
 
   const F = {
-    stool: () => wrap([['#2d3a1f', '胎便', '墨绿、黏稠'], ['#e3a91c', '母乳喂养', '金黄色糊状'], ['#cdb46a', '人工喂养', '淡黄、较干']].map(([c, a, b], i) => {
-      const x = 75 + i * 145;
-      return `<path d="M${x - 40} 64C${x - 44} 36 ${x - 8} 28 ${x + 10} 34C${x + 40} 30 ${x + 48} 60 ${x + 36} 80C${x + 22} 98 ${x - 30} 98 ${x - 40} 64Z" fill="${c}" stroke="var(--ink3)" stroke-width="1"/>` +
-        T(x, 124, a, 'font-weight="700" fill="var(--ink)"') + T(x, 146, b, 'fill="var(--ink2)"');
-    }).join(''), '三种婴儿粪便颜色'),
+    stool: () => {
+      const r = seeded(5), base = (x, y) => `<ellipse cx="${x + 2}" cy="${y + 28}" rx="44" ry="7" fill="#000" fill-opacity=".22" filter="url(#sgS)"/>`;
+      const curd = Array.from({ length: 26 }, () => { const a = r() * 6.283, d = Math.sqrt(r()); return `<ellipse cx="${(220 + Math.cos(a) * d * 34).toFixed(1)}" cy="${(62 + Math.sin(a) * d * 20).toFixed(1)}" rx="${(1.8 + r() * 2).toFixed(1)}" ry="${(1.5 + r() * 1.3).toFixed(1)}"/>`; }).join('');
+      const draw = [
+        `${base(75, 62)}<g filter="url(#sgA)"><path d="M33 66C29 42 50 32 70 36C88 28 118 38 117 58C124 76 104 92 82 88C62 95 36 88 33 66Z" fill="#2d3a1f"/></g><path d="M48 54C58 44 76 42 92 46M58 76C70 82 84 81 96 75" fill="none" stroke="#dfe6cf" stroke-opacity=".34" stroke-width="4" stroke-linecap="round" filter="url(#sgS)"/>`,
+        `${base(220, 62)}<g filter="url(#sgA)"><path d="M176 64C170 50 186 44 194 40C204 30 222 38 232 34C250 30 266 44 262 56C274 70 256 84 242 84C228 94 206 90 198 84C184 86 174 76 176 64Z" fill="#e3a91c"/></g><g fill="#f4d67a" filter="url(#sgB)">${curd}</g>`,
+        `${base(365, 62)}<g filter="url(#sgA)" fill="#cdb46a"><path d="M324 70C320 54 338 46 350 50C356 36 384 34 390 48C408 46 414 66 404 76C398 90 340 92 324 70Z"/></g><path d="M344 58C352 62 360 60 364 54M372 74C382 74 392 70 396 62M340 76C348 80 358 80 366 76" fill="none" stroke="#8d7638" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round"/>`];
+      return wrap([['胎便', '墨绿、黏稠'], ['母乳喂养', '金黄色糊状'], ['人工喂养', '淡黄、较干']].map(([a, b], i) => draw[i] + T(75 + i * 145, 124, a, 'font-weight="700" fill="var(--ink)"') + T(75 + i * 145, 146, b, 'fill="var(--ink2)"')).join(''), '三种婴儿粪便颜色');
+    },
 
     ph: st => {
       const eps = { phys: [[.13, .012], [.31, .01], [.47, .014]], gerd: [[.07, .03], [.17, .025], [.29, .04], [.4, .03], [.52, .05], [.63, .05], [.72, .07], [.83, .06], [.93, .03]], tx: [[.16, .012], [.5, .01]] }[st.anat.ger] || [];
@@ -831,64 +936,67 @@ const Sign = (() => {
         for (const [c, w] of eps) if (Math.abs(f - c) < w) ph = 2.4 + r() * 1.1;
         pts.push(`${X(f).toFixed(1)},${Y(ph).toFixed(1)}`);
       }
-      return wrap(`<rect x="${X(.6)}" y="10" width="${X(.95) - X(.6)}" height="122" fill="var(--panel2)"/>` + T((X(.6) + X(.95)) / 2, 26, '睡眠', 'fill="var(--ink3)"') +
-        `<path d="M44 ${Y(4)}H428" stroke="var(--defect)" stroke-width="1.5" stroke-dasharray="5 4"/>` +
-        `<polyline points="${pts.join(' ')}" fill="none" stroke="var(--ink)" stroke-width="1.4"/>` +
-        `<path d="M44 10V130H428" fill="none" stroke="var(--ink3)" stroke-width="1"/>` +
+      return wrap(`<rect x="${X(.6)}" y="10" width="${X(.95) - X(.6)}" height="120" fill="var(--panel2)"/>` + T((X(.6) + X(.95)) / 2, 26, '睡眠', 'fill="var(--ink3)"') +
+        `<clipPath id="phc"><rect x="44" y="${Y(4)}" width="384" height="${130 - Y(4)}"/></clipPath><polygon points="44,${Y(4)} ${pts.join(' ')} 428,${Y(4)}" fill="var(--red)" fill-opacity=".3" clip-path="url(#phc)"/>` +
+        `<path d="M44 ${Y(4)}H428" stroke="var(--defect)" stroke-width="1.4" stroke-dasharray="5 4"/>` +
+        `<polyline points="${pts.join(' ')}" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round"/>` +
+        `<path d="M44 10V130H428M40 ${Y(7)}H44M40 ${Y(1)}H44M236 130V134M428 130V134" fill="none" stroke="var(--ink3)" stroke-width="1"/>` +
         T(30, Y(7) + 5, '7', 'fill="var(--ink3)"') + T(30, Y(4) + 5, '4', 'fill="var(--defect)" font-weight="700"') + T(30, Y(1) + 5, '1', 'fill="var(--ink3)"') +
         T(44, 152, '0 h', 'fill="var(--ink3)"') + T(236, 152, '12 h', 'fill="var(--ink3)"') + T(424, 152, '24 h', 'fill="var(--ink3)"') +
         `<text x="54" y="26" font-size="14" fill="var(--ink2)">pH</text>`, '24 小时食管 pH 曲线');
     },
 
-    uspyl: () => wrap(`<rect width="440" height="170" rx="14" fill="#3c4152"/>` + speckle(420, 3, 0, 0, 440, 170, '#9a9a9a') +
-      `<circle cx="110" cy="84" r="46" fill="#191919"/><circle cx="110" cy="84" r="20" fill="#dadada"/><circle cx="110" cy="84" r="8" fill="#2a2a2a"/>` +
-      `<path d="M131 84H156M131 78v12M156 78v12" stroke="#ffd34d" stroke-width="2"/>` + W(110, 24, '横切面：靶环征') + W(110, 156, '肌层厚 ≥ 4 mm', 'fill="#ffd34d"') +
-      `<rect x="240" y="54" width="172" height="60" rx="26" fill="#191919"/><path d="M250 84C290 80 330 88 404 83" stroke="#dadada" stroke-width="7" fill="none" stroke-linecap="round"/>` +
-      `<path d="M250 42H404M250 36v12M404 36v12" stroke="#ffd34d" stroke-width="2"/>` + W(326, 24, '纵切面') + W(326, 156, '幽门管长 ≥ 17 mm', 'fill="#ffd34d"'), '幽门超声示意'),
+    uspyl: () => scan(`<circle cx="110" cy="84" r="47" fill="none" stroke="#c9cacb" stroke-width="2.6"/><circle cx="110" cy="84" r="45" fill="#15171a"/><path d="M76 66Q88 52 104 48M78 104Q92 118 112 120M140 62Q148 74 147 92" fill="none" stroke="#3c4044" stroke-width="3" stroke-linecap="round"/><path d="M110 64C122 62 131 72 129 84C131 96 121 105 110 104C98 105 89 96 91 84C89 73 98 63 110 64Z" fill="#dcdcda"/><path d="M110 76C116 77 114 82 118 84C113 87 115 92 110 93C107 90 104 90 102 85C106 82 105 78 110 76Z" fill="#1d1f22"/>` +
+      `<path d="M240 82C240 62 256 53 274 53H384C402 53 412 66 412 84C412 102 402 115 384 115H274C256 115 240 104 240 82Z" fill="#15171a" stroke="#c9cacb" stroke-width="2.6"/><path d="M250 83C290 78 330 87 404 82" stroke="#dcdcda" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M254 83.5C292 79 332 87.5 400 82.5" stroke="#2a2c2f" stroke-width="1.8" fill="none"/>`,
+      `<path d="M131 84H156M131 78v12M156 78v12" stroke="${YL}" stroke-width="1.8"/>` + W(110, 24, '横切面：靶环征') + W(110, 156, '肌层厚 ≥ 4 mm', `fill="${YL}"`) +
+      `<path d="M250 42H404M250 36v12M404 36v12" stroke="${YL}" stroke-width="1.8"/>` + W(326, 24, '纵切面') + W(326, 156, '幽门管长 ≥ 17 mm', `fill="${YL}"`), '幽门超声示意'),
 
-    usint: () => wrap(`<rect width="440" height="170" rx="14" fill="#3c4152"/>` + speckle(420, 5, 0, 0, 440, 170, '#999') +
-      [[50, '#d4d4d4'], [41, '#262626'], [33, '#c4c4c4'], [24, '#2e2e2e'], [15, '#d0d0d0'], [7, '#262626']].map(([r, c]) => `<circle cx="110" cy="88" r="${r}" fill="${c}"/>`).join('') +
-      W(110, 24, '横断面：同心圆征') +
-      `<rect x="232" y="48" width="184" height="80" rx="12" fill="#262626"/><path d="M232 56H416M232 120H416" stroke="#d4d4d4" stroke-width="6"/>` +
-      `<path d="M416 72H290C276 72 268 80 268 88C268 96 276 104 290 104H416" fill="none" stroke="#c8c8c8" stroke-width="6"/><path d="M290 88H416" stroke="#e0e0e0" stroke-width="4"/>` +
-      W(326, 24, '纵切面：套筒征') + W(326, 156, '套入的肠管层层叠在一起'), '肠套叠超声示意'),
+    usint: () => scan([[50, '#cfd0d0'], [41, '#1c1e21'], [33, '#bdbebe'], [24, '#26282b'], [15, '#cccccb'], [7, '#1c1e21']].map(([r, c], i) => `<ellipse cx="${110 + (i % 2) * 1.5}" cy="${88 - i * .4}" rx="${r}" ry="${(r * (i % 2 ? .96 : 1)).toFixed(1)}" fill="${c}"/>`).join('') +
+      `<rect x="232" y="48" width="184" height="80" fill="#1c1e21"/><path d="M232 55Q324 51 416 55M232 121Q324 125 416 121" stroke="#cfd0d0" stroke-width="6.5" fill="none"/>` +
+      `<path d="M416 72H290C276 72 268 80 268 88C268 96 276 104 290 104H416" fill="none" stroke="#c2c3c3" stroke-width="6.5"/><path d="M290 88H416" stroke="#d8d8d6" stroke-width="4.5"/>`,
+      W(110, 24, '横断面：同心圆征') + W(326, 24, '纵切面：套筒征') + W(326, 156, '套入的肠管层层叠在一起'), '肠套叠超声示意'),
 
     barium: () => {
-      let scal = '';
-      for (let x = 214; x < 414; x += 25) scal += `<path d="M${x} 58Q${x + 12.5} 48 ${x + 25} 58M${x} 132Q${x + 12.5} 142 ${x + 25} 132" stroke="#e9e9e9" stroke-width="4" fill="none"/>`;
-      return wrap(`<rect width="440" height="170" rx="14" fill="#0b0f20"/>` +
-        `<path d="M28 88H152L212 58H414V132H212L152 102H28Z" fill="#e9e9e9"/>` + scal +
-        W(90, 76, '痉挛段') + W(182, 46, '移行段') + W(312, 30, '扩张段') +
-        `<path d="M90 82V86M182 52V66M312 36V54" stroke="#ffd34d" stroke-width="2"/>` +
-        W(28, 128, '肛侧', 'text-anchor="start"') + W(312, 160, '24 h 后钡剂仍残留', 'fill="#ffd34d"'), '钡剂灌肠示意');
+      let top = 'M28 90C62 86 112 93 150 88C176 84 190 66 212 59', bot = '';
+      for (let x = 212; x < 410; x += 25) { top += `Q${x + 12.5} 46 ${x + 25} 58`; bot = `Q${x + 12.5} 144 ${x} 132` + bot; }
+      const lumen = top + 'V132' + bot + 'C190 125 176 106 150 102C112 98 62 105 28 101Z';
+      return wrap(`<defs><radialGradient id="xr" cx=".55" cy=".5" r=".75"><stop offset="0" stop-color="#3a3e44"/><stop offset="1" stop-color="#0c0e11"/></radialGradient><linearGradient id="ba" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9b8b2"/><stop offset=".3" stop-color="#f3f1ea"/><stop offset=".7" stop-color="#f0eee7"/><stop offset="1" stop-color="#aeada7"/></linearGradient><clipPath id="bac"><path d="${lumen}"/></clipPath></defs><rect width="440" height="170" fill="url(#xr)"/>` +
+        `<g fill="#8b9096" fill-opacity=".2" filter="url(#sgS)">${[0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M${40 + i * 58} 60Q${60 + i * 58} 66 ${80 + i * 58} 60V112Q${60 + i * 58} 106 ${40 + i * 58} 112Z"/>`).join('')}</g>` +
+        `<g filter="url(#sgS)"><path d="${lumen}" fill="url(#ba)"/></g><g clip-path="url(#bac)"><path d="${[237, 262, 287, 312, 337, 362, 387].map((x, i) => (i % 2 ? `M${x} 56Q${x + 5} 74 ${x - 1} 88` : `M${x} 134Q${x - 5} 116 ${x + 1} 102`)).join('')}" fill="none" stroke="#8f8e88" stroke-width="2.6" stroke-opacity=".7" stroke-linecap="round" filter="url(#sgS)"/></g>` +
+        W(90, 76, '痉挛段') + W(176, 42, '移行段') + W(312, 30, '扩张段') +
+        `<path d="M90 80V86M178 47L186 66M312 34V48" stroke="${YL}" stroke-width="1.6"/>` +
+        W(28, 128, '肛侧', 'text-anchor="start"') + W(312, 160, '24 h 后钡剂仍残留', `fill="${YL}"`), '钡剂灌肠示意');
     },
 
     villi: st => {
       const k = st.anat.diar, xs = [52, 120, 188, 256, 324, 392];
-      const villus = (x, top, jag) => jag
-        ? `<path d="M${x - 20} 142V${top + 6}L${x - 12} ${top}L${x - 4} ${top + 7}L${x + 4} ${top - 1}L${x + 12} ${top + 6}L${x + 20} ${top}V142Z" fill="var(--muscle)" stroke="var(--muscle-edge)" stroke-width="1.5"/>`
-        : `<path d="M${x - 20} 142V${top + 20}Q${x - 20} ${top} ${x} ${top}Q${x + 20} ${top} ${x + 20} ${top + 20}V142Z" fill="var(--muscle)" stroke="var(--muscle-edge)" stroke-width="1.5"/>`;
-      const arrow = (x, y1, y2) => `<path d="M${x} ${y1}V${y2}M${x - 5} ${y2 + 7}L${x} ${y2}L${x + 5} ${y2 + 7}" stroke="var(--water)" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
-      const rod = (x, y, rot = 0) => `<rect x="${x - 7}" y="${y - 3.5}" width="14" height="7" rx="3.5" fill="var(--ok)" transform="rotate(${rot} ${x} ${y})"/>`;
-      let b = `<rect width="440" height="170" rx="14" fill="var(--lumen)"/><path d="M0 138H440V156A14 14 0 0 1 426 170H14A14 14 0 0 1 0 156Z" fill="var(--muscle)"/>`;
+      const core = (x, top) => `<path d="M${x - 5} 142V${top + 22}Q${x} ${top + 12} ${x + 5} ${top + 22}V142" fill="none" stroke="var(--red)" stroke-width="1.6" stroke-opacity=".55"/><path d="M${x} 142V${top + 26}" stroke="var(--lumen-hi)" stroke-width="2" stroke-opacity=".8"/>`;
+      const villus = (x, top, jag) => (jag
+        ? `<path d="M${x - 22} 148C${x - 20} 138 ${x - 20} 126 ${x - 20} ${top + 6}L${x - 12} ${top}L${x - 4} ${top + 7}L${x + 4} ${top - 1}L${x + 12} ${top + 6}L${x + 20} ${top}C${x + 20} 126 ${x + 20} 138 ${x + 22} 148Z" fill="var(--muscle)" filter="url(#sgA)"/>`
+        : `<path d="M${x - 23} 148C${x - 19} 138 ${x - 20} 124 ${x - 20} ${top + 20}Q${x - 20} ${top} ${x} ${top}Q${x + 20} ${top} ${x + 20} ${top + 20}C${x + 20} 124 ${x + 19} 138 ${x + 23} 148Z" fill="var(--muscle)" stroke="var(--muscle-hi)" stroke-width="3" filter="url(#sgA)"/>`) + core(x, top + (jag ? 8 : 0));
+      const arrow = (x, y1, y2) => `<path d="M${x} ${y1}V${y2 + 6}" stroke="var(--water)" stroke-width="3" stroke-linecap="round"/><path d="M${x - 6} ${y2 + 8}L${x} ${y2 - 3}L${x + 6} ${y2 + 8}Z" fill="var(--water)"/>`;
+      const rod = (x, y, rot = 0) => `<g transform="rotate(${rot} ${x} ${y})"><path d="M${x - 8} ${y}q-5 -4 -9 0t-8 0" fill="none" stroke="var(--ok)" stroke-width="1"/><rect x="${x - 8}" y="${y - 4}" width="16" height="8" rx="4" fill="var(--ok)" filter="url(#sgB)"/></g>`;
+      let b = `<rect width="440" height="170" fill="var(--lumen)"/>`;
+      const floor = `<path d="M0 142Q26 136 52 143T120 143T188 143T256 143T324 143T392 143T440 140V170H0Z" fill="var(--muscle-lo)"/><path d="M0 158H440" stroke="var(--muscle)" stroke-width="5" stroke-opacity=".5"/>`;
       if (k === 'rota') {
-        b += xs.map((x, i) => villus(x, i % 2 ? 84 : 92, true)).join('');
-        b += xs.map(x => `<circle cx="${x - 6}" cy="86" r="4" fill="var(--red)"/><circle cx="${x + 8}" cy="90" r="3.5" fill="var(--red)"/>`).join('');
+        b += floor + xs.map((x, i) => villus(x, i % 2 ? 84 : 92, true)).join('');
+        b += `<g fill="var(--red)" stroke="var(--red)" stroke-width="1.6" stroke-dasharray="1.2 1.9">${xs.map(x => `<circle cx="${x - 6}" cy="86" r="4.4"/><circle cx="${x + 8}" cy="90" r="3.8"/>`).join('')}</g>`;
         const r = seeded(9);
-        for (let i = 0; i < 14; i++) b += `<rect x="${(20 + r() * 400).toFixed(0)}" y="${(40 + r() * 26).toFixed(0)}" width="7" height="7" rx="2" fill="var(--chyme)"/>`;
-        b += arrow(86, 96, 72) + arrow(222, 96, 72) + arrow(358, 96, 72);
+        b += '<g filter="url(#sgB)">';
+        for (let i = 0; i < 14; i++) { const x = 20 + r() * 400, y = 40 + r() * 26; b += `<path d="M${x.toFixed(0)} ${(y - 1).toFixed(0)}l5.5 -2.5 5 3.5v5.5l-5.5 2.5 -5 -3.5Z" fill="var(--chyme)"/>`; }
+        b += '</g>' + arrow(86, 96, 72) + arrow(222, 96, 72) + arrow(358, 96, 72);
         b += T(110, 24, '病毒破坏绒毛顶端', 'fill="var(--ink)" font-weight="700"') + T(330, 24, '乳糖留在肠腔，水被拉进来', 'fill="var(--ink)"');
       } else if (k === 'etec') {
-        b += xs.map(x => villus(x, 56, false)).join('');
+        b += floor + xs.map(x => villus(x, 56, false)).join('');
         b += [[86, 40, 20], [158, 34, -15], [292, 42, 10], [370, 36, -25]].map(([x, y, a]) => rod(x, y, a)).join('');
         b += [86, 154, 222, 290, 358].map(x => arrow(x, 150, 108)).join('');
         b += T(120, 24, '肠毒素：cAMP↑', 'fill="var(--ink)" font-weight="700"') + T(330, 24, '隐窝分泌 Cl⁻ 和水', 'fill="var(--ink)"');
       } else {
-        b += xs.map((x, i) => (i === 3 ? '' : villus(x, 60, false))).join('');
-        b += `<path d="M236 142Q256 118 276 142Z" fill="var(--red)" opacity=".75"/>`;
+        b += floor + xs.map((x, i) => (i === 3 ? '' : villus(x, 60, false))).join('');
+        b += `<path d="M228 145Q234 128 246 127Q256 121 266 128Q278 129 284 145Q256 152 228 145Z" fill="var(--red)" filter="url(#sgA)"/><path d="M238 139Q256 131 274 139" fill="none" stroke="#f1e2b4" stroke-opacity=".7" stroke-width="4" stroke-linecap="round" filter="url(#sgS)"/>`;
         b += [[52, 110, 80], [188, 104, 70], [324, 112, 90]].map(([x, y, a]) => rod(x, y, a)).join('');
-        b += [[230, 70], [270, 90], [250, 46], [150, 34], [360, 30]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6.5" fill="#f4f6ff" stroke="var(--ink3)" stroke-width="1"/><circle cx="${x}" cy="${y}" r="2.6" fill="var(--violet)"/>`).join('');
-        b += [[290, 60], [212, 96], [300, 34], [110, 46]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="6" ry="4.5" fill="var(--red)"/>`).join('');
+        b += [[230, 70], [270, 90], [250, 46], [150, 34], [360, 30]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#eef0f2" stroke="var(--violet)" stroke-opacity=".5" stroke-width="1"/><path d="M${x - 3} ${y - 1}a2.4 2.4 0 1 1 3 2a2.2 2.2 0 1 1 2.8 -1.5" fill="var(--violet)"/>`).join('');
+        b += `<g filter="url(#sgB)">${[[290, 60], [212, 96], [300, 34], [110, 46]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="6.5" ry="5" fill="var(--red)"/>`).join('')}</g>`;
         b += T(110, 24, '侵入黏膜、形成溃疡', 'fill="var(--ink)" font-weight="700"') + T(330, 24, '白细胞、红细胞渗出', 'fill="var(--ink)"');
       }
       return wrap(b, '肠黏膜示意');

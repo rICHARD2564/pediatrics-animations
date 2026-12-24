@@ -5,186 +5,169 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>先心病血流图解</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'9'%20fill%3D'%23ffc46b'%2F%3E%3Cpath%20d%3D'M12.5%209.5%2022.5%2016l-10%206.5z'%20fill%3D'%2310152c'%2F%3E%3C%2Fsvg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'3'%20fill%3D'%23deb876'%2F%3E%3Cpath%20d%3D'M16%2010c-2.4-1.6-5-2-8-2v14c3%200%205.6.4%208%202%202.4-1.6%205-2%208-2V8c-3%200-5.6.4-8%202zm0%200v14'%20fill%3D'none'%20stroke%3D'%2314171b'%20stroke-width%3D'1.8'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E">
 <style>
-/* 儿科学动画图解 · 样式。设计变量与内科、外科、神经、传染四科一致，主色为琥珀 → 粉 */
+/* 儿科学动画图解 · 样式。和内科、外科、神经、传染四科同一套图谱版式，主色为赭 */
 :root{
   color-scheme:light dark;
-  --brand:light-dark(#c9620c,#ffc46b);--brand2:light-dark(#dc3f74,#ff9bb0);--brand-ink:light-dark(#fff,#10152c);
-  --bg:light-dark(#eef1fb,#0a0f20);--panel:light-dark(#ffffff,#151c37);--panel2:light-dark(#f3f6ff,#1d2647);--line:light-dark(#dbe1f3,#2e3a66);
-  --ink:light-dark(#1a2142,#ecf0fc);--ink2:light-dark(#525d82,#a9b5d6);--ink3:light-dark(#66718f,#8f9cc4);
-  --glass:light-dark(rgba(255,255,255,.72),rgba(23,31,62,.62));--glass-line:light-dark(rgba(90,110,190,.17),rgba(150,168,255,.16));
-  --sh1:light-dark(rgba(40,55,130,.28),rgba(0,0,0,.75));--sh2:light-dark(rgba(30,40,90,.05),rgba(255,255,255,.04));
-  --stage-a:light-dark(#ffffff,#1b2549);--stage-b:light-dark(#f4f6ff,#111934);--stage-c:light-dark(#e9eefc,#0c1228);--dots:light-dark(rgba(70,90,170,.10),rgba(160,178,255,.085));
-  --halo:light-dark(rgba(255,255,255,.88),rgba(14,20,43,.86));
-  --violet:light-dark(#8440d0,#bd9bff);--ok:light-dark(#0d8558,#63e2a8);--warn:light-dark(#a35c00,#ffc873);--red:light-dark(#dc2f4b,#ff7083);
-  --muscle:light-dark(#efb0aa,#a4505f);--muscle-hi:light-dark(#fbdcd5,#d58089);--muscle-lo:light-dark(#dc908f,#64293f);--muscle-edge:light-dark(#b45c68,#f3a7b0);
-  --defect:light-dark(#b96300,#ffbf5e);
-  --blue:light-dark(#2b62dc,#74a5ff);
-  --cavity:light-dark(#fff4f2,#171533);--vessel-edge:light-dark(#a35f6d,#d9a0ad);
-  --tdk:light-dark(#f0d6db,#0a0f25);--tmd:light-dark(#fbeef0,#141c42);--tlt:light-dark(#ffffff,#27336b);--valve:light-dark(#8d3f4c,#ffe6da);
-  --sans:"Segoe UI","Noto Sans SC","MiSans","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei UI","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC",system-ui,sans-serif;
-  --serif:var(--sans);
+  --brand:light-dark(#9a5e17,#deb876);--brand2:light-dark(#9a5e17,#deb876);--brand-ink:light-dark(#fff,#14171b);
+  --bg:light-dark(#f5f2eb,#0e1013);--panel:light-dark(#fbf9f4,#15181d);--panel2:light-dark(#f1ede3,#1d2127);--line:light-dark(#d8d1c2,#333941);--rule:light-dark(#24272c,#c9c6be);
+  --ink:light-dark(#24272c,#ece9e1);--ink2:light-dark(#4d4f53,#c3c5c8);--ink3:light-dark(#686763,#a3a7ae);
+  --glass-line:light-dark(#d8d1c2,#333941);--stage-a:light-dark(#fbf9f4,#121519);--halo:light-dark(#fbf9f4,#121519);
+  --violet:light-dark(#775398,#b09ad4);--ok:light-dark(#2d7650,#7dc19b);--warn:light-dark(#8a5a0c,#dcb265);--red:light-dark(#bb3a34,#d9655c);--blue:light-dark(#44719f,#7da2d3);
+  --muscle:light-dark(#cf8b7c,#a45a4f);--muscle-hi:light-dark(#e9b7a8,#c27f70);--muscle-lo:light-dark(#aa6457,#6f352d);--muscle-edge:light-dark(#8a4a3e,#d9a090);--outline:light-dark(#7a4034,#2b1310);
+  --defect:light-dark(#a65c10,#e6b25e);--skin:light-dark(#f1d2bc,#c4937b);--skin-lo:light-dark(#d9a98c,#8a5f4d);--bone:light-dark(#efe4cd,#d8cbb0);--lung:light-dark(#e9b9ad,#9c625c);
+  --cavity:light-dark(#f4e6dd,#17191d);--valve:light-dark(#fffaf0,#f1e7d3);
+  --sans:"Noto Sans SC","Source Han Sans SC","PingFang SC","MiSans","HarmonyOS Sans SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink2) 45%,transparent) transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip;min-height:100vh}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
-  radial-gradient(52rem 26rem at 6% -10%,color-mix(in srgb,var(--brand) 22%,transparent),transparent 72%),
-  radial-gradient(46rem 24rem at 102% -4%,color-mix(in srgb,var(--brand2) 20%,transparent),transparent 72%),
-  radial-gradient(54rem 30rem at 60% 112%,color-mix(in srgb,#22b8e6 13%,transparent),transparent 70%),var(--bg)}
-.wrap{max-width:1360px;margin:0 auto;padding-block:16px 30px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+html{scroll-padding-top:24px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink3) 45%,transparent) transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip;min-height:100vh}
+.wrap{max-width:1320px;margin:0 auto;padding-block:18px 34px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
 h1,h2,h3{margin:0;text-wrap:balance}
-h2{font-size:22px;line-height:1.3;font-weight:800}
-h3{font-size:15.5px;line-height:1.4;font-weight:700}
+h2{font:700 23px/1.4 var(--serif);letter-spacing:.04em}
+h3{font:700 16.5px/1.5 var(--serif);letter-spacing:.03em}
 p{margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
 :is(button,a,input,select):focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 
-/* 页头 */
-.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 24px;align-items:end;padding:0 2px}
+/* 书眉 + 篇名 */
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 24px;align-items:end}
 .top>div:first-child{display:contents}
-.top>div:first-child::before{content:"儿科学 · 动画图解";display:block;font-size:12px;font-weight:700;letter-spacing:.09em;color:var(--brand);padding-left:15px;margin-bottom:1px;background:linear-gradient(135deg,var(--brand),var(--brand2)) 0 50%/7px 7px no-repeat}
-h1{font-size:27px;line-height:1.28;font-weight:800;letter-spacing:.01em;background:linear-gradient(92deg,var(--ink) 30%,color-mix(in srgb,var(--ink) 45%,var(--brand)) 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.lede{color:var(--ink2);font-size:13.5px;line-height:1.65;max-width:96ch;margin-top:4px;grid-column:1/-1;grid-row:3}
-.legend{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;line-height:1.6;color:var(--ink2);max-width:350px;grid-column:2;grid-row:1/3;justify-content:flex-end}
-.legend span{display:inline-flex;align-items:center;gap:7px;padding:2px 11px 2px 8px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-line)}
-.legend i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 9%,transparent)}
+.top>div:first-child::before{content:"儿科学";grid-column:1/-1;font:600 13px/1.6 var(--serif);letter-spacing:.22em;color:var(--brand);padding-bottom:7px;margin-bottom:13px;border-bottom:1px solid var(--line)}
+h1{font:700 28px/1.36 var(--serif);letter-spacing:.03em}
+.lede{color:var(--ink3);font-size:13.5px;line-height:1.75;max-width:88ch;margin-top:6px;grid-column:1/-1}
+.legend{grid-column:2;grid-row:2;display:flex;flex-wrap:wrap;gap:2px 16px;font-size:12.5px;line-height:1.7;color:var(--ink2);max-width:372px;justify-content:flex-end;padding-bottom:5px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 34%,transparent)}
 
-/* 病种标签 */
-.tabs{display:flex;flex-wrap:wrap;gap:9px 18px;margin-top:14px;overflow-x:auto;padding:12px 14px;border-radius:18px;background:var(--glass);border:1px solid var(--glass-line);box-shadow:0 1px 2px var(--sh2),0 14px 34px -20px var(--sh1);scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink2) 40%,transparent) transparent}
-.tgroup{display:flex;flex-direction:column;gap:5px;flex:none}
-.tgroup>span{font-size:11.5px;font-weight:500;letter-spacing:.04em;color:var(--ink3)}
-.tgroup>div{display:flex;gap:6px}
-.tab{border:1px solid transparent;background:color-mix(in srgb,var(--ink2) 13%,transparent);color:color-mix(in srgb,var(--ink) 88%,var(--ink2));font-weight:600;font-size:13.5px;line-height:1.3;padding:6px 12px;border-radius:12px;white-space:nowrap;text-align:left;transition:background .15s,box-shadow .2s}
-.tab small{display:block;font-size:11px;color:var(--ink3);font-weight:500;letter-spacing:.03em}
-.tab:hover{background:color-mix(in srgb,var(--brand) 20%,transparent)}
-.tab[aria-selected=true]{background:linear-gradient(120deg,var(--brand),var(--brand2));color:var(--brand-ink);font-weight:700;box-shadow:0 8px 20px -10px color-mix(in srgb,var(--brand) 95%,transparent)}
-.tab[aria-selected=true] small{color:color-mix(in srgb,var(--brand-ink) 74%,transparent)}
+/* 病种：文字页签 */
+.tabs{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:16px;padding:10px 0 11px;border-top:2px solid var(--rule);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tgroup{display:flex;flex-direction:column;gap:1px;flex:none}
+.tgroup>span{font:600 12px/1.6 var(--serif);letter-spacing:.08em;color:var(--ink3)}
+.tgroup>div{display:flex;gap:4px;margin-left:-8px}
+.tab{position:relative;border:0;background:none;color:color-mix(in srgb,var(--ink) 80%,var(--ink3));font-size:14px;line-height:1.45;padding:3px 8px 6px;white-space:nowrap;text-align:left;transition:color .15s}
+.tab small{display:block;font-size:11px;color:var(--ink3);letter-spacing:.04em}
+.tab::after{content:"";position:absolute;left:8px;right:8px;bottom:1px;height:2px;background:var(--brand);transform:scaleX(0);transform-origin:0 50%;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.tab:hover{color:var(--ink)}
+.tab:hover::after{transform:none;opacity:.35}
+.tab[aria-selected=true]{color:var(--ink);font-weight:700}
+.tab[aria-selected=true]::after{transform:none;opacity:1}
+.tab[aria-selected=true] small{font-weight:400}
 
 /* 主区 */
-.studio{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:16px;margin-top:14px;align-items:start}
-.stagecol{display:flex;flex-direction:column;gap:11px}
-.stage,.sound,.signbox,.calc,.info{background:var(--glass);border:1px solid var(--glass-line);border-radius:20px;box-shadow:0 1px 2px var(--sh2),0 18px 40px -24px var(--sh1)}
-.stage{position:relative;overflow:hidden;background:
-  radial-gradient(circle,var(--dots) 1px,transparent 1.3px) 0 0/22px 22px,
-  radial-gradient(64% 58% at 12% 0,color-mix(in srgb,var(--brand) 12%,transparent),transparent 75%),
-  radial-gradient(60% 60% at 100% 100%,color-mix(in srgb,var(--brand2) 12%,transparent),transparent 75%),
-  linear-gradient(180deg,var(--stage-a),var(--stage-b) 55%,var(--stage-c))}
+.studio{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:22px 34px;margin-top:20px;align-items:start}
+.stagecol{display:flex;flex-direction:column;gap:14px}
+.stage{position:relative;overflow:hidden;background:var(--stage-a);outline:1px solid var(--line);outline-offset:-1px}
 .stage svg{display:block;width:100%;height:auto;max-height:max(480px,min(100vh - 210px,860px));user-select:none;-webkit-user-select:none}
-.stage .hint{margin:0;padding:0 14px 8px;font-size:11.5px;line-height:1.5;color:var(--ink3);text-align:right}
-.vitals{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:7px;align-items:flex-start;pointer-events:none;max-width:44%}
-.vital{position:relative;background:color-mix(in srgb,var(--panel) 78%,transparent);border:1px solid var(--glass-line);border-radius:13px;padding:6px 14px 7px 17px;font-size:12px;line-height:1.35;color:var(--ink2);backdrop-filter:blur(8px)}
-.vital::before{content:"";position:absolute;left:7px;top:9px;bottom:9px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--brand),var(--brand2))}
-.vital b{display:block;font-size:18px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.stage .hint{margin:0;padding:0 14px 9px;font-size:11.5px;line-height:1.5;color:var(--ink3);text-align:right}
+.vitals{position:absolute;left:18px;top:14px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;pointer-events:none;max-width:44%}
+.vital{font-size:12px;line-height:1.45;color:var(--ink3);border-top:2px solid var(--brand);padding:4px 12px 0 0;text-shadow:0 0 4px var(--halo),0 0 4px var(--halo)}
+.vital b{display:block;font:600 21px/1.25 var(--serif);color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
 
 /* 按钮 */
 .controls,.scen{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
 .scen:empty{display:none}
-.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--glass-line);background:color-mix(in srgb,var(--ink2) 11%,transparent);color:var(--ink2);font-weight:600;font-size:13.5px;line-height:1.3;padding:5px 15px;border-radius:12px;min-height:38px;transition:background .15s,color .15s,border-color .15s}
-.chip:hover{background:color-mix(in srgb,var(--brand) 18%,transparent);color:var(--ink)}
-.chip[aria-pressed=true]{background:color-mix(in srgb,var(--brand) 20%,transparent);border-color:color-mix(in srgb,var(--brand) 55%,transparent);color:var(--ink)}
-#play,#listen{background:linear-gradient(120deg,var(--brand),var(--brand2));border-color:transparent;color:var(--brand-ink);font-weight:700;box-shadow:0 8px 20px -10px color-mix(in srgb,var(--brand) 95%,transparent)}
-#play:hover,#listen:hover{filter:brightness(1.06)}
-#play::before,#listen::before{content:"";width:13px;height:13px;background:currentColor;clip-path:polygon(12% 0,100% 50%,12% 100%)}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:none;color:var(--ink3);font-size:13.5px;line-height:1.3;padding:5px 14px;border-radius:2px;min-height:36px;transition:color .15s,border-color .15s}
+.chip:hover{color:var(--ink);border-color:var(--ink)}
+.chip[aria-pressed=true]{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 55%,transparent)}
+#play,#listen{background:var(--brand);border-color:var(--brand);color:var(--brand-ink);font-weight:700}
+#play::before,#listen::before{content:"";width:12px;height:12px;background:currentColor;clip-path:polygon(12% 0,100% 50%,12% 100%)}
 :is(#play,#listen)[aria-pressed=true]::before{clip-path:polygon(8% 0,38% 0,38% 100%,8% 100%,8% 0,62% 0,92% 0,92% 100%,62% 100%,62% 0)}
-.scen{padding:4px;border-radius:15px;background:color-mix(in srgb,var(--ink2) 11%,transparent);width:max-content;max-width:100%;gap:4px}
-.scen .chip{border:0;background:none;min-height:34px;border-radius:11px}
-.scen .chip:hover{color:var(--ink);background:color-mix(in srgb,var(--brand) 14%,transparent)}
-.scen .chip[aria-pressed=true]{background:var(--panel2);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.18),inset 0 0 0 1.5px color-mix(in srgb,var(--brand) 60%,transparent)}
-.statenote{position:relative;background:linear-gradient(120deg,color-mix(in srgb,var(--brand) 13%,transparent),color-mix(in srgb,var(--brand2) 5%,transparent));border:1px solid color-mix(in srgb,var(--brand) 24%,transparent);border-radius:14px;padding:11px 15px 11px 20px;font-size:14.5px;line-height:1.75}
-.statenote::before{content:"";position:absolute;left:8px;top:12px;bottom:12px;width:4px;border-radius:4px;background:linear-gradient(180deg,var(--brand),var(--brand2))}
-.statenote b{color:color-mix(in srgb,var(--brand) 70%,var(--ink))}
+.scen{gap:4px;border-bottom:1px solid var(--line)}
+.scen .chip{position:relative;border:0;padding:5px 12px 8px;min-height:34px}
+.scen .chip::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--brand);transform:scaleX(0);transform-origin:0 50%;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.scen .chip[aria-pressed=true]{font-weight:700}
+.scen .chip[aria-pressed=true]::after{transform:none}
+.statenote{border-left:3px solid var(--brand);background:color-mix(in srgb,var(--brand) 8%,transparent);padding:10px 16px;font-size:14.5px;line-height:1.8}
+.statenote b{color:color-mix(in srgb,var(--brand) 80%,var(--ink))}
 
 /* 要点栏 */
-.info{display:flex;flex-direction:column;gap:13px;padding:18px 18px 20px}
-.ihead{display:flex;flex-direction:column;gap:3px}
-.pill{display:inline-block;font-size:12px;font-weight:700;line-height:1.5;padding:2px 11px;border-radius:999px;width:max-content;background:color-mix(in srgb,currentColor 15%,transparent);margin-bottom:3px}
-.en{color:var(--ink3);font-size:12.5px;font-weight:400}
-.summary{font-size:14.5px}
-.info>p b,.fact dd b,.steps b{color:color-mix(in srgb,var(--brand) 52%,var(--ink));font-weight:700}
-.chain{display:flex;flex-wrap:wrap;gap:6px 5px;align-items:center;font-size:13px}
-.chain span{background:linear-gradient(140deg,color-mix(in srgb,var(--brand) 17%,transparent),color-mix(in srgb,var(--brand2) 8%,transparent));border:1px solid color-mix(in srgb,var(--brand) 26%,transparent);border-radius:10px;padding:3px 10px;line-height:1.5}
-.chain em{font-style:normal;color:var(--brand);font-weight:700}
-.facts{display:grid;margin:0;border:1px solid var(--glass-line);border-radius:14px;overflow:hidden}
-.fact{display:grid;grid-template-columns:5.4em minmax(0,1fr);font-size:14px;line-height:1.7}
-.fact+.fact{border-top:1px solid var(--glass-line)}
-.fact dt{color:var(--brand);font-weight:600;font-size:13px;line-height:1.85;padding:8px 6px 8px 13px;background:color-mix(in srgb,var(--brand) 8%,transparent)}
-.fact dd{margin:0;padding:8px 13px}
-.exam{position:relative;--k:var(--warn);background:linear-gradient(120deg,color-mix(in srgb,var(--k) 18%,transparent),color-mix(in srgb,var(--k) 6%,transparent));border:1px solid color-mix(in srgb,var(--k) 28%,transparent);border-radius:14px;padding:12px 15px 12px 44px;font-size:14px;line-height:1.7}
-.exam::before{content:"";position:absolute;left:14px;top:14px;width:19px;height:19px;background:var(--k);--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21.5h4M12 2.5a6.5 6.5 0 0 0-4 11.6c.8.7 1 1.4 1 2.4h6c0-1 .2-1.700 1-2.400a6.500 6.500 0 0 0-4-11.600z'/%3E%3C/svg%3E");-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
-.exam h3{font-size:14px;color:var(--k);margin-bottom:2px}
+.info{display:flex;flex-direction:column;gap:15px;border-top:2px solid var(--rule);padding-top:12px}
+.ihead{display:flex;flex-direction:column;gap:2px}
+.pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;line-height:1.6;width:max-content}
+.en{color:var(--ink3);font:italic 400 13.5px/1.6 Georgia,"Times New Roman",serif}
+.summary{font-size:14.5px;line-height:1.85}
+.info>p b,.fact dd b,.steps b{color:color-mix(in srgb,var(--brand) 78%,var(--ink));font-weight:700}
+.chain{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:13.5px}
+.chain span{border-bottom:1px solid var(--line);padding:0 1px;line-height:1.7}
+.chain em{font-style:normal;color:var(--brand)}
+.facts{display:grid;margin:0;border-top:1.5px solid var(--rule);border-bottom:1.5px solid var(--rule)}
+.fact{display:grid;grid-template-columns:5.2em minmax(0,1fr);font-size:14px;line-height:1.75}
+.fact+.fact{border-top:1px solid var(--line)}
+.fact dt{font:600 13.5px/1.85 var(--serif);letter-spacing:.04em;color:var(--brand);padding:8px 6px 8px 0}
+.fact dd{margin:0;padding:8px 0}
+.exam{--k:var(--warn);border-left:3px solid var(--k);background:color-mix(in srgb,var(--k) 9%,transparent);padding:10px 16px 12px;font-size:14px;line-height:1.75}
+.exam h3{font-size:14.5px;letter-spacing:.06em;color:var(--k);margin-bottom:2px}
 .exam ul{margin:0;padding-left:1.15em}
 .exam li{margin:3px 0}
 .exam li::marker{color:var(--k)}
 
 /* 下方通栏 */
-.band2{margin-top:34px}
-.band2>h2{display:flex;align-items:center;gap:10px}
-.band2>h2::before{content:"";width:5px;height:21px;border-radius:4px;background:linear-gradient(180deg,var(--brand),var(--brand2))}
-.band2>.lede{margin:4px 0 14px}
-.scroll{overflow-x:auto;border:1px solid var(--glass-line);border-radius:16px;background:var(--glass);scrollbar-width:thin}
-table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.6}
+.band2{margin-top:42px}
+.band2>h2{display:flex;align-items:center;gap:14px}
+.band2>h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.band2>.lede{margin:4px 0 16px}
+.scroll{overflow-x:auto;scrollbar-width:thin;border-top:1.5px solid var(--rule);border-bottom:1.5px solid var(--rule)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.65}
 #cmptable{min-width:860px}
-th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--glass-line)}
-thead th{background:color-mix(in srgb,var(--brand) 13%,var(--panel));color:color-mix(in srgb,var(--brand) 45%,var(--ink));font-weight:700;font-size:13.5px}
-tbody th{background:color-mix(in srgb,var(--brand) 5%,var(--panel));color:var(--ink2);font-weight:600;white-space:nowrap}
+th,td{text-align:left;vertical-align:top;padding:8px 11px;border-bottom:1px solid var(--line)}
+:is(th,td):first-child{padding-left:0}
+thead th{font:700 14px/1.6 var(--serif);letter-spacing:.03em;border-bottom-color:var(--rule);background:var(--bg)}
+tbody th{color:var(--ink3);font-weight:600;white-space:nowrap;background:var(--bg)}
 #cmptable tbody th,#cmptable thead th:first-child{position:sticky;left:0;z-index:1}
 tbody tr:last-child :is(td,th){border-bottom:0}
-tbody tr:hover td{background:color-mix(in srgb,var(--brand) 7%,transparent)}
-td.cur{background:color-mix(in srgb,var(--brand) 14%,transparent);box-shadow:inset 1px 0 0 color-mix(in srgb,var(--brand) 34%,transparent),inset -1px 0 0 color-mix(in srgb,var(--brand) 34%,transparent)}
-thead th.cur{background:linear-gradient(120deg,var(--brand),var(--brand2));color:var(--brand-ink)}
-thead th.cur .en{color:color-mix(in srgb,var(--brand-ink) 74%,transparent)}
-tbody th.cur{background:color-mix(in srgb,var(--brand) 24%,var(--panel));color:var(--ink)}
-.foot{margin-top:24px;font-size:12px;line-height:1.7;color:var(--ink3);max-width:92ch}
+td.cur{background:color-mix(in srgb,var(--brand) 11%,transparent)}
+thead th.cur{color:var(--brand);background:color-mix(in srgb,var(--brand) 11%,var(--bg));box-shadow:inset 0 2px 0 var(--brand)}
+tbody th.cur{color:var(--ink);background:color-mix(in srgb,var(--brand) 11%,var(--bg));box-shadow:-11px 0 0 color-mix(in srgb,var(--brand) 11%,var(--bg))}
+.foot{margin-top:32px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;line-height:1.75;color:var(--ink3);max-width:none}
 
 /* SVG 共用 */
+/* 会动的部分各自成层：粒子移动时不用重画带阴影的底图 */
+#heart,#gut,#g0,#g1,#g2,#g3,#wall,#chord,#valves,#rings{will-change:transform}
 .stage svg text{font-family:var(--sans)}
-.lbl{font-size:13.5px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--halo);stroke-width:4px;stroke-linejoin:round}
-.lbl2{font-size:12px;fill:var(--ink2);paint-order:stroke;stroke:var(--halo);stroke-width:3.6px;stroke-linejoin:round}
-.callout{font-size:13px;font-weight:700;fill:var(--defect);paint-order:stroke;stroke:var(--halo);stroke-width:4px;stroke-linejoin:round}
-.lead{stroke-opacity:.85}
+.lbl{font-size:13.5px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:color-mix(in srgb,var(--halo) 88%,transparent);stroke-width:3.4px;stroke-linejoin:round}
+.lbl2{font-size:12px;fill:color-mix(in srgb,var(--ink) 80%,var(--ink3));paint-order:stroke;stroke:color-mix(in srgb,var(--halo) 80%,transparent);stroke-width:3px;stroke-linejoin:round}
+.callout{font-size:13px;font-weight:700;fill:var(--defect);paint-order:stroke;stroke:color-mix(in srgb,var(--halo) 88%,transparent);stroke-width:3.4px;stroke-linejoin:round}
+.stage svg .lead{stroke:var(--ink);stroke-width:.9;stroke-dasharray:none;stroke-opacity:.75}
 .pulse{animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{stroke-opacity:.25}}
 .hide-labels :is(.lbl,.lbl2,.satg,.callout,.lead){display:none}
-#heart{-webkit-mask:linear-gradient(90deg,transparent,#000 3.5%,#000 96.5%,transparent);mask:linear-gradient(90deg,transparent,#000 3.5%,#000 96.5%,transparent)}   /* 画布比图宽时，血管断口淡出 */
-.sat{font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+.fx-lo{flood-color:light-dark(#7a3626,#160705);flood-opacity:.6}.fx-sk{flood-color:light-dark(#a8643f,#2a120b);flood-opacity:.42}.fx-hi{flood-color:light-dark(#fffdf8,#ffe9d8);flood-opacity:.42}.fx-hi2{flood-color:light-dark(#fffdf8,#ffe9d8);flood-opacity:.13}
+.sat{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
 .hide-sat .satg{display:none}
-.bp{stroke:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.55));stroke-width:.9}
-.stage #valves{stroke:var(--valve)}
-.sound{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px;padding:15px 16px}
-.sound h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.sound h3 span{font-size:12.5px;font-weight:400;color:var(--ink3)}
-.phono{position:relative;height:122px;margin-top:9px;border-radius:13px;background:light-dark(#f2f5ff,#0b1026);border:1px solid var(--glass-line);overflow:hidden}
+.vitals{flex-direction:row;gap:20px}
+.bp{stroke:light-dark(rgba(255,255,255,.95),rgba(255,248,238,.85));stroke-width:1}
+#valves path{filter:drop-shadow(0 0 .7px #2b1310) drop-shadow(0 .6px .5px #2b1310)}
+.sound{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:20px;border-top:1px solid var(--line);padding-top:14px}
+.sound h3{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sound h3 span{font:400 12.5px/1.5 var(--sans);letter-spacing:0;color:var(--ink3)}
+.phono{position:relative;height:122px;margin-top:8px;background:var(--stage-a);outline:1px solid var(--line);outline-offset:-1px;overflow:hidden}
 .phono canvas{position:absolute;inset:0;width:100%;height:100%}
-.soundrow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:11px;font-size:13.5px;color:var(--ink2)}
+.soundrow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:12px;font-size:13.5px;color:var(--ink2)}
 .soundrow span{flex:1 1 12em}
-.chest{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12.5px;line-height:1.5;color:var(--ink2);text-align:center}
+.chest{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;line-height:1.55;color:var(--ink2);text-align:center}
 .chest svg{width:150px;height:auto}
 @media (max-width:980px){.studio{grid-template-columns:minmax(0,1fr)}.stage svg{max-height:max(470px,calc(100vh - 300px))}}
 @media (max-width:760px){/*760*/
-  h1{font-size:24px}
-  .legend{gap:5px;font-size:12px}
-  .legend span{padding:1px 9px 1px 7px;gap:6px}
-  .wrap{padding-left:10px;padding-right:10px;padding-top:11px}
-  .tabs{padding:9px 10px;gap:8px 10px;margin-top:10px}
-  .tgroup>div{gap:5px}
-  .tab{font-size:12.2px;padding:5px 9px}
+  .wrap{padding-left:16px;padding-right:16px;padding-top:12px}
+  .tabs{gap:6px 18px;margin-top:12px;padding:8px 0 9px}
+  .tab{font-size:13px}
   .tab small{font-size:10.5px}
-  .tgroup>span{font-size:11px}
-  .studio{margin-top:10px}
+  .studio{margin-top:14px}
 }
 @media (max-width:640px){
-  .legend{grid-column:1/-1;grid-row:4;max-width:none;justify-content:flex-start;margin-top:7px}
-  .wrap{padding-left:10px;padding-right:10px;padding-block:10px 22px}
-  h1{font-size:22px}
-  .tabs{padding:10px}
-  .vital{padding:4px 10px 5px 15px;font-size:11px}
-  .vital b{font-size:15px}
+  .legend{grid-column:1/-1;grid-row:auto;max-width:none;justify-content:flex-start;margin-top:8px;gap:0 14px;padding-bottom:0}
+  h1{font-size:23px}
+  .stage{display:flex;flex-direction:column}
+  .vitals{order:-1;position:static;max-width:none;flex-flow:row wrap;gap:8px 24px;padding:12px 14px 10px}
+  .vital b{font-size:17px}
   .fact{grid-template-columns:minmax(0,1fr)}
-  .fact dt{padding:6px 13px 4px}
+  .fact dt{padding:8px 0 0}
+  .fact dd{padding:0 0 9px}
   .sound{grid-template-columns:minmax(0,1fr)}
   .chest{flex-direction:row;justify-content:flex-start;text-align:left}
   .chest svg{width:110px}
@@ -212,7 +195,7 @@ tbody th.cur{background:color-mix(in srgb,var(--brand) 24%,var(--panel));color:v
   <main class="studio">
     <section class="stagecol" aria-label="心脏血流动画">
       <div class="stage" id="stage">
-        <svg id="heart" viewBox="0 0 600 620" role="img" aria-label="心脏额面示意图，显示四个心腔、大血管和血流方向"></svg>
+        <svg id="heart" viewBox="0 0 600 640" role="img" aria-label="心脏额面示意图，显示四个心腔、大血管和血流方向"></svg>
         <div class="vitals" id="vitals"></div>
         <p class="hint">示意图，非真实比例；心率已放慢便于观察</p>
       </div>
@@ -251,6 +234,51 @@ tbody th.cur{background:color-mix(in srgb,var(--brand) 24%,var(--panel));color:v
 
   <p class="foot">教学示意：血氧、分流比（Qp:Qs）为典型示例值，个体差异很大；合成听诊音只模拟杂音的时相、形态和大致音色，并非真实录音，建议戴耳机收听。内容依据《儿科学》（人民卫生出版社）先天性心脏病章节整理，临床决策请以教材和指南为准。</p>
 </div>
+<script>
+'use strict';
+/* 图谱画笔：shade 给形状加内侧暗部和受光边（inv 为凹面）；tube / taper 把一条线画成圆柱体；gut 画剖开的肠管。
+   每段管子自带小范围模糊，不拖慢动画 */
+const Px = (() => {
+  let uid = 0;
+  const DK = '#1a0a07', LT = 'light-dark(#fffaf2,#ffeedd)', f = v => v.toFixed(1);
+  const mix = (a, p, b) => `color-mix(in srgb, ${a} ${p}%, ${b})`;
+  const box = (d, w) => {
+    const n = d.match(/-?\d+(?:\.\d+)?/g).map(Number), x = n.filter((v, i) => i % 2 === 0), y = n.filter((v, i) => i % 2), p = w / 2 + 6;
+    return `x="${f(Math.min(...x) - p)}" y="${f(Math.min(...y) - p)}" width="${f(Math.max(...x) - Math.min(...x) + 2 * p)}" height="${f(Math.max(...y) - Math.min(...y) + 2 * p)}"`;
+  };
+  const line = (d, w, c, o = '') => `<path d="${d}" fill="none" stroke-width="${f(w)}" style="stroke:${c}" ${o}/>`;
+  const shade = (id, r, bx, inv, lo = 'fx-lo') => {
+    const g = inv ? -1 : 1;
+    return `<filter id="${id}" filterUnits="userSpaceOnUse" ${bx || 'x="-60" y="-60" width="720" height="820"'} color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="${f(r * .6)}" result="b"/><feOffset in="b" dx="${f(-r * .42 * g)}" dy="${f(-r * .5 * g)}" result="o"/><feComponentTransfer in="o" result="e"><feFuncA type="linear" slope="-1.7" intercept="1.55"/></feComponentTransfer><feFlood class="${lo}" result="c"/><feComposite in="c" in2="e" operator="in" result="d"/><feComposite in="d" in2="SourceAlpha" operator="in" result="lo"/><feOffset in="SourceAlpha" dx="${f(r * .24 * g)}" dy="${f(r * .32 * g)}" result="s"/><feComposite in="SourceAlpha" in2="s" operator="out" result="m"/><feGaussianBlur in="m" stdDeviation="${Math.max(.35, r * .15).toFixed(2)}" result="m2"/><feFlood class="${inv ? 'fx-hi2' : 'fx-hi'}" result="h"/><feComposite in="h" in2="m2" operator="in" result="h1"/><feComposite in="h1" in2="SourceAlpha" operator="in" result="hi"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="lo"/><feMergeNode in="hi"/></feMerge></filter>`;
+  };
+  function tube(d, w, c, cap = 'butt', o = {}) {
+    const id = 'tb' + (++uid), t = k => `transform="translate(${f(-k * w)} ${f(-k * w)})"`;
+    return `<g stroke-linecap="${cap}" stroke-linejoin="round"><filter id="${id}" filterUnits="userSpaceOnUse" ${box(d, w)}><feGaussianBlur stdDeviation="${Math.max(.5, w * .07).toFixed(2)}"/></filter>` +
+      line(d, w + (o.edge ?? 2), mix(c, 42, DK)) + line(d, w, mix(c, 78, DK)) +
+      `<g filter="url(#${id})">` + line(d, w * .7, c, t(.07)) + line(d, w * .3, mix(c, 66, LT), t(.13)) + '</g>' +
+      (w > 9 ? line(d, w * .07, mix(c, 40, LT), t(.2) + ' stroke-opacity=".5"') : '') + '</g>';
+  }
+  /* 渐细的管：pts 是中心线采样点，wf(路程) 给出该处管径 */
+  function taper(pts, wf, c) {
+    const id = 'tb' + (++uid), n = pts.length, len = [0];
+    for (let i = 1; i < n; i++) len[i] = len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    const N = pts.map((_, i) => { const a = pts[Math.max(0, i - 4)], b = pts[Math.min(n - 1, i + 4)], m = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / m, (b[0] - a[0]) / m]; });
+    const W = len.map(wf), q = Math.max(...W);
+    const poly = (k, add, off, col) => {
+      const A = [], B = [];
+      pts.forEach(([x, y], i) => { const h = W[i] / 2 * k + add, o = -off * W[i]; A.push(f(x + o + N[i][0] * h) + ',' + f(y + o + N[i][1] * h)); B.unshift(f(x + o - N[i][0] * h) + ',' + f(y + o - N[i][1] * h)); });
+      return `<polygon points="${A.concat(B).join(' ')}" style="fill:${col}"/>`;
+    };
+    const X = pts.map(p => p[0]), Y = pts.map(p => p[1]), x0 = Math.min(...X) - q, y0 = Math.min(...Y) - q;
+    return `<filter id="${id}" filterUnits="userSpaceOnUse" x="${f(x0)}" y="${f(y0)}" width="${f(Math.max(...X) + q - x0)}" height="${f(Math.max(...Y) + q - y0)}"><feGaussianBlur stdDeviation="${(q * .07).toFixed(2)}"/></filter>` +
+      poly(1, 1, 0, mix(c, 42, DK)) + poly(1, 0, 0, mix(c, 78, DK)) + `<g filter="url(#${id})">` + poly(.7, 0, .07, c) + poly(.3, 0, .13, mix(c, 66, LT)) + '</g>';
+  }
+  /* 渐隐遮罩：从 (x1,y1) 完全不透明到 (x2,y2) 完全透明 */
+  const fade = (id, x1, y1, x2, y2) => `<linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="${id}" maskUnits="userSpaceOnUse" x="-60" y="-60" width="720" height="840"><rect x="-60" y="-60" width="720" height="840" fill="url(#${id}g)"/></mask>`;
+  const sm = t => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+  return { shade, tube, taper, fade, line, mix, box, sm, DK, LT };
+})();
+</script>
 <script>
 'use strict';
 /* Content: conditions, their pathological states (anatomy, SpO2, flow routes, heart sounds) and study notes.
@@ -568,27 +596,27 @@ const Heart = (() => {
 
   /* static anatomy paths */
   const P = {
-    out: 'M150 240C220 226 330 230 376 246C430 234 498 238 510 262C528 320 522 400 498 432C512 500 482 566 410 612C396 620 382 616 372 606C300 612 214 596 176 566C138 536 128 486 136 446C112 410 108 340 116 300C120 268 132 246 150 240Z',
+    out: 'M152 237C220 222 330 226 376 243C430 230 500 234 516 262C532 304 532 388 508 430C534 478 520 550 462 596C436 618 408 628 388 621C378 617 372 612 366 610C298 617 206 602 164 568C126 538 116 486 132 446C106 410 100 340 109 300C115 264 130 243 152 237Z',
     ra: 'M168 252C230 244 300 248 370 262L347 424L330 438L158 440C136 420 124 380 126 330C128 290 140 262 168 252Z',
     la: 'M370 262C420 250 470 252 490 268C504 300 504 380 478 418L352 428L347 424Z',
     rv: 'M150 450L316 440C330 500 350 560 372 590C330 602 250 592 196 558C160 532 146 492 150 450Z',
     lv: 'M330 438L352 430L470 422C492 470 482 545 432 592C418 603 404 607 394 601C376 581 352 520 330 438Z',
     rvWall: 'M316 440C330 500 350 560 372 590C330 602 250 592 196 558C160 532 146 492 150 450',
-    lungL: 'M-30 96C34 86 84 140 94 220C102 300 72 362 18 372C-8 374 -30 362 -30 340Z',
-    lungR: 'M630 108C568 98 522 150 514 222C508 300 540 362 592 374C612 376 630 364 630 342Z',
+    lungL: 'M14 72C52 78 84 140 94 220C102 300 78 352 40 374C4 392 -52 402 -94 408C-108 330 -100 214 -70 144C-46 92 -14 66 14 72Z',
+    lungR: 'M586 84C548 90 522 150 514 222C508 300 530 356 566 378C602 396 652 404 694 410C708 332 700 216 670 148C646 98 614 78 586 84Z',
     svc: 'M196 0L196 258', ivc: 'M111 620L111 500C112 466 128 446 158 428',
     pv1: 'M600 282C560 284 530 290 496 298', pv2: 'M600 352C560 352 530 350 496 348',
     rpa: 'M352 214C300 206 200 200 0 206', lpa: 'M352 214C400 200 470 200 600 212',
     pa: 'M271 356C271 300 296 256 352 214',
     ao: 'M322 446C320 360 300 300 294 240C290 190 296 130 330 106C368 80 432 88 460 116C478 134 484 160 484 200L484 240',
     aoT: 'M312 446C312 360 298 300 294 240C290 190 296 130 330 106C368 80 432 88 460 116C478 134 484 160 484 200L484 240',
-    aoG: 'M271 356C271 290 276 200 290 150C300 118 316 106 330 106C368 80 432 88 460 116C478 134 484 160 484 200L484 240',
+    aoG: 'M271 356C271 290 274 210 288 158C296 130 312 118 330 106C368 80 432 88 460 116C478 134 484 160 484 200L484 240',
     paG: 'M322 446C324 340 334 270 352 214',
     br: ['M336 101C334 70 332 40 330 0', 'M378 86L380 0', 'M416 90C420 60 426 30 432 0'],
     duct: 'M418 204C418 170 424 140 424 104'
   };
 
-  let wall = null, svg, pal, st, cid = '', segW = {}, parts = [], accs = [], routes = [], layers = [], vEls = [], VAL = {}, lmap = {};
+  let TRAB = [], CL = {}, wall = null, chord = null, svg, pal, st, cid = '', segW = {}, parts = [], accs = [], routes = [], layers = [], vEls = [], VAL = {}, lmap = {};
   const cache = new Map();
 
   const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
@@ -625,6 +653,30 @@ const Heart = (() => {
       }
       Object.assign(g, { len: L, n, x, y, nx, ny, st: L / (n - 1) });
     }
+    /* 肉柱：沿两个心室的游离壁和心尖采样，圆钝的小隆起加几条架在壁上的肌束；长短、弯向随机但固定 */
+    const rd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(11), f = v => v.toFixed(1);
+    TRAB = [['rv', 240, 520, 470], ['lv', 420, 510, 462]].map(([k, cx, cy, y0]) => {
+      p.setAttribute('d', P[k]);
+      const L = p.getTotalLength(); let lump = '', band = '';
+      for (let s = 0; s < L; s += 14 + rd() * 6) {
+        const a = p.getPointAtLength(s), b = p.getPointAtLength((s + 3) % L), r1 = rd(), r2 = rd();
+        if (a.y < y0) continue;
+        const m = Math.hypot(b.x - a.x, b.y - a.y) || 1, tx = (b.x - a.x) / m, ty = (b.y - a.y) / m, sg = (-ty * (cx - a.x) + tx * (cy - a.y)) > 0 ? 1 : -1, nx = -ty * sg, ny = tx * sg;
+        const h = 4 + r1 * 6, w = 7 + r2 * 3.5, q = (r2 - .5) * 5, X = (u, v) => f(a.x + tx * u + nx * v) + ' ' + f(a.y + ty * u + ny * v);
+        lump += `M${X(-w, -5)}C${X(-w * .9, h * .5)} ${X(q - w * .8, h)} ${X(q, h)}C${X(q + w * .8, h)} ${X(w * .9, h * .5)} ${X(w, -5)}Z`;
+        const c = p.getPointAtLength((s + 20 + r2 * 26) % L);   // 贴着内壁走行的肌束
+        if (r1 > .3 && c.y > y0) { const d1 = 3 + r2 * 8, d2 = 1 + r1 * 5; band += `M${f(a.x + nx * d1)} ${f(a.y + ny * d1)}Q${f((a.x + c.x) / 2 + nx * (d1 + 3))} ${f((a.y + c.y) / 2 + ny * (d1 + 3))} ${f(c.x + nx * d2)} ${f(c.y + ny * d2)}`; }
+      }
+      return [lump, band];
+    });
+    /* 肺动静脉的中心线，画成由粗到细的管 */
+    const cl = ds => {
+      const A = [];
+      for (const d of ds) { p.setAttribute('d', d); const L = p.getTotalLength(), n = Math.ceil(L / 7); for (let i = A.length ? 1 : 0; i <= n; i++) { const q = p.getPointAtLength(L * i / n); A.push([q.x, q.y]); } }
+      return A;
+    };
+    const far = P.lpa + 'C640 216 668 236 686 270';
+    CL = { pa: cl([P.pa, far]), paG: cl([P.paG, far]), rpa: cl(['M352 214C300 206 200 200 60 203C12 205 -36 226 -72 262']), pv1: cl(['M668 262C644 276 622 281 600 282C560 284 530 290 496 298']), pv2: cl(['M668 346C644 352 622 352 600 352C560 352 530 350 496 348']) };
     tmp.remove();
   }
 
@@ -718,14 +770,21 @@ const Heart = (() => {
     }
     return p < 0.44 ? 0 : Math.min(1, (p - 0.44) / 0.05);
   }
-  /* 心肌收缩曲线：phase 是一个心动周期里的时刻（0～1，S1 在 0，S2 在 SYS = 0.38），返回收缩程度（0 完全舒张，1 收到最紧） */
+  /* 心室收缩程度：phase 是一个心动周期里的时刻（0～1，S1 在 0，S2 在 SYS = 0.38），0 为舒张末，1 为收缩末。
+     按心室容积曲线走：等容收缩 → 快速射血 → 减慢射血 → 等容舒张 → 快速充盈 → 缓慢充盈 → 心房收缩 */
+  const VOL = [[0, 0], [0.05, 0.06], [0.2, 0.8], [0.38, 1], [0.45, 0.95], [0.62, 0.24], [0.85, 0.15], [1, 0]];
   function squeeze(phase) {
-    // TODO(human)：现在是左右对称的半个正弦波，可以换成更像真实心室容积变化的曲线
-    return phase < SYS ? Math.sin(Math.PI * phase / SYS) : 0;
+    for (let i = 1; i < VOL.length; i++) if (phase <= VOL[i][0]) {
+      const a = VOL[i - 1], b = VOL[i], t = (phase - a[0]) / (b[0] - a[0]);
+      return a[1] + (b[1] - a[1]) * t * t * (3 - 2 * t);
+    }
+    return 0;
   }
+  const PAP = { tv: [[207, 518], [272, 546]], mv: [[399, 540], [434, 520]] };   // 腱索连到的乳头肌顶端
   function drawValves(phase) {
-    if (wall) { const z = 1 - 0.018 * squeeze(phase); wall.setAttribute('transform', `translate(${(310 * (1 - z)).toFixed(2)} ${(430 * (1 - z)).toFixed(2)}) scale(${z.toFixed(4)})`); }
-    let k = 0;
+    if (wall) { const z = 1 - 0.016 * squeeze(phase); wall.setAttribute('transform', `translate(${(310 * (1 - z)).toFixed(2)} ${(430 * (1 - z)).toFixed(2)}) scale(${z.toFixed(4)})`); }
+    let k = 0, cd = '';
+    const f = v => v.toFixed(1);
     for (const id in VAL) {
       const v = VAL[id], el = vEls[k++];
       if (!el) continue;
@@ -735,8 +794,15 @@ const Heart = (() => {
       const c = Math.cos(th), s = Math.sin(th);
       const ta = [v.a[0] + l * (c * u[0] + s * v.n[0]), v.a[1] + l * (c * u[1] + s * v.n[1])];
       const tb = [v.b[0] + l * (-c * u[0] + s * v.n[0]), v.b[1] + l * (-c * u[1] + s * v.n[1])];
-      el.setAttribute('d', `M${v.a[0]} ${v.a[1]}L${ta[0].toFixed(1)} ${ta[1].toFixed(1)}M${v.b[0]} ${v.b[1]}L${tb[0].toFixed(1)} ${tb[1].toFixed(1)}`);
+      const bow = v.sl ? -4.5 * (1 - o) : 3.5;   // 半月瓣关闭时瓣窦下垂，房室瓣略鼓向心室
+      const leaf = (q, t) => `M${q[0]} ${q[1]}Q${f((q[0] + t[0]) / 2 + v.n[0] * bow)} ${f((q[1] + t[1]) / 2 + v.n[1] * bow)} ${f(t[0])} ${f(t[1])}`;
+      el.setAttribute('d', leaf(v.a, ta) + leaf(v.b, tb));
+      if (PAP[id]) [[v.a, ta, PAP[id][0]], [v.b, tb, PAP[id][1]]].forEach(([q, tip, m]) => [0, 0.35, 0.7].forEach(w => {
+        const x = tip[0] + (q[0] - tip[0]) * w, y = tip[1] + (q[1] - tip[1]) * w;
+        cd += `M${f(x)} ${f(y)}Q${f((x + m[0]) / 2 + (q[0] - m[0]) * 0.06)} ${f((y + m[1]) / 2)} ${m[0]} ${m[1]}`;
+      }));
     }
+    if (chord) chord.setAttribute('d', cd);
   }
 
   /* label positions and defect callouts */
@@ -756,85 +822,110 @@ const Heart = (() => {
   };
 
   function build() {
-    const a = st.anat || {}, sat = st.sat, tga = !!a.tga, tof = !!a.tof;
+    const a = st.anat || {}, sat = st.sat, tga = !!a.tga, tof = !!a.tof, { mix, sm, fade, shade } = Px;
     const dil = new Set(st.dil || []), hyp = new Set(st.hyp || []);
-    const cav = k => `url(#cv-${k})`;
-    const tone = (k, p, v) => `color-mix(in srgb, ${col(sat[k] ?? 70)} ${p}%, var(--${v}))`;
-    const tube = (d, w, k) => [[w + 7, "rgba(6,9,26,.16)"], [w + 2.6, tone(k, 34, "vessel-edge")], [w, tone(k, 30, "tdk")], [w * 0.74, tone(k, 30, "tmd")], [w * 0.42, tone(k, 28, "tlt")]]
-      .map(([sw, c]) => `<path d="${d}" fill="none" style="stroke:${c}" stroke-width="${sw.toFixed(1)}"/>`).join("");
+    const sc = k => col(sat[k] ?? 70), cav = k => `url(#cv-${k})`, vc = k => mix(sc(k), 84, 'light-dark(#e6cfc4,#4a3a38)');
+    const tube = (d, w, k, cap) => Px.tube(d, w, vc(k), cap);
     const up = id => (dil.has(id) ? '<tspan fill="var(--defect)"> ↑</tspan>' : '');
     const T = (x, y, t, cls = 'lbl', an = 'middle') => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${an}">${t}</text>`;
     const pill = (x, y, k) => {
       const v = sat[k];
       if (v == null) return '';
-      return `<g class="satg"><rect x="${x - 20}" y="${y - 11}" width="40" height="19" rx="9.5" style="fill:${col(v)}" stroke="rgba(255,255,255,.35)" stroke-width=".8"/><text x="${x}" y="${y + 3}" class="sat" text-anchor="middle" fill="light-dark(#fff,#0b1026)">${Math.round(v)}%</text></g>`;
+      return `<g class="satg"><rect x="${x - 19}" y="${y - 10}" width="38" height="18" rx="2.5" style="fill:${mix(col(v), 86, '#1a0a07')}"/><text x="${x}" y="${y + 3.5}" class="sat" text-anchor="middle" fill="#fffaf2">${Math.round(v)}%</text></g>`;
     };
+    const ring = (x, y, rx, ry = rx) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="var(--defect)" stroke-width="1.7" stroke-dasharray="3.5 3.5" class="pulse"/>`;
     const paW = tof ? 26 : (dil.has('PA') ? 46 : 38), brW = tof ? 16 : (a.eis ? 17 : 24);
     const aoW = tof ? 48 : (dil.has('AO') ? 44 : 40);
-    const stop = (o, c, a) => `<stop offset="${o}" style="stop-color:${c}"${a == null ? "" : ` stop-opacity="${a}"`}/>`;
-    let h = `<defs><clipPath id="cpRV"><path d="${P.rv}"/></clipPath>` +
-      ["ra", "rv", "la", "lv"].map(k => { const c = col(sat[k] ?? 70); return `<radialGradient id="cv-${k}" gradientUnits="userSpaceOnUse" cx="300" cy="405" r="235">${stop(0, `color-mix(in srgb, ${c} 34%, var(--cavity))`)}${stop(0.55, `color-mix(in srgb, ${c} 22%, var(--cavity))`)}${stop(1, `color-mix(in srgb, ${c} 9%, var(--cavity))`)}</radialGradient>`; }).join("") +
-      `<radialGradient id="gMus" gradientUnits="userSpaceOnUse" cx="240" cy="330" r="330">${stop(0, "var(--muscle-hi)")}${stop(0.5, "var(--muscle)")}${stop(1, "var(--muscle-lo)")}</radialGradient>` +
-      `<radialGradient id="gLung" cx=".5" cy=".45" r=".62">${stop(0, "var(--red)", 0.17)}${stop(1, "var(--red)", 0.05)}</radialGradient></defs>`;
-    h += `<g fill="url(#gLung)" stroke="var(--red)" stroke-opacity=".2" stroke-width="1.2"><path d="${P.lungL}"/><path d="${P.lungR}"/></g>`;
-    h += tube(P.rpa, brW, 'pa') + '<g id="g0"></g>';
-    h += tube(P.svc, 38, 'svc') + tube(P.ivc, 36, 'ivc') + tube(P.pv1, 18, 'pv') + tube(P.pv2, 18, 'pv');
-    h += `<g id="wall"><path d="${P.out}" fill="none" stroke="rgba(6,9,26,.14)" stroke-width="15"/><path d="${P.out}" fill="none" stroke="rgba(6,9,26,.16)" stroke-width="8"/><path d="${P.out}" fill="url(#gMus)" stroke="var(--muscle-edge)" stroke-width="1.6"/></g>`;
-    h += `<g stroke="color-mix(in srgb, var(--muscle-lo) 55%, #1a0716)" stroke-opacity=".55" stroke-width="3.2" stroke-linejoin="round">` + ["ra", "la", "rv", "lv"].map(k => `<path d="${P[k]}" style="fill:${cav(k)}"/>`).join("") + "</g>";
-    h += `<rect x="156" y="436" width="92" height="18" style="fill:${cav('ra')}"/>`;
-    h += `<polygon points="352,425 478,415 472,429 352,435" style="fill:${cav('la')}"/>`;
-    if (hyp.has('RV')) h += `<path d="${P.rvWall}" fill="none" stroke="url(#gMus)" stroke-width="${tof ? 30 : 24}" clip-path="url(#cpRV)"/>`;
-    // interatrial septum, gap for ASD / foramen ovale
+    const stop = (o, c) => `<stop offset="${o}" style="stop-color:${c}"/>`, HB = 'x="80" y="190" width="470" height="450"';
+    let vsdRim = '', h = `<defs>${shade('fxM', 13, HB)}${shade('fxC', 15, HB, 1)}${shade('fxV', 7, 'x="200" y="330" width="200" height="150"', 1)}${shade('fxS', 4.5, HB)}${shade('fxL', 13, 'x="-60" y="60" width="720" height="340"')}` +
+      `<clipPath id="cpAo"><path d="M-60 -60H660V234H436V700H-60Z"/></clipPath><clipPath id="cpRV"><path d="${P.rv}"/></clipPath><clipPath id="cpLV"><path d="${P.lv}"/></clipPath>` +
+      ['ra', 'rv', 'la', 'lv'].map(k => `<radialGradient id="cv-${k}" gradientUnits="userSpaceOnUse" cx="296" cy="400" r="240">${stop(0, mix(sc(k), 56, 'var(--cavity)'))}${stop(.6, mix(sc(k), 47, 'var(--cavity)'))}${stop(1, mix(sc(k), 36, 'var(--cavity)'))}</radialGradient>`).join('') +
+      `<linearGradient id="gMus" gradientUnits="userSpaceOnUse" x1="150" y1="240" x2="470" y2="620">${stop(0, 'var(--muscle-hi)')}${stop(.45, 'var(--muscle)')}${stop(1, 'color-mix(in srgb, var(--muscle) 60%, var(--muscle-lo))')}</linearGradient>` +
+      `<linearGradient id="gVsd" x1="0" x2="1">${stop(.2, mix(sc('rv'), 52, 'var(--cavity)'))}${stop(.85, mix(sc('lv'), 52, 'var(--cavity)'))}</linearGradient>` +
+      fade('mOut', 0, 432, 0, 458) + fade('mAo', 0, 402, 0, 442) + fade('mSv', 0, 243, 0, 286) + fade('mIv', 132, 450, 172, 424) + fade('mPv', 522, 0, 490, 0) + '</defs>';
+    // 肺：叶间裂、逐级分支的肺动静脉。画框宽时能看到整个肺，窄时只露出肺门一侧
+    const paL = Px.taper(CL.rpa, s => brW * (1 - .72 * sm((s - 300) / 130)), vc('pa')), twig = (c, L) => `<g fill="none" stroke-linecap="round" style="stroke:${mix(c, 70, 'var(--lung)')}">${L.map(([w, d]) => `<path d="${d}" stroke-width="${(w * brW / 24).toFixed(1)}"/>`).join('')}</g>`;
+    h += `<g fill="var(--lung)" filter="url(#fxL)"><path d="${P.lungL}"/><path d="${P.lungR}"/></g><path d="M91 262C56 256 6 262 -36 278C-62 288 -84 296 -99 300M93 214C60 214 30 216 4 226C-10 232 -22 244 -30 274M515 214C552 214 604 240 640 282C660 306 682 334 699 344" fill="none" stroke="var(--outline)" stroke-opacity=".3" stroke-width="1.3"/>` +
+      twig(sc('pa'), [[8, 'M52 203C32 184 16 158 10 126'], [5, 'M20 166C8 158 -10 152 -24 152'], [5, 'M34 184C40 164 40 142 34 124'], [8, 'M30 205C22 236 28 280 44 320'], [5, 'M27 262C14 280 6 304 4 330'], [7, 'M-6 210C-30 226 -44 262 -50 304'], [4.5, 'M-38 240C-56 246 -70 262 -78 282'], [5, 'M-24 219C-44 206 -60 186 -66 162'],
+        [8, 'M548 207C568 186 584 160 590 128'], [5, 'M580 166C592 158 610 152 624 152'], [5, 'M566 186C560 166 560 144 566 126'], [8, 'M566 209C576 240 572 282 558 322'], [5, 'M573 262C586 280 594 304 596 330'], [7, 'M606 214C630 230 644 264 650 306'], [4.5, 'M638 244C656 250 670 266 678 286'], [5, 'M624 222C644 208 660 188 666 164']]) +
+      twig(col(sat.pv ?? 98), [[6, 'M612 281C628 270 640 254 646 234'], [6, 'M612 352C632 362 652 366 672 364'], [5, 'M622 356C632 372 640 382 650 388']]);
+    h += paL + '<g id="g0"></g>';
+    const aorta = (tga ? P.aoG : (tof ? P.aoT : P.ao)).replace('L484 240', 'L484 300');
+    h += tube(aorta, aoW, 'ao');   // 降主动脉在心脏后面往下走；前面的一段等心腔画完再画一遍
+    // 心肌：外形、肌纤维纹
+    const fib = [.985, .968, .95, .93].map(z => `<path d="${P.out}" transform="translate(${(310 * (1 - z)).toFixed(1)} ${(424 * (1 - z)).toFixed(1)}) scale(${z})"/>`).join('');
+    h += `<g id="wall"><g filter="url(#fxM)"><path d="${P.out}" fill="url(#gMus)"/></g><path d="${P.out}" fill="none" stroke="var(--outline)" stroke-width="1.6"/><g fill="none" stroke="var(--muscle-lo)" stroke-width="1.1" stroke-opacity=".5" stroke-dasharray="30 5 52 7 18 4">${fib}</g></g>`;
+    // 心腔：同侧心房、心室连同流出道合成一整块再加内影，接缝处不露线
+    const lvot = tof ? '288,398 338,398 352,432 348,454 314,454 300,438 288,424' : '301,398 344,398 352,432 348,452 322,454 305,430';
+    h += `<g filter="url(#fxC)"><g style="fill:${cav('ra')}"><path d="${P.ra}"/><rect x="156" y="434" width="92" height="22"/></g><g style="fill:${cav('rv')}"><path d="${P.rv}"/><polygon points="247,460 249,406 298,406 317,444 317,460"/></g></g>`;
+    h += `<g filter="url(#fxC)"><g style="fill:${cav('la')}"><path d="${P.la}"/><polygon points="352,422 478,412 474,432 352,440"/></g><g style="fill:${cav('lv')}"><path d="${P.lv}"/><polygon points="${lvot}"/></g></g>`;
+    // 静脉：末端溶进心房
+    h += `<g mask="url(#mSv)">${tube(P.svc.replace('L196 258', 'L196 290'), 38, 'svc')}</g><g mask="url(#mIv)">${tube(P.ivc.replace('M111 620', 'M111 670') + 'L178 417', 36, 'ivc')}</g><g mask="url(#mPv)">${[CL.pv1, CL.pv2].map(c => Px.taper(c, s => 7 + 11 * sm(s / 70), vc('pv'))).join('')}</g>`;
+    // 梳状肌、肉柱、乳头肌
+    h += '<g fill="none" stroke="url(#gMus)" stroke-width="3" stroke-linecap="round" stroke-opacity=".75" filter="url(#fxS)"><path d="M131 316C146 315 160 320 172 330M128 338C144 339 157 345 167 354M129 361C143 364 155 370 164 379M133 384C146 388 157 395 166 404M137 295C152 294 166 299 179 307"/></g>';
+    TRAB.forEach(([lump, band], i) => { h += `<g clip-path="url(#cp${i ? 'LV' : 'RV'})"><g filter="url(#fxS)"><path d="${band}" fill="none" stroke="url(#gMus)" stroke-width="3.4" stroke-linecap="round"/><path d="${lump}" fill="url(#gMus)"/></g></g>`; });
+    h += '<g fill="url(#gMus)" filter="url(#fxS)"><g clip-path="url(#cpRV)"><path d="M170 572C186 566 193 548 198 527C201 516 213 516 215 527C218 546 220 566 236 592ZM246 610C258 600 261 576 263 555C265 543 279 543 281 555C283 576 288 598 306 612Z"/></g><g clip-path="url(#cpLV)"><path d="M486 566C464 558 452 546 444 528C439 517 428 519 428 530C430 552 437 576 452 600ZM362 592C382 584 388 566 391 549C393 536 405 536 407 548C408 568 412 590 428 616Z"/></g></g>';
+    h += '<path id="chord" fill="none" stroke="var(--valve)" stroke-width="1" stroke-opacity=".8"/>';
+    if (hyp.has('RV')) h += `<g clip-path="url(#cpRV)"><g filter="url(#fxS)"><path d="${P.rvWall}" fill="none" stroke="url(#gMus)" stroke-width="${tof ? 30 : 24}"/></g></g>`;
+    // 房间隔：缺损 / 卵圆孔处留缺口
     const A0 = [370, 262], A1 = [347, 424], len = Math.hypot(A1[0] - A0[0], A1[1] - A0[1]);
     const at = t => [A0[0] + (A1[0] - A0[0]) * t, A0[1] + (A1[1] - A0[1]) * t];
+    const sw = t => 7.5 + 6.5 * Math.abs(2 * t - 1) ** 1.6 + (t < .05 ? ((.05 - t) / .1) ** 1.6 * 34 : 0) + (t > .97 ? ((t - .97) / .1) ** 1.6 * 20 : 0), dir = [(A1[0] - A0[0]) / len, (A1[1] - A0[1]) / len];
+    const slab = (t0, t1, k, o, c) => { const A = [], B = []; for (let i = 0; i <= 20; i++) { const t = t0 + (t1 - t0) * i / 20, q = at(t), w = sw(t) / 2 * k; A.push((q[0] + o - dir[1] * w).toFixed(1) + ',' + (q[1] + dir[0] * w).toFixed(1)); B.unshift((q[0] + o + dir[1] * w).toFixed(1) + ',' + (q[1] - dir[0] * w).toFixed(1)); } return `<polygon points="${A.concat(B).join(' ')}" style="fill:${c}"/>`; };
+    const knob = (t, k, o, c) => `<circle cx="${(at(t)[0] + o).toFixed(1)}" cy="${at(t)[1].toFixed(1)}" r="${(sw(t) / 2 * k).toFixed(1)}" style="fill:${c}"/>`;
+    const sept = (segs, tips) => [[1.12, .9, 'var(--muscle-lo)'], [1, 0, 'url(#gMus)'], [.26, -1.7, 'var(--muscle-hi)']].map(([k, o, c]) => segs.map(([p, q]) => slab(p, q, k, o, c)).join('') + (tips || []).map(t => knob(t, k, o, c)).join('')).join('');
+    const E0 = -.045, E1 = 1.05;
     if (a.asd) {
-      const g = a.asd / len, p1 = at(0.5 - g), p2 = at(0.5 + g);
-      h += `<path d="M${A0}L${p1}M${p2}L${A1}" stroke="url(#gMus)" stroke-width="10" stroke-linecap="round" fill="none"/>`;
-      if (a.flap) h += `<path d="M${p2}C${p2[0] + 16} ${p2[1] - 6} ${p2[0] + 18} ${p2[1] - 22} ${p2[0] + 12} ${p2[1] - 30}" stroke="var(--muscle-edge)" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-      h += `<circle cx="358.5" cy="343" r="${a.asd + 6}" fill="none" stroke="var(--defect)" stroke-width="2" stroke-dasharray="4 4" class="pulse"/>`;
+      const g = a.asd / len, p2 = at(0.5 + g);
+      h += sept([[E0, .5 - g], [.5 + g, E1]], [.5 - g, .5 + g]);
+      if (a.flap) h += `<path d="M${p2}C${p2[0] + 16} ${p2[1] - 6} ${p2[0] + 18} ${p2[1] - 22} ${p2[0] + 12} ${p2[1] - 30}" stroke="var(--muscle-hi)" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+      h += ring(358.5, 343, a.asd + 6);
     } else {
-      h += `<path d="M${A0}L${A1}" stroke="url(#gMus)" stroke-width="10" stroke-linecap="round" fill="none"/>`;
+      h += sept([[E0, E1]]);
     }
     if (a.vsd) {
       const vx = 322, vy = tof ? 452 : 448;
-      h += `<ellipse cx="${vx}" cy="${vy}" rx="${a.vsd}" ry="${a.vsd * 0.75}" style="fill:${cav('rv')}"/>`;
-      h += `<circle cx="${vx}" cy="${vy}" r="${a.vsd + 6}" fill="none" stroke="var(--defect)" stroke-width="2" stroke-dasharray="4 4" class="pulse"/>`;
+      const r = a.vsd, e = r * .72, L = vx - r - 5, Q = vx + r + 7;
+      h += `<path d="M${L} ${vy - e + 1}Q${vx} ${vy - e + 4} ${Q} ${vy - e - 3}L${Q + 2} ${vy + e - 1}Q${vx + 2} ${vy + e - 4} ${L + 2} ${vy + e + 3}Z" fill="url(#gVsd)"/>`;
+      vsdRim = `<path d="M${vx - r * .5} ${vy + e - 1}Q${vx + 2} ${vy + e - 4.5} ${vx + r * .62} ${vy + e - 2}" fill="none" stroke="var(--muscle-hi)" stroke-width="2.6" stroke-linecap="round"/>` + ring(vx, vy, r + 6);
     }
     for (const [id, d] of [['RA', P.ra], ['RV', P.rv], ['LA', P.la], ['LV', P.lv]]) {
-      if (dil.has(id)) h += `<path d="${d}" fill="none" stroke="var(--defect)" stroke-width="2" stroke-dasharray="7 6" opacity=".75"/>`;
+      if (dil.has(id)) h += `<path d="${d}" fill="none" stroke="var(--defect)" stroke-width="1.8" stroke-dasharray="7 6" opacity=".8"/>`;
     }
     h += '<g id="g1"></g>';
-    // great vessels: group A drawn first (behind), group B in front
+    // 右室流出道（漏斗部）：两侧肌壁落到三尖瓣环和室间隔上缘，中间的腔与右室相通
     const rvot = () => {
       const n = a.rvot || 0, pts = [], back = [];
       for (let y = 460; y >= 352; y -= 6) {
         const bump = Math.exp(-((y - 405) ** 2) / (2 * 20 * 20));
-        const hw = 21 - (21 - 4) * n * bump, cx = 274 - (460 - y) * 3 / 108;
-        pts.push(`${(cx - hw).toFixed(1)},${y}`); back.unshift(`${(cx + hw).toFixed(1)},${y}`);
+        const hw = 21 - (21 - 4) * n * bump, cx = 274 - (460 - y) * 3 / 108, fl = sm((y - 420) / 32);
+        pts.push(`${(cx - hw - 6 * fl).toFixed(1)},${y}`); back.unshift(`${(cx + hw + 21 * fl).toFixed(1)},${y}`);
       }
-      return `<path d="M274 462L271 350" stroke="var(--muscle-edge)" stroke-width="63" fill="none"/><path d="M274 462L271 350" stroke="url(#gMus)" stroke-width="60" fill="none"/>` +
-        `<polygon points="${pts.concat(back).join(' ')}" style="fill:${cav('rv')}"/>`;
+      const yE = a.vsd ? (tof ? 452 : 448) - a.vsd * .72 - 1 : 452, lum = pts.concat(back).join(' '), L0 = pts.slice().reverse().map(q => q.replace(',', ' ')).join('L');
+      return `<g fill="url(#gMus)" filter="url(#fxS)"><path d="M235 449C236 428 238 398 241 374C242 360 246 351 252 349L${L0}Q238 460 235 449Z"/><path d="M291 349C296 351 300 360 301 374C304 400 310 420 ${yE < 450 ? `316 ${yE - 8}Q318 ${yE} 310 ${yE}` : '329 452L317 460'}L${back.slice().reverse().filter(q => +q.split(',')[1] <= yE + 8).map(q => q.replace(',', ' ')).join('L')}Z"/></g>` +
+        `<g mask="url(#mOut)"><polygon points="${lum}" style="fill:${cav('rv')}" filter="url(#fxV)"/></g>`;
     };
-    const aorta = tga ? P.aoG : (tof ? P.aoT : P.ao);
-    const aoGroup = `<g opacity=".8">${tga ? rvot() : ''}${tube(aorta, aoW, 'ao')}${P.br.map(d => tube(d, 13, 'ao')).join('')}</g>`;
+    // 大血管：先画的一组在后，后画的一组在前
+    const arch = P.br.map(d => tube(d, 13, 'ao')).join('') + `<g clip-path="url(#cpAo)">${tga ? tube(aorta, aoW, 'ao') : `<g mask="url(#mAo)">${tube(aorta, aoW, 'ao')}</g>`}</g>`;
+    const aoGroup = `<g>${tga ? rvot() : ''}${arch}</g>`;
     const paGroup = tga
-      ? `<g opacity=".82">${tube(P.paG, 38, 'pa')}${tube(P.lpa, brW, 'pa')}</g>`
-      : `<g opacity=".84">${rvot()}${tube(P.pa, paW, 'pa')}${tube(P.lpa, brW, 'pa')}</g>`;
-    const duct = a.pda
-      ? tube(P.duct, a.pda, a.pdaRL ? 'pa' : 'ao') + `<circle cx="421" cy="152" r="${a.pda + 10}" fill="none" stroke="var(--defect)" stroke-width="2" stroke-dasharray="4 4" class="pulse"/>`
-      : `<path d="${P.duct}" stroke="var(--muscle-edge)" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+      ? `<g mask="url(#mAo)">${Px.taper(CL.paG, s => (38 + (brW - 38) * sm((s - 200) / 90)) * (1 - .72 * sm((s - 444) / 130)), vc('pa'))}</g>`
+      : `<g>${rvot()}${Px.taper(CL.pa, s => (paW + (brW - paW) * sm((s - 130) / 90)) * (1 - .72 * sm((s - 380) / 130)), vc('pa'))}</g>`;
+    const dp = tga ? 'M418.5 191C419 168 424 142 424 113' : P.duct.replace('424 140 424 104', '424 142 424 111');
+    const duct = a.pda ? tube(dp, a.pda, a.pdaRL ? 'pa' : 'ao') + ring(421, 152, a.pda + 10) : Px.tube(dp, 5, 'var(--bone)', 'round');
     if (tga) h += paGroup + '<g id="g2"></g>' + duct + aoGroup + '<g id="g3"></g>';
     else h += aoGroup + '<g id="g2"></g>' + duct + paGroup + '<g id="g3"></g>';
-    if (a.ps) h += `<circle cx="271" cy="352" r="30" fill="none" stroke="var(--defect)" stroke-width="2" stroke-dasharray="4 4" class="pulse"/>`;
-    if (a.rvot) h += `<ellipse cx="271" cy="405" rx="34" ry="38" fill="none" stroke="var(--defect)" stroke-width="2" stroke-dasharray="4 4" class="pulse"/>`;
-    h += `<g id="valves" stroke="var(--vessel-edge)" stroke-linecap="round" fill="none"><path stroke-width="3"/><path stroke-width="3"/><path stroke-width="${a.ps ? 6 : 3}"/><path stroke-width="3"/></g>`;
+    h += vsdRim;
+    if (a.ps) h += ring(271, 352, 30);
+    if (a.rvot) h += ring(271, 405, 34, 38);
+    h += `<g id="valves" stroke="var(--valve)" stroke-linecap="round" stroke-linejoin="round" fill="none"><path stroke-width="3.2"/><path stroke-width="3.2"/><path stroke-width="${a.ps ? 6 : 3.2}"/><path stroke-width="3.2"/></g>`;
     // labels
     h += T(156, 326, '右心房' + up('RA')) + pill(156, 344, 'ra');
-    h += T(178, 498, '右心室' + up('RV') + (hyp.has('RV') ? '<tspan class="lbl2" font-weight="400"> 肥厚</tspan>' : '')) + pill(178, 516, 'rv');
+    h += T(178, 498, '右心室' + up('RV') + (hyp.has('RV') ? '<tspan class="lbl2" font-weight="400" dx="4"> 肥厚</tspan>' : '')) + pill(178, 516, 'rv');
     h += T(420, 282, '左心房' + up('LA')) + pill(420, 300, 'la');
     h += T(452, 498, '左心室' + up('LV')) + pill(452, 516, 'lv');
     h += T(244, 150, '主动脉' + up('AO')) + pill(244, 168, 'ao');
-    h += T(378, 246, '肺动脉' + up('PA'), 'lbl', 'start') + pill(452, 241, 'pa');
+    h += T(378, 246, '肺动脉' + up('PA'), 'lbl', 'start') + pill(457, 241, 'pa');
     h += T(224, 44, '上腔静脉', 'lbl2', 'start') + pill(300, 40, 'svc');
     h += T(86, 604, '下腔静脉', 'lbl2', 'end') + pill(62, 580, 'ivc');
     h += T(556, 312, '肺静脉', 'lbl2') + pill(556, 329, 'pv');
@@ -843,7 +934,7 @@ const Heart = (() => {
     h += T(512, 150, '降主动脉', 'lbl2', 'start') + T(512, 166, '至下半身', 'lbl2', 'start') + (sat.aod != null ? pill(530, 184, 'aod') : '');
     for (const c of (CALL[cid] || (() => []))(st)) {
       const an = c.a || 'start', dx = an === 'end' ? 4 : -4, lines = c.t.split('\n');
-      h += `<line class="lead" x1="${c.x}" y1="${c.y}" x2="${c.tx + dx}" y2="${c.ty - 4}" stroke="var(--defect)" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+      h += `<line class="lead" x1="${c.x}" y1="${c.y}" x2="${c.tx + dx}" y2="${c.ty - 4}"/><circle class="lead" cx="${c.x}" cy="${c.y}" r="1.5"/>`;
       h += `<text x="${c.tx}" y="${c.ty}" class="${c.c || 'callout'}" text-anchor="${an}">${lines.map((l, i) => `<tspan x="${c.tx}" dy="${i ? 15 : 0}">${l}</tspan>`).join('')}</text>`;
     }
     return h;
@@ -866,7 +957,7 @@ const Heart = (() => {
       ao: { a: a.tof ? [286, 410] : [300, 410], b: a.tof ? [338, 410] : [344, 410], n: [0, -1], sl: 1 }
     };
     svg.innerHTML = build();
-    wall = svg.querySelector('#wall');
+    wall = svg.querySelector('#wall'); chord = svg.querySelector('#chord');
     layers = [0, 1, 2, 3].map(i => svg.querySelector('#g' + i));
     vEls = [...svg.querySelectorAll('#valves path')];
     routes = (st.routes || []).map(([name, n]) => ({ r: R[name], n: n * 1.6 }));
@@ -917,7 +1008,7 @@ const Phono = (() => {
     g.clearRect(0, 0, W, H);
     const m = 6, top = 18, bot = 20, mid = top + (H - top - bot) / 2, amp = (H - top - bot) / 2, cw = (W - 2 * m) / 2;
     const X = (c, p) => m + c * cw + p * cw;
-    g.font = '12px "Segoe UI", "Noto Sans SC", system-ui, sans-serif';
+    g.font = '12px "Noto Sans SC", system-ui, sans-serif';
     g.textBaseline = 'alphabetic';
     for (let c = 0; c < 2; c++) {
       g.fillStyle = pal.band;
@@ -931,7 +1022,7 @@ const Phono = (() => {
     g.beginPath(); g.moveTo(m, mid); g.lineTo(W - m, mid); g.stroke();
     const r = rnd(7);
     // murmurs
-    const mg = g.createLinearGradient(0, top, 0, H - bot); mg.addColorStop(0, pal.head); mg.addColorStop(0.5, pal.murmur); mg.addColorStop(1, pal.head); g.strokeStyle = mg; g.lineWidth = 1.3;
+    g.strokeStyle = pal.murmur; g.lineWidth = 1.2;
     for (let c = 0; c < 2; c++) {
       for (const mm of cfg.m || []) {
         const x0 = X(c, mm.t0), x1 = X(c, mm.t1);
@@ -978,9 +1069,8 @@ const Phono = (() => {
       g.drawImage(base, 0, 0);
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       const m = 6, cw = (W - 2 * m) / 2, x = m + phase * cw * 2;
-      g.strokeStyle = pal.head; g.globalAlpha = 0.22; g.lineWidth = 8; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(x, 18); g.lineTo(x, H - 22); g.stroke();
-      g.globalAlpha = 1; g.lineWidth = 2; g.stroke();
+      g.strokeStyle = pal.head; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(x, 16); g.lineTo(x, H - 20); g.stroke();
     }
   };
 })();
@@ -1058,16 +1148,16 @@ const Snd = (() => {
 
 function drawChest(svg, aus) {
   const ribs = [43, 57, 71, 85, 99].map(y =>
-    `<path d="M66 ${y}C52 ${y - 2} 38 ${y + 4} 28 ${y + 13}M84 ${y}C98 ${y - 2} 112 ${y + 4} 122 ${y + 13}" stroke="light-dark(#fff8ef,#f0dcc4)" stroke-opacity=".62" stroke-width="3.6" stroke-linecap="round" fill="none"/>`).join('');
+    `<path d="M66 ${y}C52 ${y - 2} 38 ${y + 4} 28 ${y + 13}M84 ${y}C98 ${y - 2} 112 ${y + 4} 122 ${y + 13}" stroke-opacity=".5" stroke-width="3.6"/>`).join('');
   let mark = '';
   if (aus) {
     mark = aus.tall
-      ? `<rect x="${aus.x - 7}" y="${aus.y - 18}" width="14" height="36" rx="7" fill="light-dark(#e0304c,#ff3d62)" opacity=".95"/><rect x="${aus.x - 13}" y="${aus.y - 24}" width="26" height="48" rx="13" fill="none" stroke="light-dark(#e0304c,#ff3d62)" stroke-width="2" class="pulse"/>`
-      : `<circle cx="${aus.x}" cy="${aus.y}" r="6.5" fill="light-dark(#e0304c,#ff3d62)"/><circle cx="${aus.x}" cy="${aus.y}" r="13" fill="none" stroke="light-dark(#e0304c,#ff3d62)" stroke-width="2" class="pulse"/>`;
+      ? `<rect x="${aus.x - 7}" y="${aus.y - 18}" width="14" height="36" rx="7" fill="var(--red)" opacity=".95"/><rect x="${aus.x - 13}" y="${aus.y - 24}" width="26" height="48" rx="13" fill="none" stroke="var(--red)" stroke-width="1.8" class="pulse"/>`
+      : `<circle cx="${aus.x}" cy="${aus.y}" r="6.5" fill="var(--red)"/><circle cx="${aus.x}" cy="${aus.y}" r="13" fill="none" stroke="var(--red)" stroke-width="1.8" class="pulse"/>`;
   }
-  svg.innerHTML = `<defs><linearGradient id="gSk" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="light-dark(#ffe9da,#cf9a80)"/><stop offset="1" stop-color="light-dark(#f3c5a8,#8a5648)"/></linearGradient></defs><path d="M34 18C56 8 94 8 116 18L130 58C136 100 132 140 126 166H24C18 140 14 100 20 58Z" fill="url(#gSk)" stroke="light-dark(#c98f70,#efc4ae)" stroke-width="1.3"/>
-    <path d="M40 27L69 34M81 34L110 27" stroke="light-dark(#fff8ef,#f0dcc4)" stroke-opacity=".8" stroke-width="4" stroke-linecap="round"/>${ribs}
-    <rect x="68" y="32" width="14" height="86" rx="6" fill="light-dark(#fff8ef,#f0dcc4)" fill-opacity=".85"/>
+  svg.innerHTML = `<defs>${Px.shade('fxT', 9, 'x="-10" y="-20" width="170" height="210"')}<linearGradient id="gSk" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="var(--skin)"/><stop offset="1" stop-color="color-mix(in srgb,var(--skin) 62%,var(--skin-lo))"/></linearGradient></defs><g filter="url(#fxT)"><path d="M59 -6C59 8 55 15 43 20C28 25 14 30 9 45C6 60 15 76 19 94C22 118 20 146 16 178H134C130 146 128 118 131 94C135 76 144 60 141 45C136 30 122 25 107 20C95 15 91 8 91 -6Z" fill="url(#gSk)"/></g>
+    <g fill="none" stroke="var(--bone)" stroke-linecap="round"><path d="M40 28C50 34 60 36 69 35M81 35C90 36 100 34 110 28" stroke-width="4.6" stroke-opacity=".8"/>${ribs}</g><circle cx="42" cy="78" r="2.6" fill="#a8604e" fill-opacity=".8"/><circle cx="108" cy="78" r="2.6" fill="#a8604e" fill-opacity=".8"/>
+    <path d="M69 32H81C83 48 80 70 79.5 92C79 104 78 114 75 119C72 114 71 104 70.5 92C70 70 67 48 69 32Z" fill="var(--bone)" fill-opacity=".85" stroke="var(--outline)" stroke-opacity=".35" stroke-width=".8"/>
     <text x="12" y="16" font-size="14" fill="var(--ink3)">右</text><text x="124" y="16" font-size="14" fill="var(--ink3)">左</text>${mark}`;
 }
 
@@ -1093,7 +1183,7 @@ function drawChest(svg, aus) {
   const css = v => { const c = rgb(v); return `rgb(${c.map(Math.round).join(',')})`; };
   function palette() {
     Heart.setPalette({ red: rgb('--red'), blue: rgb('--blue'), violet: rgb('--violet') });
-    return { ink: css('--ink'), ink3: css('--ink3'), line: css('--line'), band: css('--panel2'), murmur: css('--defect'), head: css('--brand2') };
+    return { ink: css('--ink'), ink3: css('--ink3'), line: css('--line'), band: css('--panel2'), murmur: css('--defect'), head: css('--red') };
   }
 
   /* tabs */
